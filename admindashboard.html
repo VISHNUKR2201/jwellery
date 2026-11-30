@@ -1,0 +1,3679 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Director Executive Console &bull; Maison Stackly Haute Joaillerie</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/webp" href="images/logo.webp">
+
+  <!-- Google Fonts: Cormorant Garamond (Serif Display) & Plus Jakarta Sans (Modern Clean Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6.5.1 Free CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       MAISON STACKLY &bull; EXECUTIVE DIRECTOR ADMIN CONSOLE (ATELIER COMMAND)
+       Aesthetic: Deep Space Obsidian Noir, Regal 24K Titanium Gold, Emerald Revenue,
+       Sapphire Telemetry, Precision HUD Grids, Flawless Diamond Reflections.
+       ========================================================================== */
+    :root {
+      --admin-bg-base: #06070a;
+      --admin-bg-surface: #0a0d14;
+      --admin-bg-card: #0f131c;
+      --admin-bg-card-hover: #141a26;
+      --admin-bg-card-alt: #121722;
+      --admin-border: rgba(229, 197, 131, 0.16);
+      --admin-border-subtle: rgba(255, 255, 255, 0.07);
+      --admin-border-hover: rgba(229, 197, 131, 0.45);
+      
+      --admin-gold: #dfb775;
+      --admin-gold-light: #f5e4c3;
+      --admin-gold-bright: #e5c58a;
+      --admin-gold-glow: rgba(229, 197, 131, 0.28);
+      
+      --admin-emerald: #10b981;
+      --admin-emerald-glow: rgba(16, 185, 129, 0.25);
+      --admin-sapphire: #38bdf8;
+      --admin-sapphire-glow: rgba(56, 189, 248, 0.25);
+      --admin-amber: #f59e0b;
+      --admin-ruby: #f43f5e;
+      --admin-amethyst: #c084fc;
+
+      --admin-text-main: #f8fafc;
+      --admin-text-muted: #94a3b8;
+      --admin-text-dim: #64748b;
+      
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      
+      --admin-sidebar-width: 290px;
+      --admin-topbar-height: 76px;
+      --admin-radius: 12px;
+      --admin-transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--admin-bg-base);
+      color: var(--admin-text-main);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient Subtle Grid Texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(229, 197, 131, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 197, 131, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--admin-bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(229, 197, 131, 0.2);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(229, 197, 131, 0.4);
+    }
+
+    /* Master App Wrap */
+    .admin-app-wrap {
+      display: flex;
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       1. EXECUTIVE SIDEBAR (DIRECTOR COMMAND CONSOLE)
+       ========================================================================== */
+    .admin-sidebar {
+      width: var(--admin-sidebar-width);
+      background: rgba(10, 13, 20, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid var(--admin-border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1000;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sidebar-header-box {
+      padding: 24px 22px 18px;
+      border-bottom: 1px solid var(--admin-border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .sidebar-mobile-close-btn {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(229, 197, 131, 0.08);
+      border: 1px solid rgba(229, 197, 131, 0.35);
+      color: var(--admin-gold);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      z-index: 20;
+    }
+    .sidebar-mobile-close-btn:hover,
+    .sidebar-mobile-close-btn:active {
+      background: var(--admin-gold);
+      color: #06080b;
+      transform: rotate(90deg) scale(1.08);
+      box-shadow: 0 0 15px rgba(229, 197, 131, 0.5);
+    }
+
+    .admin-brand-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      cursor: pointer;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-brand-logo {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(229, 197, 131, 0.35));
+      transition: transform 0.3s ease;
+    }
+    .admin-brand-link:hover .admin-brand-logo {
+      transform: scale(1.04);
+    }
+
+    .admin-console-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      background: rgba(229, 197, 131, 0.08);
+      border: 1px solid rgba(229, 197, 131, 0.25);
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--admin-gold-bright);
+    }
+    .admin-console-pill i {
+      font-size: 0.6rem;
+      color: var(--admin-emerald);
+    }
+
+    /* Director Clearance Identity Card */
+    .director-identity-card {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(229, 197, 131, 0.08) 0%, rgba(20, 26, 38, 0.5) 100%);
+      border: 1px solid rgba(229, 197, 131, 0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+      text-align: left;
+    }
+
+    .director-avatar-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #dfb775, #7a5e2f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #06070a;
+      font-size: 1.1rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(229, 197, 131, 0.3);
+    }
+
+    .director-info-col {
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .director-name-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.02em;
+    }
+
+    .director-clearance-sub {
+      font-size: 0.68rem;
+      color: var(--admin-gold);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sidebar Navigation Menu */
+    .sidebar-menu-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .menu-group-label {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--admin-text-dim);
+      padding: 10px 12px 4px;
+    }
+
+    .admin-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 8px;
+      color: var(--admin-text-muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--admin-transition);
+      user-select: none;
+    }
+
+    .admin-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--admin-text-dim);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .admin-nav-item:hover {
+      background: rgba(229, 197, 131, 0.06);
+      color: #ffffff;
+      border-color: rgba(229, 197, 131, 0.15);
+      transform: translateX(3px);
+    }
+    .admin-nav-item:hover .admin-nav-icon {
+      color: var(--admin-gold-bright);
+      transform: scale(1.1);
+    }
+
+    .admin-nav-item.active {
+      background: linear-gradient(90deg, rgba(229, 197, 131, 0.18) 0%, rgba(229, 197, 131, 0.04) 100%);
+      color: var(--admin-gold-light);
+      border-color: rgba(229, 197, 131, 0.35);
+      font-weight: 600;
+      box-shadow: inset 3px 0 0 var(--admin-gold), 0 4px 14px rgba(0, 0, 0, 0.4);
+    }
+    .admin-nav-item.active .admin-nav-icon {
+      color: var(--admin-gold);
+    }
+
+    .nav-badge-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .nav-badge-gold {
+      background: rgba(229, 197, 131, 0.15);
+      color: var(--admin-gold-bright);
+      border: 1px solid rgba(229, 197, 131, 0.3);
+    }
+    .nav-badge-emerald {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--admin-emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .nav-badge-sapphire {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--admin-sapphire);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    /* Sidebar Footer Telemetry Box */
+    .sidebar-footer-box {
+      padding: 16px 14px;
+      border-top: 1px solid var(--admin-border-subtle);
+      background: rgba(6, 8, 12, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .depository-security-widget {
+      background: rgba(15, 19, 28, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sec-widget-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+    }
+    .sec-widget-title {
+      color: var(--admin-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sec-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--admin-emerald);
+      box-shadow: 0 0 8px var(--admin-emerald);
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .sidebar-signout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-radius: 8px;
+      color: #fda4af;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--admin-transition);
+    }
+    .sidebar-signout-btn:hover {
+      background: rgba(244, 63, 94, 0.2);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       2. MAIN CONTENT WRAPPER & FIXED LUXURY TOPBAR
+       ========================================================================== */
+    .admin-main-container {
+      flex: 1;
+      margin-left: var(--admin-sidebar-width);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      position: relative;
+    }
+
+    .admin-topbar {
+      height: var(--admin-topbar-height);
+      background: rgba(10, 13, 20, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--admin-border);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 3vw, 36px);
+      gap: 16px;
+    }
+
+    .topbar-left-side {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mobile-sidebar-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      background: rgba(229, 197, 131, 0.08);
+      border: 1px solid var(--admin-border);
+      border-radius: 8px;
+      color: var(--admin-gold);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: var(--admin-transition);
+    }
+    .mobile-sidebar-toggle:hover {
+      background: rgba(229, 197, 131, 0.18);
+    }
+
+    .telemetry-live-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #6ee7b7;
+      letter-spacing: 0.06em;
+    }
+
+    /* Topbar Global Command Search */
+    .topbar-search-wrap {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+    .search-input-box {
+      width: 100%;
+      height: 40px;
+      background: rgba(18, 23, 34, 0.85);
+      border: 1px solid var(--admin-border-subtle);
+      border-radius: 8px;
+      padding: 0 42px 0 38px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: #ffffff;
+      outline: none;
+      transition: var(--admin-transition);
+    }
+    .search-input-box:focus {
+      border-color: var(--admin-border-hover);
+      box-shadow: 0 0 15px rgba(229, 197, 131, 0.15);
+      background: rgba(22, 28, 42, 0.95);
+    }
+    .search-input-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--admin-text-dim);
+      font-size: 0.85rem;
+      pointer-events: none;
+    }
+    .search-shortcut-badge {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.65rem;
+      color: var(--admin-text-dim);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: monospace;
+    }
+
+    /* Topbar Right Actions Cluster */
+    .topbar-right-side {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .world-salons-clock {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 23, 34, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      color: var(--admin-text-muted);
+    }
+    .salon-time-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .salon-time-item strong {
+      color: var(--admin-gold-light);
+    }
+
+    .topbar-icon-action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: rgba(18, 23, 34, 0.85);
+      border: 1px solid var(--admin-border-subtle);
+      color: var(--admin-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      text-decoration: none;
+      transition: var(--admin-transition);
+    }
+    .topbar-icon-action-btn:hover {
+      color: #ffffff;
+      border-color: var(--admin-border-hover);
+      background: rgba(229, 197, 131, 0.08);
+    }
+    .action-badge-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--admin-ruby);
+      box-shadow: 0 0 6px var(--admin-ruby);
+    }
+
+    .topbar-action-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #dfb775, #b8860b);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: #06070a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--admin-transition);
+      box-shadow: 0 4px 14px rgba(223, 183, 117, 0.25);
+    }
+    .topbar-action-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(223, 183, 117, 0.4);
+      color: #000;
+    }
+
+    /* ==========================================================================
+       3. TAB CONTENT PANELS & SECTIONS (MIN 4 SECTIONS PER TAB)
+       ========================================================================== */
+    .admin-content-area {
+      flex: 1;
+      padding: clamp(20px, 3vw, 36px);
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .admin-tab-panel {
+      display: none;
+      animation: fadeInTab 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .admin-tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .admin-section-block {
+      margin-bottom: 34px;
+    }
+
+    /* Section Header */
+    .section-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--admin-gold);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .section-heading-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .section-heading-sub {
+      font-size: 0.8rem;
+      color: var(--admin-text-muted);
+      margin-top: 2px;
+    }
+    .section-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Tool Buttons */
+    .admin-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      background: rgba(18, 23, 34, 0.6);
+      border: 1px solid var(--admin-border-subtle);
+      border-radius: 6px;
+      color: var(--admin-text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--admin-transition);
+    }
+    .admin-outline-btn:hover {
+      background: rgba(229, 197, 131, 0.1);
+      border-color: var(--admin-border-hover);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. CARDS, GRIDS, STATS & METRICS
+       ========================================================================== */
+    .kpi-cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .executive-metric-card {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--admin-transition);
+    }
+    .executive-metric-card:hover {
+      background: var(--admin-bg-card-hover);
+      border-color: var(--admin-border-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 197, 131, 0.08);
+    }
+    .card-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+    .accent-gold { background: linear-gradient(90deg, #dfb775, #f5e4c3); }
+    .accent-emerald { background: linear-gradient(90deg, #10b981, #6ee7b7); }
+    .accent-sapphire { background: linear-gradient(90deg, #38bdf8, #93c5fd); }
+    .accent-amethyst { background: linear-gradient(90deg, #c084fc, #f472b6); }
+
+    .metric-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .metric-card-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--admin-text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .metric-card-icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .metric-card-val {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .metric-telemetry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--admin-text-dim);
+    }
+    .telemetry-delta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 700;
+    }
+    .delta-up { color: var(--admin-emerald); }
+    .delta-down { color: var(--admin-ruby); }
+    .delta-neutral { color: var(--admin-gold); }
+
+    /* ==========================================================================
+       5. INTERACTIVE MASTER GRAPH & CHART CONTAINERS
+       ========================================================================== */
+    .master-graph-card {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      padding: 24px 26px;
+      position: relative;
+    }
+
+    .graph-card-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .graph-header-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .graph-card-main-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .graph-card-sub-desc {
+      font-size: 0.76rem;
+      color: var(--admin-text-muted);
+    }
+
+    .graph-period-pill-group {
+      display: flex;
+      background: rgba(18, 23, 34, 0.9);
+      border: 1px solid var(--admin-border-subtle);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .graph-period-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--admin-text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--admin-transition);
+    }
+    .graph-period-btn:hover {
+      color: #ffffff;
+      background: rgba(229, 197, 131, 0.08);
+    }
+    .graph-period-btn.active {
+      background: linear-gradient(135deg, rgba(229, 197, 131, 0.28) 0%, rgba(229, 197, 131, 0.12) 100%);
+      color: var(--admin-gold-light);
+      border: 1px solid rgba(229, 197, 131, 0.4);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .svg-graph-stage {
+      width: 100%;
+      height: 240px;
+      margin: 10px 0 14px;
+      position: relative;
+    }
+    .svg-graph-stage svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .graph-milestones-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--admin-text-dim);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       6. DATA TABLES (HIGH-DENSITY LUXURY REGISTERS)
+       ========================================================================== */
+    .admin-table-container {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+    }
+
+    .admin-table-responsive {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-x pan-y !important;
+      display: block;
+      border-top: 1px solid var(--admin-border-subtle);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 197, 131, 0.5) rgba(8, 11, 16, 0.95);
+    }
+    .admin-table-responsive::-webkit-scrollbar {
+      height: 7px;
+    }
+    .admin-table-responsive::-webkit-scrollbar-track {
+      background: rgba(8, 11, 16, 0.95);
+    }
+    .admin-table-responsive::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #dfb775, #b8860b);
+      border-radius: 4px;
+    }
+
+    .table-scroll-pill-ctrls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(18, 23, 34, 0.85);
+      border: 1px solid rgba(229, 197, 131, 0.3);
+      padding: 3px 8px;
+      border-radius: 20px;
+      margin-top: 6px;
+    }
+    .table-scroll-arrow-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 197, 131, 0.35);
+      background: rgba(229, 197, 131, 0.1);
+      color: var(--admin-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .table-scroll-arrow-btn:hover,
+    .table-scroll-arrow-btn:active {
+      background: var(--admin-gold);
+      color: #06080b;
+      transform: scale(1.08);
+    }
+    .table-mobile-scroll-hint {
+      font-size: 0.68rem;
+      color: var(--admin-gold);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .admin-table-header-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--admin-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(12, 16, 24, 0.6);
+    }
+
+    .table-title-wrap h4 {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .table-title-wrap p {
+      font-size: 0.72rem;
+      color: var(--admin-text-muted);
+    }
+
+    .admin-data-table {
+      min-width: 860px !important;
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.82rem;
+    }
+    .admin-data-table th,
+    .admin-data-table td {
+      white-space: nowrap !important;
+    }
+
+    .admin-data-table th {
+      padding: 12px 18px;
+      background: rgba(8, 11, 16, 0.85);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--admin-text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--admin-border-subtle);
+    }
+
+    .admin-data-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
+      vertical-align: middle;
+      transition: background 0.2s ease;
+    }
+
+    .admin-data-table tbody tr:hover td {
+      background: rgba(229, 197, 131, 0.04);
+    }
+
+    .table-specimen-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .table-specimen-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      background: #000;
+      border: 1px solid rgba(229, 197, 131, 0.2);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .table-specimen-meta strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.84rem;
+    }
+    .table-specimen-meta span {
+      font-size: 0.7rem;
+      color: var(--admin-text-dim);
+    }
+
+    /* Status Badges */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .status-secured {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-atelier {
+      background: rgba(229, 197, 131, 0.12);
+      color: var(--admin-gold-light);
+      border: 1px solid rgba(229, 197, 131, 0.3);
+    }
+    .status-transit {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .status-escort {
+      background: rgba(192, 132, 252, 0.12);
+      color: #d8b4fe;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+    }
+
+    /* ==========================================================================
+       7. SPECIMEN SHOWCASE CARDS (CATALOG & IMAGES)
+       ========================================================================== */
+    .specimen-cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .admin-inventory-card {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      overflow: hidden;
+      transition: var(--admin-transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .admin-inventory-card:hover {
+      border-color: var(--admin-border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(229, 197, 131, 0.12);
+    }
+
+    .inventory-card-media {
+      position: relative;
+      height: 190px;
+      background: #000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .inventory-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .admin-inventory-card:hover .inventory-card-media img {
+      transform: scale(1.06);
+    }
+    .inventory-card-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(6, 8, 12, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--admin-gold);
+      border: 1px solid rgba(229, 197, 131, 0.25);
+    }
+
+    .inventory-card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .inventory-category-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--admin-text-dim);
+    }
+    .inventory-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: #ffffff;
+      margin: 4px 0 10px;
+      font-weight: 600;
+    }
+
+    .spec-specs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+    }
+    .spec-specs-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--admin-text-muted);
+    }
+    .spec-specs-row strong {
+      color: #e2e8f0;
+    }
+
+    .inventory-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .inventory-price-val {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--admin-gold-bright);
+    }
+
+    /* ==========================================================================
+       8. SALON PERFORMANCE & PIPELINE PROGRESS BARS
+       ========================================================================== */
+    .salon-grid-cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .salon-card {
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      padding: 18px;
+    }
+    .salon-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .salon-name-wrap strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+    .salon-name-wrap span {
+      font-size: 0.7rem;
+      color: var(--admin-text-dim);
+    }
+    .salon-status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--admin-emerald);
+    }
+
+    .salon-revenue-num {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .progress-track-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .progress-fill-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dfb775, #f5e4c3);
+    }
+
+    /* Pipeline Multi-Step Tracker */
+    .pipeline-stages-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      background: var(--admin-bg-card);
+      border: 1px solid var(--admin-border);
+      border-radius: var(--admin-radius);
+      padding: 22px;
+    }
+    .pipeline-stage-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .pipeline-stage-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      right: -10px;
+      width: 16px;
+      height: 2px;
+      background: rgba(229, 197, 131, 0.25);
+    }
+    .step-icon-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(229, 197, 131, 0.1);
+      border: 1px solid rgba(229, 197, 131, 0.3);
+      color: var(--admin-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .step-meta-col strong {
+      font-size: 0.82rem;
+      color: #fff;
+      display: block;
+    }
+    .step-meta-col span {
+      font-size: 0.7rem;
+      color: var(--admin-text-dim);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1200px) {
+      .kpi-cards-grid-4,
+      .specimen-cards-grid-4,
+      .salon-grid-cards-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pipeline-stages-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .world-salons-clock {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .admin-sidebar {
+        transform: translateX(-100%);
+        z-index: 1200;
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.95);
+      }
+      .admin-sidebar.mobile-open {
+        transform: translateX(0);
+      }
+      .admin-main-container {
+        margin-left: 0;
+      }
+      .mobile-sidebar-toggle {
+        display: flex;
+      }
+      .sidebar-mobile-close-btn {
+        display: flex;
+      }
+      .telemetry-live-pill {
+        display: none;
+      }
+      .table-mobile-scroll-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-cards-grid-4,
+      .kpi-cards-grid-3,
+      .specimen-cards-grid-4,
+      .salon-grid-cards-4 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .pipeline-stages-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 16px;
+      }
+      .pipeline-stage-step:not(:last-child)::after {
+        display: none !important;
+      }
+      .topbar-search-wrap {
+        display: none;
+      }
+      .admin-topbar {
+        padding: 0 16px;
+      }
+      .admin-content-area {
+        padding: 16px 14px;
+      }
+      .section-header-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .section-right-tools {
+        width: 100%;
+      }
+      .section-right-tools .admin-outline-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .admin-table-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 14px;
+      }
+      .admin-table-header-bar .admin-outline-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .graph-card-header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+      }
+      .graph-period-pill-group {
+        width: 100%;
+        display: flex;
+      }
+      .graph-period-btn {
+        flex: 1;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .admin-topbar {
+        padding: 0 12px;
+        height: 60px;
+      }
+      .topbar-action-cta-btn {
+        padding: 7px 12px;
+        font-size: 0.72rem;
+      }
+      .admin-content-area {
+        padding: 14px 10px;
+      }
+      .executive-metric-card,
+      .graph-card-container,
+      .specimen-asset-card,
+      .salon-card {
+        padding: 16px 12px;
+      }
+      .metric-card-val {
+        font-size: 1.5rem;
+      }
+      .svg-graph-stage {
+        height: 180px;
+      }
+      .admin-outline-btn {
+        padding: 9px 14px;
+        font-size: 0.74rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Master App Wrap -->
+  <div class="admin-app-wrap">
+
+    <!-- ======================================================== -->
+    <!-- 1. LEFT EXECUTIVE SIDEBAR (6 MATCHING ADMIN MENU TABS)    -->
+    <!-- ======================================================== -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      
+      <!-- Brand & Console Title Header -->
+      <div class="sidebar-header-box">
+        <!-- Mobile Drawer Close 'X' Button -->
+        <button type="button" class="sidebar-mobile-close-btn" id="adminSidebarCloseBtn" aria-label="Close Sidebar Navigation">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <a href="admindashboard.html" class="admin-brand-link" id="adminLogoLink" aria-label="Maison Stackly Director Console">
+          <img src="images/logo.webp" alt="Maison Stackly Logo" class="admin-brand-logo">
+          <span class="admin-console-pill">
+            <i class="fa-solid fa-circle"></i>
+            <span>Director Console</span>
+          </span>
+        </a>
+
+        <!-- Director Level-5 Identity Card -->
+        <div class="director-identity-card">
+          <div class="director-avatar-box">
+            <i class="fa-solid fa-crown"></i>
+          </div>
+          <div class="director-info-col">
+            <div class="director-name-title" id="adminDirectorName">Director Julian Sterling</div>
+            <div class="director-clearance-sub">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span id="adminClearanceBadge">Level 5 Supreme</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Navigation Menu -->
+      <nav class="sidebar-menu-scroll" aria-label="Director Console Navigation">
+        <span class="menu-group-label">Executive Intelligence</span>
+
+        <!-- Tab 1: Executive Overview -->
+        <a class="admin-nav-item active" data-tab="overview" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-chart-line admin-nav-icon"></i>
+            <span>Executive Cockpit</span>
+          </div>
+          <span class="nav-badge-pill nav-badge-gold">Live</span>
+        </a>
+
+        <!-- Tab 2: Vault & Inventory -->
+        <a class="admin-nav-item" data-tab="inventory" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-gem admin-nav-icon"></i>
+            <span>Vault &amp; Inventory</span>
+          </div>
+          <span class="nav-badge-pill nav-badge-sapphire">1,842 cts</span>
+        </a>
+
+        <!-- Tab 3: Orders & Bespoke Commissions -->
+        <a class="admin-nav-item" data-tab="orders" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-compass-drafting admin-nav-icon"></i>
+            <span>Bespoke &amp; Orders</span>
+          </div>
+          <span class="nav-badge-pill nav-badge-emerald">42 Active</span>
+        </a>
+
+        <span class="menu-group-label">Operations &amp; Governance</span>
+
+        <!-- Tab 4: VIP Clientèle & Salons -->
+        <a class="admin-nav-item" data-tab="clients" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-users-viewfinder admin-nav-icon"></i>
+            <span>VIP Clientèle &amp; Salons</span>
+          </div>
+        </a>
+
+        <!-- Tab 5: Financial Ledger & Bullion Hedge -->
+        <a class="admin-nav-item" data-tab="financials" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-scale-balanced admin-nav-icon"></i>
+            <span>Financial Ledger</span>
+          </div>
+        </a>
+
+        <!-- Tab 6: Ateliers & Depository Security -->
+        <a class="admin-nav-item" data-tab="ateliers" role="button">
+          <div class="admin-nav-left">
+            <i class="fa-solid fa-shield-halved admin-nav-icon"></i>
+            <span>Ateliers &amp; Security</span>
+          </div>
+          <span class="nav-badge-pill nav-badge-gold">ISO 5</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer Telemetry Box & Sign Out -->
+      <div class="sidebar-footer-box">
+        <div class="depository-security-widget">
+          <div class="sec-widget-row">
+            <span class="sec-widget-title">
+              <span class="sec-status-dot"></span>
+              <span>Geneva Vault Depository</span>
+            </span>
+            <strong style="color: #6ee7b7; font-size: 0.68rem;">ARMED</strong>
+          </div>
+          <div class="sec-widget-row" style="color: var(--admin-text-dim);">
+            <span>AES-256 Protocol</span>
+            <span>Uptime 99.99%</span>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-signout-btn" id="dashboardSignOutBtn" aria-label="Sign Out of Console">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Lock Console &amp; Sign Out</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- 2. MAIN CONSOLE & FIXED TOPBAR                           -->
+    <!-- ======================================================== -->
+    <main class="admin-main-container">
+      
+      <!-- Topbar Header -->
+      <header class="admin-topbar">
+        <div class="topbar-left-side">
+          <button type="button" class="mobile-sidebar-toggle" id="adminSidebarToggleBtn" aria-label="Open Sidebar Navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+        <!-- Topbar Right Tools -->
+        <div class="topbar-right-side">
+          <!-- Notification Bell (redirects to 404.html) -->
+          <a href="404.html" class="topbar-icon-action-btn" aria-label="Security Notifications">
+            <i class="fa-regular fa-bell"></i>
+            <span class="action-badge-dot"></span>
+          </a>
+
+          <!-- Quick Action CTA -->
+          <a href="404.html" class="topbar-action-cta-btn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Commission</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Scrollable Tab Content Container -->
+      <div class="admin-content-area">
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 1: EXECUTIVE COCKPIT (OVERVIEW)            -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel active" id="tab-overview">
+
+          <!-- Section 1: Executive KPI Metrics Grid (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Real-Time Atelier Intelligence</span>
+                <h2 class="section-heading-title">Maison Executive Cockpit</h2>
+                <p class="section-heading-sub">Consolidated high-jewelry sales, vault reserves, and active European atelier commissions.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-file-export"></i><span>Export P&amp;L Dossier</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <!-- KPI 1 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">YTD Maison Revenue</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-vault"></i></div>
+                </div>
+                <div class="metric-card-val">$ 28.45M</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-chart-line"></i> +22.4%</span>
+                  <span>vs. FY2025 Target</span>
+                </div>
+              </div>
+
+              <!-- KPI 2 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Total Vault Asset Value</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-gem"></i></div>
+                </div>
+                <div class="metric-card-val">$ 64.20M</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-chart-line"></i> +18.6%</span>
+                  <span>1,842 Certified cts</span>
+                </div>
+              </div>
+
+              <!-- KPI 3 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Active Bespoke Suites</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-compass-drafting"></i></div>
+                </div>
+                <div class="metric-card-val">42 Suites</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral"><i class="fa-solid fa-shield-halved"></i> 100% Insured</span>
+                  <span>Avg: $340K / Suite</span>
+                </div>
+              </div>
+
+              <!-- KPI 4 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Gross Atelier Margin</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-scale-balanced"></i></div>
+                </div>
+                <div class="metric-card-val">44.8%</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-chart-line"></i> +3.2%</span>
+                  <span>Hedging Efficiency</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Master Revenue & Valuation Chart (Interactive 1Y, 3Y, 5Y) -->
+          <section class="admin-section-block">
+            <div class="master-graph-card">
+              <div class="graph-card-header-bar">
+                <div class="graph-header-meta">
+                  <h3 class="graph-card-main-title" id="adminGraphTitle">Consolidated Haute Joaillerie Revenue &amp; Vault Index</h3>
+                  <p class="graph-card-sub-desc" id="adminGraphSubtitle">Aggregated transaction volumes and certified Sotheby's / Christie's benchmark valuation.</p>
+                </div>
+                <div class="graph-period-pill-group">
+                  <button type="button" class="graph-period-btn active" data-period="1y">1 Year</button>
+                  <button type="button" class="graph-period-btn" data-period="3y">3 Years</button>
+                  <button type="button" class="graph-period-btn" data-period="5y">5 Years</button>
+                </div>
+              </div>
+
+              <!-- Graph View 1: 1 Year -->
+              <div class="admin-graph-view" id="adminGraph1y">
+                <div class="svg-graph-stage">
+                  <svg viewBox="0 0 1000 240" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="adminGrad1y" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#dfb775" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#dfb775" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="40" x2="1000" y2="40" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="220" x2="1000" y2="220" stroke="rgba(229,197,131,0.18)" />
+                    <path d="M 50,195 Q 160,175 260,140 T 480,120 T 700,75 T 900,45 L 950,38 L 950,220 L 50,220 Z" fill="url(#adminGrad1y)" />
+                    <path d="M 50,195 Q 160,175 260,140 T 480,120 T 700,75 T 900,45 L 950,38" fill="none" stroke="#dfb775" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="50" cy="195" r="5" fill="#06070a" stroke="#dfb775" stroke-width="2" />
+                    <circle cx="260" cy="140" r="5" fill="#06070a" stroke="#dfb775" stroke-width="2" />
+                    <circle cx="480" cy="120" r="5" fill="#06070a" stroke="#dfb775" stroke-width="2" />
+                    <circle cx="700" cy="75" r="5" fill="#06070a" stroke="#dfb775" stroke-width="2" />
+                    <circle cx="950" cy="38" r="6" fill="#dfb775" stroke="#ffffff" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="graph-milestones-row">
+                  <span>Q1 2026: $5.8M (Vendôme Salon)</span>
+                  <span>Q2 2026: $7.2M (Geneva Auction)</span>
+                  <span>Q3 2026: $8.4M (Private Viewings)</span>
+                  <span>Q4 2026: $7.05M (Bridal High Season)</span>
+                  <strong style="color: var(--admin-gold);">Current FY2026 Run Rate: $28.45M (+22.4%)</strong>
+                </div>
+              </div>
+
+              <!-- Graph View 2: 3 Years -->
+              <div class="admin-graph-view" id="adminGraph3y" style="display: none;">
+                <div class="svg-graph-stage">
+                  <svg viewBox="0 0 1000 240" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="adminGrad3y" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="40" x2="1000" y2="40" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="220" x2="1000" y2="220" stroke="rgba(16,185,129,0.18)" />
+                    <path d="M 50,210 C 180,200 300,165 420,135 C 550,105 680,110 780,65 L 950,35 L 950,220 L 50,220 Z" fill="url(#adminGrad3y)" />
+                    <path d="M 50,210 C 180,200 300,165 420,135 C 550,105 680,110 780,65 L 950,35" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="50" cy="210" r="5" fill="#06070a" stroke="#10b981" stroke-width="2" />
+                    <circle cx="300" cy="165" r="5" fill="#06070a" stroke="#10b981" stroke-width="2" />
+                    <circle cx="550" cy="105" r="5" fill="#06070a" stroke="#10b981" stroke-width="2" />
+                    <circle cx="780" cy="65" r="5" fill="#06070a" stroke="#10b981" stroke-width="2" />
+                    <circle cx="950" cy="35" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="graph-milestones-row">
+                  <span>2024 Initial Reserve: $14.2M</span>
+                  <span>2024 Expansion: $18.5M</span>
+                  <span>2025 Sourcing Peak: $23.1M</span>
+                  <span>2025 Vendôme Consolidation: $25.4M</span>
+                  <strong style="color: var(--admin-emerald);">3-Year Aggregate Growth: +100.3%</strong>
+                </div>
+              </div>
+
+              <!-- Graph View 3: 5 Years -->
+              <div class="admin-graph-view" id="adminGraph5y" style="display: none;">
+                <div class="svg-graph-stage">
+                  <svg viewBox="0 0 1000 240" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="adminGrad5y" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="0" y1="40" x2="1000" y2="40" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="160" x2="1000" y2="160" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                    <line x1="0" y1="220" x2="1000" y2="220" stroke="rgba(56,189,248,0.18)" />
+                    <path d="M 50,215 C 160,210 260,185 380,155 C 500,125 600,115 720,75 L 950,30 L 950,220 L 50,220 Z" fill="url(#adminGrad5y)" />
+                    <path d="M 50,215 C 160,210 260,185 380,155 C 500,125 600,115 720,75 L 950,30" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="50" cy="215" r="5" fill="#06070a" stroke="#38bdf8" stroke-width="2" />
+                    <circle cx="260" cy="185" r="5" fill="#06070a" stroke="#38bdf8" stroke-width="2" />
+                    <circle cx="500" cy="125" r="5" fill="#06070a" stroke="#38bdf8" stroke-width="2" />
+                    <circle cx="720" cy="75" r="5" fill="#06070a" stroke="#38bdf8" stroke-width="2" />
+                    <circle cx="950" cy="30" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+                  </svg>
+                </div>
+                <div class="graph-milestones-row">
+                  <span>2022 Foundation: $8.9M</span>
+                  <span>2023 Antwerp Sourcing: $12.1M</span>
+                  <span>2024 Geneva Depository: $17.6M</span>
+                  <span>2025 Asian Ultra-HNW Expansion: $24.8M</span>
+                  <strong style="color: var(--admin-sapphire);">5-Year Cumulative Index: +219.6%</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Global Flagship Salon Performance (Cards & Progress Bars) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">International Presence</span>
+                <h3 class="section-heading-title">Global Salon Performance</h3>
+                <p class="section-heading-sub">Direct allocation and quarterly quotas across our 4 primary haute joaillerie salons.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-location-dot"></i><span>Salon Directory</span></a>
+            </div>
+
+            <div class="salon-grid-cards-4">
+              <!-- Salon 1 -->
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <div class="salon-name-wrap">
+                    <strong>Place Vendôme Salon</strong>
+                    <span>Paris &bull; France</span>
+                  </div>
+                  <span class="salon-status-indicator"><i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> Active</span>
+                </div>
+                <div class="salon-revenue-num">$ 11.80M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 88%;"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Target: $13.5M</span>
+                  <strong style="color: var(--admin-gold);">88% of Quota</strong>
+                </div>
+              </div>
+
+              <!-- Salon 2 -->
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <div class="salon-name-wrap">
+                    <strong>Geneva Vault Depository</strong>
+                    <span>Rue du Rhône &bull; Switzerland</span>
+                  </div>
+                  <span class="salon-status-indicator"><i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> Active</span>
+                </div>
+                <div class="salon-revenue-num">$ 9.20M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 92%; background: linear-gradient(90deg, #10b981, #6ee7b7);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Target: $10.0M</span>
+                  <strong style="color: var(--admin-emerald);">92% of Quota</strong>
+                </div>
+              </div>
+
+              <!-- Salon 3 -->
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <div class="salon-name-wrap">
+                    <strong>Mayfair Private Salon</strong>
+                    <span>New Bond Street &bull; London</span>
+                  </div>
+                  <span class="salon-status-indicator"><i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> Active</span>
+                </div>
+                <div class="salon-revenue-num">$ 4.60M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 76%; background: linear-gradient(90deg, #38bdf8, #93c5fd);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Target: $6.0M</span>
+                  <strong style="color: var(--admin-sapphire);">76% of Quota</strong>
+                </div>
+              </div>
+
+              <!-- Salon 4 -->
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <div class="salon-name-wrap">
+                    <strong>Coimbatore Flagship Atelier</strong>
+                    <span>Tamil Nadu &bull; India</span>
+                  </div>
+                  <span class="salon-status-indicator"><i class="fa-solid fa-circle" style="font-size: 0.45rem;"></i> Active</span>
+                </div>
+                <div class="salon-revenue-num">$ 2.85M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 95%; background: linear-gradient(90deg, #c084fc, #f472b6);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Target: $3.0M</span>
+                  <strong style="color: var(--admin-amethyst);">95% of Quota</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Live Atelier Pipeline & Expedited Armored Dispatches -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Production Logistics</span>
+                <h3 class="section-heading-title">Atelier Milestone Tracker</h3>
+                <p class="section-heading-sub">End-to-end provenance timeline from raw diamond sourcing to certified white-glove courier.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-truck-shield"></i><span>Escort Radar</span></a>
+            </div>
+
+            <div class="pipeline-stages-container">
+              <!-- Stage 1 -->
+              <div class="pipeline-stage-step">
+                <div class="step-icon-number">1</div>
+                <div class="step-meta-col">
+                  <strong>Gem Sourcing &amp; GIA</strong>
+                  <span>Antwerp &bull; Kimberley Protocol</span>
+                  <div style="color: #6ee7b7; font-size: 0.7rem; margin-top: 4px;"><i class="fa-solid fa-check"></i> 100% Cleared</div>
+                </div>
+              </div>
+
+              <!-- Stage 2 -->
+              <div class="pipeline-stage-step">
+                <div class="step-icon-number">2</div>
+                <div class="step-meta-col">
+                  <strong>CAD Wax Modeling</strong>
+                  <span>Geneva Design Studio</span>
+                  <div style="color: #6ee7b7; font-size: 0.7rem; margin-top: 4px;"><i class="fa-solid fa-check"></i> Approved</div>
+                </div>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="pipeline-stage-step">
+                <div class="step-icon-number">3</div>
+                <div class="step-meta-col">
+                  <strong>Gold Casting &amp; Setting</strong>
+                  <span>Master Goldsmith Atelier</span>
+                  <div style="color: var(--admin-gold); font-size: 0.7rem; margin-top: 4px;"><i class="fa-solid fa-spinner fa-spin"></i> In Benchwork</div>
+                </div>
+              </div>
+
+              <!-- Stage 4 -->
+              <div class="pipeline-stage-step">
+                <div class="step-icon-number">4</div>
+                <div class="step-meta-col">
+                  <strong>Swiss Hallmarking</strong>
+                  <span>Geneva Assay Office</span>
+                  <div style="color: var(--admin-text-dim); font-size: 0.7rem; margin-top: 4px;">Queue: #58102</div>
+                </div>
+              </div>
+
+              <!-- Stage 5 -->
+              <div class="pipeline-stage-step">
+                <div class="step-icon-number">5</div>
+                <div class="step-meta-col">
+                  <strong>Armored Escort Delivery</strong>
+                  <span>Malca-Amit Zurich to Paris</span>
+                  <div style="color: var(--admin-text-dim); font-size: 0.7rem; margin-top: 4px;">Departure: 14:00 CET</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 2: VAULT & INVENTORY (CATALOG & RESERVES)  -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel" id="tab-inventory">
+
+          <!-- Section 1: Raw Diamond & Bullion Metrics (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Physical Asset Vault</span>
+                <h2 class="section-heading-title">Vault Reserves &amp; Diamond Stock</h2>
+                <p class="section-heading-sub">Certified GIA loose stones, 24K bullion reserves, and high-jewelry inventory.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-plus"></i><span>Add New Jewelry Piece</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Certified Diamonds</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-gem"></i></div>
+                </div>
+                <div class="metric-card-val">1,842.5 cts</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-check-double"></i> 100% GIA Certified</span>
+                  <span>248 D-Flawless</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">24K Fine Gold Bullion</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-coins"></i></div>
+                </div>
+                <div class="metric-card-val">85.40 kg</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-chart-line"></i> $2,784.60/oz</span>
+                  <span>Geneva Depository</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Platinum 950 Reserves</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-ring"></i></div>
+                </div>
+                <div class="metric-card-val">42.10 kg</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral">Hallmark 950 Pt</span>
+                  <span>Paris Assay Office</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Rare Colored Diamonds</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                </div>
+                <div class="metric-card-val">64 Stones</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">Fancy Vivid Pink / Blue</span>
+                  <span>$18.4M Value</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: High Jewelry Specimen Inventory Showcase (Cards & Images) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Haute Joaillerie Register</span>
+                <h3 class="section-heading-title">Custody Masterpieces</h3>
+                <p class="section-heading-sub">Fine jewelry pieces in stock across our gold, silver, and certified diamond showcases.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-filter"></i><span>Filter Atelier Stock</span></a>
+            </div>
+
+            <div class="specimen-cards-grid-4">
+              <!-- Item 1 -->
+              <div class="admin-inventory-card">
+                <div class="inventory-card-media">
+                  <img src="images/sec2(1).webp" alt="Celeste Diamond Ring">
+                  <span class="inventory-card-chip"><i class="fa-solid fa-lock"></i> Geneva Vault</span>
+                </div>
+                <div class="inventory-card-body">
+                  <div>
+                    <span class="inventory-category-tag">Solitaire Atelier</span>
+                    <h4 class="inventory-card-title">Celeste Diamond Ring</h4>
+                    <div class="spec-specs-list">
+                      <div class="spec-specs-row"><span>GIA Report:</span><strong>#582910481</strong></div>
+                      <div class="spec-specs-row"><span>Carat &amp; Cut:</span><strong>2.84 cts &bull; Round Brilliant</strong></div>
+                      <div class="spec-specs-row"><span>Metal Alloy:</span><strong>18K Yellow Gold</strong></div>
+                    </div>
+                  </div>
+                  <div class="inventory-card-footer">
+                    <span class="inventory-price-val">$ 5,950.00</span>
+                    <a href="404.html" class="admin-outline-btn" style="padding: 5px 10px; font-size: 0.7rem;">Dossier</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="admin-inventory-card">
+                <div class="inventory-card-media">
+                  <img src="images/sec2(2).webp" alt="Astraea Emerald Cut Suite">
+                  <span class="inventory-card-chip"><i class="fa-solid fa-lock"></i> Paris Depository</span>
+                </div>
+                <div class="inventory-card-body">
+                  <div>
+                    <span class="inventory-category-tag">Royal Diamond Atelier</span>
+                    <h4 class="inventory-card-title">Astraea Emerald Solitaire</h4>
+                    <div class="spec-specs-list">
+                      <div class="spec-specs-row"><span>GIA Report:</span><strong>#619284729</strong></div>
+                      <div class="spec-specs-row"><span>Carat &amp; Cut:</span><strong>3.42 cts &bull; Emerald Cut</strong></div>
+                      <div class="spec-specs-row"><span>Metal Alloy:</span><strong>Platinum 950</strong></div>
+                    </div>
+                  </div>
+                  <div class="inventory-card-footer">
+                    <span class="inventory-price-val">$ 14,200.00</span>
+                    <a href="404.html" class="admin-outline-btn" style="padding: 5px 10px; font-size: 0.7rem;">Dossier</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="admin-inventory-card">
+                <div class="inventory-card-media">
+                  <img src="images/sec2(3).webp" alt="Seraphina Diamond Necklace">
+                  <span class="inventory-card-chip"><i class="fa-solid fa-lock"></i> Mayfair Vault</span>
+                </div>
+                <div class="inventory-card-body">
+                  <div>
+                    <span class="inventory-category-tag">Haute Bridal Suite</span>
+                    <h4 class="inventory-card-title">Seraphina Cascade Collier</h4>
+                    <div class="spec-specs-list">
+                      <div class="spec-specs-row"><span>GIA Report:</span><strong>#729481920</strong></div>
+                      <div class="spec-specs-row"><span>Carat &amp; Cut:</span><strong>18.50 cts Total Pave</strong></div>
+                      <div class="spec-specs-row"><span>Metal Alloy:</span><strong>18K White Gold</strong></div>
+                    </div>
+                  </div>
+                  <div class="inventory-card-footer">
+                    <span class="inventory-price-val">$ 38,500.00</span>
+                    <a href="404.html" class="admin-outline-btn" style="padding: 5px 10px; font-size: 0.7rem;">Dossier</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div class="admin-inventory-card">
+                <div class="inventory-card-media">
+                  <img src="images/sec2(4).webp" alt="Elysian Diamond Ear pendants">
+                  <span class="inventory-card-chip"><i class="fa-solid fa-lock"></i> Geneva Vault</span>
+                </div>
+                <div class="inventory-card-body">
+                  <div>
+                    <span class="inventory-category-tag">Earrings Atelier</span>
+                    <h4 class="inventory-card-title">Elysian Diamond Pendants</h4>
+                    <div class="spec-specs-list">
+                      <div class="spec-specs-row"><span>GIA Report:</span><strong>#839201948</strong></div>
+                      <div class="spec-specs-row"><span>Carat &amp; Cut:</span><strong>4.12 cts &bull; Pear Brilliant</strong></div>
+                      <div class="spec-specs-row"><span>Metal Alloy:</span><strong>18K Rose Gold</strong></div>
+                    </div>
+                  </div>
+                  <div class="inventory-card-footer">
+                    <span class="inventory-price-val">$ 8,750.00</span>
+                    <a href="404.html" class="admin-outline-btn" style="padding: 5px 10px; font-size: 0.7rem;">Dossier</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Precious Metal Alloy Stocks & Real-Time Spot Price -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Raw Material Logistics</span>
+                <h3 class="section-heading-title">Bullion &amp; Metal Alloy Balances</h3>
+                <p class="section-heading-sub">Physical ingots allocated for casting at our European and Asian master benchworks.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-coins"></i><span>Spot Rebalancing</span></a>
+            </div>
+
+            <div class="kpi-cards-grid-3">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Fine Gold 24K (999.9)</span>
+                  <strong style="color: var(--admin-emerald); font-size: 0.75rem;">+0.84% Live</strong>
+                </div>
+                <div class="metric-card-val">$ 2,784.60 / oz</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 85%;"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Physical Holding: 85.4 kg</span>
+                  <span>Value: $7.64M</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Pure Platinum 950</span>
+                  <strong style="color: var(--admin-emerald); font-size: 0.75rem;">+1.12% Live</strong>
+                </div>
+                <div class="metric-card-val">$ 982.40 / oz</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 68%; background: linear-gradient(90deg, #38bdf8, #93c5fd);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Physical Holding: 42.1 kg</span>
+                  <span>Value: $1.33M</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Pure Silver (Investment Grade)</span>
+                  <strong style="color: var(--admin-ruby); font-size: 0.75rem;">-0.32% Live</strong>
+                </div>
+                <div class="metric-card-val">$ 32.18 / oz</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 52%; background: linear-gradient(90deg, #c084fc, #f472b6);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Physical Holding: 120.0 kg</span>
+                  <span>Value: $124.2K</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: High Jewelry Asset Register Table -->
+          <section class="admin-section-block">
+            <div class="admin-table-container">
+              <div class="admin-table-header-bar">
+                <div class="table-title-wrap">
+                  <h4>Gold, Silver &amp; Diamond Inventory Ledger</h4>
+                  <p>Comprehensive tracking of vaulted items, provenance numbers, and insurance tags.</p>
+                    <div class="table-scroll-pill-ctrls">
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-left" aria-label="Scroll table left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="table-mobile-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll Ledger</span>
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-right" aria-label="Scroll table right"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-download"></i><span>Audit CSV</span></a>
+              </div>
+
+              <div class="admin-table-responsive"><table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Jewelry Asset</th>
+                    <th>Category</th>
+                    <th>Gemological Weight</th>
+                    <th>Valuation</th>
+                    <th>Custody Depository</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="table-specimen-cell">
+                        <img src="images/sec2(1).webp" alt="Celeste Ring" class="table-specimen-thumb">
+                        <div class="table-specimen-meta">
+                          <strong>Celeste Diamond Ring</strong>
+                          <span>SKU: MS-RNG-2026-01</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Solitaire Atelier</td>
+                    <td>2.84 cts D-FL</td>
+                    <td>$ 5,950.00</td>
+                    <td>Geneva Vault (Bay 4)</td>
+                    <td><span class="status-chip status-secured"><i class="fa-solid fa-lock"></i> Secured</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Review</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="table-specimen-cell">
+                        <img src="images/sec2(2).webp" alt="Astraea Ring" class="table-specimen-thumb">
+                        <div class="table-specimen-meta">
+                          <strong>Astraea Emerald Solitaire</strong>
+                          <span>SKU: MS-RNG-2026-08</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Royal Diamond Atelier</td>
+                    <td>3.42 cts Emerald</td>
+                    <td>$ 14,200.00</td>
+                    <td>Paris Place Vendôme</td>
+                    <td><span class="status-chip status-secured"><i class="fa-solid fa-lock"></i> Secured</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Review</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="table-specimen-cell">
+                        <img src="images/sec2(5).webp" alt="Aurelia Tiara" class="table-specimen-thumb">
+                        <div class="table-specimen-meta">
+                          <strong>Aurelia Imperial Tiara</strong>
+                          <span>SKU: MS-TIA-2026-02</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Haute Crown Suite</td>
+                    <td>24.80 cts Pavé</td>
+                    <td>$ 88,400.00</td>
+                    <td>Zurich Bonded Vault</td>
+                    <td><span class="status-chip status-atelier"><i class="fa-solid fa-hammer"></i> In Benchmark</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Review</a></td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <div class="table-specimen-cell">
+                        <img src="images/sec2(3).webp" alt="Seraphina Cascade" class="table-specimen-thumb">
+                        <div class="table-specimen-meta">
+                          <strong>Seraphina Cascade Collier</strong>
+                          <span>SKU: MS-NCK-2026-14</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>Bridal High Jewelry</td>
+                    <td>18.50 cts D-VVS1</td>
+                    <td>$ 38,500.00</td>
+                    <td>London Mayfair</td>
+                    <td><span class="status-chip status-transit"><i class="fa-solid fa-plane"></i> In Escort</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Review</a></td>
+                  </tr>
+                </tbody>
+              </table>
+                          </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 3: BESPOKE COMMISSIONS & ORDERS            -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel" id="tab-orders">
+
+          <!-- Section 1: Order Pipeline Metrics (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Client Commission Ledger</span>
+                <h2 class="section-heading-title">Bespoke Orders &amp; High Commissions</h2>
+                <p class="section-heading-sub">Custom commissions in fabrication, setting, and insured armored courier dispatch.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-plus"></i><span>Create Commission</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Active Commissions</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-compass-drafting"></i></div>
+                </div>
+                <div class="metric-card-val">42 Suites</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">+8 vs Last Month</span>
+                  <span>100% In Budget</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Committed Volume</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                </div>
+                <div class="metric-card-val">$ 14.28M</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">Escrow Secured</span>
+                  <span>Wire Verified</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">In Benchmark Setting</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-hammer"></i></div>
+                </div>
+                <div class="metric-card-val">18 Suites</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral">Geneva &bull; Paris</span>
+                  <span>Lead Time: 14 Days</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">In Armored Escort</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-truck-shield"></i></div>
+                </div>
+                <div class="metric-card-val">6 Shipments</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">Malca-Amit / Brink's</span>
+                  <span>Fully Insured</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: High-Value Bespoke Commission Spotlight (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Priority VIP Commissions</span>
+                <h3 class="section-heading-title">Master Atelier Spotlight</h3>
+                <p class="section-heading-sub">Fine jewelry orders and custom commissions prepared for customer delivery.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-list-check"></i><span>Production Schedule</span></a>
+            </div>
+
+            <div class="kpi-cards-grid-3">
+              <!-- Spotlight 1 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <div>
+                    <span class="metric-card-label">Commission #CMS-9842</span>
+                    <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: #fff; margin-top: 2px;">Royal Archduchess Suite</h4>
+                  </div>
+                  <span class="status-chip status-atelier">In Setting</span>
+                </div>
+                <p style="font-size: 0.74rem; color: var(--admin-text-muted); margin-bottom: 12px;">
+                  34.50-carat Colombian Emerald and D-Flawless diamond necklace with matching chandelier drops.
+                </p>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Customer:</span><strong>Lady Eleanor Vance</strong></div>
+                  <div class="spec-specs-row"><span>Total Escrow:</span><strong>$ 840,000.00 USD</strong></div>
+                  <div class="spec-specs-row"><span>Delivery Salon:</span><strong>Geneva Depository</strong></div>
+                </div>
+                <div class="metric-telemetry-row" style="margin-top: 6px;">
+                  <span style="color: var(--admin-gold);">Target: Dec 12, 2026</span>
+                  <a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Inspect CAD</a>
+                </div>
+              </div>
+
+              <!-- Spotlight 2 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <div>
+                    <span class="metric-card-label">Commission #CMS-9849</span>
+                    <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: #fff; margin-top: 2px;">Solitaire Eternity Diadem</h4>
+                  </div>
+                  <span class="status-chip status-secured">Hallmarked</span>
+                </div>
+                <p style="font-size: 0.74rem; color: var(--admin-text-muted); margin-bottom: 12px;">
+                  Platinum 950 diadem set with 8 rare radiant-cut diamonds sourced from the Argyle deposit.
+                </p>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Customer:</span><strong>Lord Henry Montgomery</strong></div>
+                  <div class="spec-specs-row"><span>Total Escrow:</span><strong>$ 520,000.00 USD</strong></div>
+                  <div class="spec-specs-row"><span>Delivery Salon:</span><strong>Place Vendôme Paris</strong></div>
+                </div>
+                <div class="metric-telemetry-row" style="margin-top: 6px;">
+                  <span style="color: var(--admin-emerald);">Target: Nov 28, 2026</span>
+                  <a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Inspect CAD</a>
+                </div>
+              </div>
+
+              <!-- Spotlight 3 -->
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <div>
+                    <span class="metric-card-label">Commission #CMS-9855</span>
+                    <h4 style="font-family: var(--font-serif); font-size: 1.15rem; color: #fff; margin-top: 2px;">Aethelgard Sapphire Ring</h4>
+                  </div>
+                  <span class="status-chip status-transit">Armored Escort</span>
+                </div>
+                <p style="font-size: 0.74rem; color: var(--admin-text-muted); margin-bottom: 12px;">
+                  12.40-carat unheated Ceylon Royal Blue sapphire flanked by Cadillac-cut side diamonds.
+                </p>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Customer:</span><strong>Countess Sophia De Valois</strong></div>
+                  <div class="spec-specs-row"><span>Total Escrow:</span><strong>$ 395,000.00 USD</strong></div>
+                  <div class="spec-specs-row"><span>Delivery Salon:</span><strong>Coimbatore Flagship</strong></div>
+                </div>
+                <div class="metric-telemetry-row" style="margin-top: 6px;">
+                  <span style="color: var(--admin-sapphire);">ETA: Tomorrow 11:30</span>
+                  <a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Live Radar</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Armored Escort Courier Flight Tracker -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">High-Security Logistics</span>
+                <h3 class="section-heading-title">Armored Courier Dispatches</h3>
+                <p class="section-heading-sub">Real-time diplomatic pouch and Brink's bullion transport routes.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-satellite"></i><span>GPS Telemetry</span></a>
+            </div>
+
+            <div class="salon-grid-cards-4">
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Flight LX-284 (Zurich to Paris)</strong>
+                  <span class="status-chip status-transit">In Air</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 6px 0;">Brink's Secure Diplomatic Courier</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 72%;"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Cargo: $2.4M Gemstones</span>
+                  <strong>ETA: 45 min</strong>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Flight BA-802 (Geneva to London)</strong>
+                  <span class="status-chip status-transit">In Air</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 6px 0;">Malca-Amit Armored Escort</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 40%; background: linear-gradient(90deg, #38bdf8, #93c5fd);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Cargo: Seraphina Cascade</span>
+                  <strong>ETA: 1h 20m</strong>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Armored Van GVA-4 (Geneva Vault)</strong>
+                  <span class="status-chip status-secured">Delivered</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 6px 0;">Assay Office to Central Vault</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 100%; background: linear-gradient(90deg, #10b981, #6ee7b7);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Cargo: 15kg 24K Ingots</span>
+                  <strong style="color: var(--admin-emerald);">Completed</strong>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Flight AI-144 (Paris to Coimbatore)</strong>
+                  <span class="status-chip status-atelier">Pre-Boarding</span>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--admin-text-muted); margin: 6px 0;">Private Courier Diplomatic Escort</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 15%; background: linear-gradient(90deg, #c084fc, #f472b6);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Cargo: Celeste Ring Dossier</span>
+                  <strong>Dep: 16:30 CET</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Master Order Register Table -->
+          <section class="admin-section-block">
+            <div class="admin-table-container">
+              <div class="admin-table-header-bar">
+                <div class="table-title-wrap">
+                  <h4>Live Orders &amp; High Transactions</h4>
+                  <p>Real-time financial status, client settlement, and delivery milestones.</p>
+                    <div class="table-scroll-pill-ctrls">
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-left" aria-label="Scroll table left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="table-mobile-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll Ledger</span>
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-right" aria-label="Scroll table right"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-file-invoice"></i><span>Download Ledger</span></a>
+              </div>
+
+              <div class="admin-table-responsive"><table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Order Dossier</th>
+                    <th>Customer Name</th>
+                    <th>Pieces Commissioned</th>
+                    <th>Total Settlement</th>
+                    <th>Payment Route</th>
+                    <th>Fulfillment</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#ORD-2026-881</strong></td>
+                    <td>Lady Eleanor Vance</td>
+                    <td>Celeste Diamond Ring (18K)</td>
+                    <td><strong>$ 5,950.00 USD</strong></td>
+                    <td>Wire &bull; UBS Geneva</td>
+                    <td><span class="status-chip status-secured">Delivered</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Invoice</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>#ORD-2026-882</strong></td>
+                    <td>Lord Henry Montgomery</td>
+                    <td>Astraea Emerald Solitaire</td>
+                    <td><strong>$ 14,200.00 USD</strong></td>
+                    <td>Swift MT103 Private</td>
+                    <td><span class="status-chip status-transit">In Escort</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Invoice</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>#ORD-2026-883</strong></td>
+                    <td>Countess Sophia De Valois</td>
+                    <td>Seraphina Cascade Collier</td>
+                    <td><strong>$ 38,500.00 USD</strong></td>
+                    <td>Crypto Escrow (USDC)</td>
+                    <td><span class="status-chip status-atelier">In Benchwork</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Invoice</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>#ORD-2026-884</strong></td>
+                    <td>Archduke Maximillian</td>
+                    <td>Aurelia Imperial Tiara</td>
+                    <td><strong>$ 88,400.00 USD</strong></td>
+                    <td>Private Banking Zurich</td>
+                    <td><span class="status-chip status-atelier">Hallmark Testing</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Invoice</a></td>
+                  </tr>
+                </tbody>
+              </table>
+                          </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 4: VIP CLIENTÈLE & SALONS                  -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel" id="tab-clients">
+
+          <!-- Section 1: Patron CRM Metrics (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Ultra-High Net Worth CRM</span>
+                <h2 class="section-heading-title">Customer Directory &amp; VIP Accounts</h2>
+                <p class="section-heading-sub">Registered customers, boutique appointments, and jewelry order history.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-user-plus"></i><span>Add Customer</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Obsidian Sovereigns</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-crown"></i></div>
+                </div>
+                <div class="metric-card-val">14 VIP Customers</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">&gt; $2M Lifetime Spend</span>
+                  <span>Royal Family Tier</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Imperial Solitaires</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-gem"></i></div>
+                </div>
+                <div class="metric-card-val">48 Gold Customers</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">&gt; $500K Lifetime</span>
+                  <span>Priority Allocations</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Heritage Collectors</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-boxes-stacked"></i></div>
+                </div>
+                <div class="metric-card-val">112 Silver Customers</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral">Annual Salon Guests</span>
+                  <span>Private Viewings</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Avg. Customer Order Value</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-wallet"></i></div>
+                </div>
+                <div class="metric-card-val">$ 410,500</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up"><i class="fa-solid fa-chart-line"></i> +14.8% YoY</span>
+                  <span>High Retention</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Private Salon Appointments Schedule (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Concierge Schedule</span>
+                <h3 class="section-heading-title">Upcoming Private Salon Viewings</h3>
+                <p class="section-heading-sub">Dedicated master goldsmith consultations booked across global ateliers.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-calendar"></i><span>Full Calendar</span></a>
+            </div>
+
+            <div class="salon-grid-cards-4">
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Lady Eleanor Vance</strong>
+                  <span class="status-chip status-atelier">Today 14:00</span>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--admin-text-muted); margin: 6px 0;">Place Vendôme Private Salon A</div>
+                <p style="font-size: 0.72rem; color: var(--admin-text-dim);">Reviewing Astraea Emerald necklace sketches with Chief Gemsetter Henri Laurent.</p>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Lord Henry Montgomery</strong>
+                  <span class="status-chip status-secured">Today 16:30</span>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--admin-text-muted); margin: 6px 0;">Geneva Depository Viewing Bay 2</div>
+                <p style="font-size: 0.72rem; color: var(--admin-text-dim);">Private inspection of certified 5.4-carat D-Flawless cushion cut solitaire.</p>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Countess Sophia De Valois</strong>
+                  <span class="status-chip status-transit">Tomorrow 11:00</span>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--admin-text-muted); margin: 6px 0;">Virtual VR Salon (London Link)</div>
+                <p style="font-size: 0.72rem; color: var(--admin-text-dim);">3D CAD interactive preview of Seraphina bridal suite with live jeweler rendering.</p>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Baroness Katherine Thorne</strong>
+                  <span class="status-chip status-atelier">Friday 15:00</span>
+                </div>
+                <div style="font-size: 0.72rem; color: var(--admin-text-muted); margin: 6px 0;">Coimbatore Flagship Salon</div>
+                <p style="font-size: 0.72rem; color: var(--admin-text-dim);">Annual jewelry cleaning &amp; gold polishing renewal for 8 fine jewelry pieces.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: High-Net-Worth Patron Dossiers (Profiles) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Client Intelligence</span>
+                <h3 class="section-heading-title">Customer Profiles &amp; Jewelry Preferences</h3>
+                <p class="section-heading-sub">Confidential client sizing, gemological preferences, and historical allocations.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-address-book"></i><span>Full Registry</span></a>
+            </div>
+
+            <div class="kpi-cards-grid-3">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #dfb775, #996515);">EV</div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Lady Eleanor Vance</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-gold);">Obsidian Sovereign &bull; Geneva</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Ring Size (US):</span><strong>6 (16.5 mm)</strong></div>
+                  <div class="spec-specs-row"><span>Preferred Metal:</span><strong>18K Yellow Gold &bull; Platinum</strong></div>
+                  <div class="spec-specs-row"><span>Favorite Gemstone:</span><strong>Colombian Emerald &bull; D-FL Diamond</strong></div>
+                  <div class="spec-specs-row"><span>Dedicated Jeweler:</span><strong>Henri Laurent (Master Goldsmith)</strong></div>
+                  <div class="spec-specs-row"><span>Lifetime Spend:</span><strong style="color: var(--admin-gold);">$ 1,840,000 USD</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Access Client Dossier</a>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #10b981, #065f46);">HM</div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Lord Henry Montgomery</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-emerald);">Imperial Solitaire &bull; London</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Ring Size (US):</span><strong>9 (19.0 mm)</strong></div>
+                  <div class="spec-specs-row"><span>Preferred Metal:</span><strong>Platinum 950</strong></div>
+                  <div class="spec-specs-row"><span>Favorite Gemstone:</span><strong>Fancy Vivid Blue Diamonds</strong></div>
+                  <div class="spec-specs-row"><span>Dedicated Jeweler:</span><strong>Beatrice Fontaine (Gemology)</strong></div>
+                  <div class="spec-specs-row"><span>Lifetime Spend:</span><strong style="color: var(--admin-emerald);">$ 740,000 USD</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Access Client Dossier</a>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #38bdf8, #1e3a8a);">SD</div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Countess Sophia De Valois</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-sapphire);">Obsidian Sovereign &bull; Paris</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Ring Size (US):</span><strong>5.5 (16.1 mm)</strong></div>
+                  <div class="spec-specs-row"><span>Preferred Metal:</span><strong>18K White &amp; Rose Gold</strong></div>
+                  <div class="spec-specs-row"><span>Favorite Gemstone:</span><strong>Burmese Rubies &bull; Royal Blue</strong></div>
+                  <div class="spec-specs-row"><span>Dedicated Jeweler:</span><strong>Henri Laurent (Master Goldsmith)</strong></div>
+                  <div class="spec-specs-row"><span>Lifetime Spend:</span><strong style="color: var(--admin-sapphire);">$ 2,150,000 USD</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Access Client Dossier</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Patron CRM Ledger Table -->
+          <section class="admin-section-block">
+            <div class="admin-table-container">
+              <div class="admin-table-header-bar">
+                <div class="table-title-wrap">
+                  <h4>Customer Activity &amp; Inquiries Register</h4>
+                  <p>Inquiries received from website contact forms, concierge hotlines, and private salons.</p>
+                    <div class="table-scroll-pill-ctrls">
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-left" aria-label="Scroll table left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="table-mobile-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll Ledger</span>
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-right" aria-label="Scroll table right"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-envelope-open-text"></i><span>Export Inquiries</span></a>
+              </div>
+
+              <div class="admin-table-responsive"><table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Email Address</th>
+                    <th>Inquiry Category</th>
+                    <th>Date / Time</th>
+                    <th>Assigned Salon</th>
+                    <th>Follow-Up Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Eleanor Vance</strong></td>
+                    <td>customer@stackly.com</td>
+                    <td>Bespoke Heirloom Commission</td>
+                    <td>Today, 09:14 CET</td>
+                    <td>Geneva Depository</td>
+                    <td><span class="status-chip status-secured">Responded</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Open</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Lord Henry Montgomery</strong></td>
+                    <td>montgomery@mayfair.uk</td>
+                    <td>Rare Solitaire Sourcing</td>
+                    <td>Yesterday, 17:42 GMT</td>
+                    <td>London Mayfair</td>
+                    <td><span class="status-chip status-atelier">In Review</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Open</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Sophia De Valois</strong></td>
+                    <td>sophia@vendome.fr</td>
+                    <td>Private Salon Viewing</td>
+                    <td>16 Nov 2026</td>
+                    <td>Place Vendôme</td>
+                    <td><span class="status-chip status-secured">Confirmed</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Open</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Maximillian Thorne</strong></td>
+                    <td>m.thorne@zurich.ch</td>
+                    <td>Vault Custody Renewal</td>
+                    <td>15 Nov 2026</td>
+                    <td>Zurich Depository</td>
+                    <td><span class="status-chip status-secured">Processed</span></td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Open</a></td>
+                  </tr>
+                </tbody>
+              </table>
+                          </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 5: FINANCIAL LEDGER & BULLION HEDGE        -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel" id="tab-financials">
+
+          <!-- Section 1: Financial Health KPIs (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Corporate Treasury</span>
+                <h2 class="section-heading-title">Financial Ledger &amp; Bullion Hedge</h2>
+                <p class="section-heading-sub">Audited treasury balances, metal hedging contracts, and Swiss fiduciary compliance.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-receipt"></i><span>Fiduciary Report</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Net Operating Income</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-coins"></i></div>
+                </div>
+                <div class="metric-card-val">$ 12.42M</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">+24.1% vs Budget</span>
+                  <span>EBITDA 43.6%</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Bullion Hedge Ratio</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-shield-halved"></i></div>
+                </div>
+                <div class="metric-card-val">94.2%</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">Zero Spot Volatility</span>
+                  <span>Forward Covered</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Insured Vault Custody</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-landmark"></i></div>
+                </div>
+                <div class="metric-card-val">$ 120.0M</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral">Lloyd's of London</span>
+                  <span>Specie Policy Active</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Tax &amp; Duty Compliance</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-stamp"></i></div>
+                </div>
+                <div class="metric-card-val">100%</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">Swiss &bull; EU Cleared</span>
+                  <span>Audit Clean</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Bullion vs Diamond Hedge Chart (Graph) -->
+          <section class="admin-section-block">
+            <div class="master-graph-card">
+              <div class="graph-card-header-bar">
+                <div class="graph-header-meta">
+                  <h3 class="graph-card-main-title">Bullion Hedge vs Rare Gem Appreciation Index</h3>
+                  <p class="graph-card-sub-desc">Gold forward positions protecting inventory margins against currency swings.</p>
+                </div>
+                <span class="status-chip status-secured"><i class="fa-solid fa-check"></i> 100% Fully Hedged</span>
+              </div>
+
+              <div class="svg-graph-stage">
+                <svg viewBox="0 0 1000 240" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="hedgeGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#dfb775" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="#dfb775" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                  <line x1="0" y1="120" x2="1000" y2="120" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                  <line x1="0" y1="190" x2="1000" y2="190" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4,4" />
+                  <!-- Gold Line -->
+                  <path d="M 50,180 Q 200,160 350,130 T 650,90 T 950,45" fill="none" stroke="#dfb775" stroke-width="3" />
+                  <!-- Gemstone Index Line -->
+                  <path d="M 50,200 Q 200,180 350,140 T 650,80 T 950,30" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6,4" />
+                  <circle cx="950" cy="45" r="5" fill="#dfb775" />
+                  <circle cx="950" cy="30" r="5" fill="#10b981" />
+                </svg>
+              </div>
+
+              <div class="graph-milestones-row">
+                <span style="color: var(--admin-gold);"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> 24K Gold Forward Index (+18.4%)</span>
+                <span style="color: var(--admin-emerald);"><i class="fa-solid fa-circle" style="font-size: 0.5rem;"></i> D-Flawless Scintillation Benchmark (+26.2%)</span>
+                <span>London Bullion Market (LBMA) Cleared</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Revenue Stream Distribution (Cards & Progress) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Revenue Allocation</span>
+                <h3 class="section-heading-title">Atelier Revenue Streams</h3>
+                <p class="section-heading-sub">Proportional revenue split across custom suites, high solitaires, and restorations.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-chart-pie"></i><span>Stream Analytics</span></a>
+            </div>
+
+            <div class="salon-grid-cards-4">
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>High Jewelry Solitaires</strong>
+                  <strong style="color: var(--admin-gold);">42%</strong>
+                </div>
+                <div class="salon-revenue-num">$ 11.95M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 42%;"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Solitaire Rings &bull; Pendants</span>
+                  <span>Margin: 48%</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Bespoke Bridal Suites</strong>
+                  <strong style="color: var(--admin-emerald);">31%</strong>
+                </div>
+                <div class="salon-revenue-num">$ 8.82M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 31%; background: linear-gradient(90deg, #10b981, #6ee7b7);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Full Bridal Parures</span>
+                  <span>Margin: 46%</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Rare Gem Sourcing</strong>
+                  <strong style="color: var(--admin-sapphire);">15%</strong>
+                </div>
+                <div class="salon-revenue-num">$ 4.26M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 15%; background: linear-gradient(90deg, #38bdf8, #93c5fd);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Direct Diamond Brokerage</span>
+                  <span>Margin: 32%</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Atelier Restoration</strong>
+                  <strong style="color: var(--admin-amethyst);">12%</strong>
+                </div>
+                <div class="salon-revenue-num">$ 3.42M</div>
+                <div class="progress-track-bar">
+                  <div class="progress-fill-bar" style="width: 12%; background: linear-gradient(90deg, #c084fc, #f472b6);"></div>
+                </div>
+                <div class="metric-telemetry-row">
+                  <span>Heritage Estate Care</span>
+                  <span>Margin: 65%</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Treasury Wire Reconciliation Table -->
+          <section class="admin-section-block">
+            <div class="admin-table-container">
+              <div class="admin-table-header-bar">
+                <div class="table-title-wrap">
+                  <h4>Fiduciary Wire Transfer &amp; Settlement Ledger</h4>
+                  <p>Swift MT103 logs, escrow clearances, and bullion purchase disbursements.</p>
+                    <div class="table-scroll-pill-ctrls">
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-left" aria-label="Scroll table left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="table-mobile-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll Ledger</span>
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-right" aria-label="Scroll table right"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-stamp"></i><span>Stamp Audit</span></a>
+              </div>
+
+              <div class="admin-table-responsive"><table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Transfer ID</th>
+                    <th>Counterparty Bank</th>
+                    <th>Direction</th>
+                    <th>Settlement Value</th>
+                    <th>Compliance Status</th>
+                    <th>Time Stamp</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>SWIFT-948102</strong></td>
+                    <td>UBS Switzerland (Geneva)</td>
+                    <td><span class="status-chip status-secured">&plus; Inflow</span></td>
+                    <td><strong>$ 840,000.00 USD</strong></td>
+                    <td>Kimberley &bull; Cleared</td>
+                    <td>Today, 10:18 CET</td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">MT103</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>SWIFT-948103</strong></td>
+                    <td>Credit Suisse / Mayfair UK</td>
+                    <td><span class="status-chip status-secured">&plus; Inflow</span></td>
+                    <td><strong>$ 520,000.00 USD</strong></td>
+                    <td>AML Level 3 Cleared</td>
+                    <td>Today, 09:44 GMT</td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">MT103</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>DISB-29401</strong></td>
+                    <td>Antwerp Diamond Bourse</td>
+                    <td><span class="status-chip status-atelier">&minus; Outflow</span></td>
+                    <td><strong>$ 1,250,000.00 EUR</strong></td>
+                    <td>Rough Diamond Batch</td>
+                    <td>Yesterday, 16:20 CET</td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Receipt</a></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>LBMA-88410</strong></td>
+                    <td>Metalor Technologies SA</td>
+                    <td><span class="status-chip status-atelier">&minus; Outflow</span></td>
+                    <td><strong>$ 890,000.00 CHF</strong></td>
+                    <td>24K Ingot Allocation</td>
+                    <td>16 Nov 2026</td>
+                    <td><a href="404.html" class="admin-outline-btn" style="padding: 4px 8px; font-size: 0.7rem;">Assay</a></td>
+                  </tr>
+                </tbody>
+              </table>
+                          </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================================================== -->
+        <!-- TAB PANEL 6: ATELIERS & DEPOSITORY SECURITY          -->
+        <!-- ==================================================== -->
+        <div class="admin-tab-panel" id="tab-ateliers">
+
+          <!-- Section 1: Workshop & Benchwork Metrics (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Haute Craftsmanship &bull; Cleanroom ISO 5</span>
+                <h2 class="section-heading-title">Ateliers &amp; Depository Security</h2>
+                <p class="section-heading-sub">Master goldsmith benches, gemology laboratories, and underground vault climate controls.</p>
+              </div>
+              <div class="section-right-tools">
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-lock"></i><span>Vault Lockdown Test</span></a>
+              </div>
+            </div>
+
+            <div class="kpi-cards-grid-4">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Master Goldsmiths</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-gold);"><i class="fa-solid fa-hammer"></i></div>
+                </div>
+                <div class="metric-card-val">18 Artisans</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">100% Station Occupancy</span>
+                  <span>Bench Efficiency</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Gemology Lab Spectrometry</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-emerald);"><i class="fa-solid fa-microscope"></i></div>
+                </div>
+                <div class="metric-card-val">6 Scientists</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">FTIR &bull; Raman Calibrated</span>
+                  <span>Synthetic Reject: 100%</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Vault Nitrogen Purity</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-sapphire);"><i class="fa-solid fa-wind"></i></div>
+                </div>
+                <div class="metric-card-val">99.4%</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-neutral">Anti-Oxidation Seal</span>
+                  <span>Depository Bay 1-6</span>
+                </div>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-amethyst"></div>
+                <div class="metric-card-head">
+                  <span class="metric-card-label">Biometric Security Status</span>
+                  <div class="metric-card-icon-badge" style="color: var(--admin-amethyst);"><i class="fa-solid fa-fingerprint"></i></div>
+                </div>
+                <div class="metric-card-val">Zero Breaches</div>
+                <div class="metric-telemetry-row">
+                  <span class="telemetry-delta-tag delta-up">24/7 Armed Monitoring</span>
+                  <span>Geneva Depository</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 2: Depository Climate & Telemetry Sensors (Cards) -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Environmental Diagnostics</span>
+                <h3 class="section-heading-title">Vault Climate Diagnostics</h3>
+                <p class="section-heading-sub">Sealed climate chambers preserving rare pearls, platinum luster, and unblemished diamonds.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-gauge"></i><span>Recalibrate</span></a>
+            </div>
+
+            <div class="salon-grid-cards-4">
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Vault Temperature</strong>
+                  <span class="status-chip status-secured">Optimal</span>
+                </div>
+                <div class="salon-revenue-num" style="color: #6ee7b7;">19.2&deg;C</div>
+                <div class="metric-telemetry-row">
+                  <span>Target Range: 18&deg;C - 21&deg;C</span>
+                  <span>Sensor: Sensirion SHT40</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Relative Humidity</strong>
+                  <span class="status-chip status-secured">Optimal</span>
+                </div>
+                <div class="salon-revenue-num" style="color: #6ee7b7;">45.0%</div>
+                <div class="metric-telemetry-row">
+                  <span>Target Range: 42% - 48%</span>
+                  <span>Natural Pearl Chamber</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Seismic Vibration Index</strong>
+                  <span class="status-chip status-secured">Quiescent</span>
+                </div>
+                <div class="salon-revenue-num" style="color: #6ee7b7;">0.002 g</div>
+                <div class="metric-telemetry-row">
+                  <span>Bedrock Sub-Vault 4</span>
+                  <span>Geneva Limestone</span>
+                </div>
+              </div>
+
+              <div class="salon-card">
+                <div class="salon-card-head">
+                  <strong>Cleanroom Particle Count</strong>
+                  <span class="status-chip status-secured">ISO Class 5</span>
+                </div>
+                <div class="salon-revenue-num" style="color: var(--admin-gold);">&lt; 3,520 / m&sup3;</div>
+                <div class="metric-telemetry-row">
+                  <span>HEPA Ultra-Filtration</span>
+                  <span>Diamond Setting Room</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 3: Master Goldsmith & Artisan Roster -->
+          <section class="admin-section-block">
+            <div class="section-header-row">
+              <div>
+                <span class="section-eyebrow">Artisan Profiles</span>
+                <h3 class="section-heading-title">Master Goldsmiths &amp; Gemologists</h3>
+                <p class="section-heading-sub">Accredited master jewelers responsible for Maison Stackly high jewelry creations.</p>
+              </div>
+              <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-medal"></i><span>Master Guild</span></a>
+            </div>
+
+            <div class="kpi-cards-grid-3">
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-gold"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #dfb775, #b8860b);"><i class="fa-solid fa-gem"></i></div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Henri Laurent</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-gold);">Chief Master Goldsmith &bull; Place Vendôme</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Years with Maison:</span><strong>28 Years</strong></div>
+                  <div class="spec-specs-row"><span>Specialty:</span><strong>Invisible Setting &bull; Solitaires</strong></div>
+                  <div class="spec-specs-row"><span>Current Suite:</span><strong>Royal Archduchess Suite</strong></div>
+                  <div class="spec-specs-row"><span>Security Clearance:</span><strong>Depository Level 4</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Station Diagnostics</a>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-emerald"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #10b981, #065f46);"><i class="fa-solid fa-microscope"></i></div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Dr. Beatrice Fontaine</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-emerald);">Lead Gemologist (FGA / GIA GG) &bull; Geneva</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Years with Maison:</span><strong>16 Years</strong></div>
+                  <div class="spec-specs-row"><span>Specialty:</span><strong>Spectroscopic Gem Provenance</strong></div>
+                  <div class="spec-specs-row"><span>Current Suite:</span><strong>Argyle Pink Diamond Batch</strong></div>
+                  <div class="spec-specs-row"><span>Security Clearance:</span><strong>Depository Level 5</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Station Diagnostics</a>
+              </div>
+
+              <div class="executive-metric-card">
+                <div class="card-top-accent accent-sapphire"></div>
+                <div class="table-specimen-cell" style="margin-bottom: 12px;">
+                  <div class="director-avatar-box" style="background: linear-gradient(135deg, #38bdf8, #1e3a8a);"><i class="fa-solid fa-computer"></i></div>
+                  <div>
+                    <strong style="color: #fff; font-size: 0.95rem;">Liam Chen</strong>
+                    <span style="font-size: 0.72rem; color: var(--admin-sapphire);">Head of 3D CAD &bull; Geneva Studio</span>
+                  </div>
+                </div>
+                <div class="spec-specs-list">
+                  <div class="spec-specs-row"><span>Years with Maison:</span><strong>9 Years</strong></div>
+                  <div class="spec-specs-row"><span>Specialty:</span><strong>Parametric Jewelry Sculpting</strong></div>
+                  <div class="spec-specs-row"><span>Current Suite:</span><strong>Solitaire Diadem CAD</strong></div>
+                  <div class="spec-specs-row"><span>Security Clearance:</span><strong>Studio Level 3</strong></div>
+                </div>
+                <a href="404.html" class="admin-outline-btn" style="width: 100%; justify-content: center;">Station Diagnostics</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Section 4: Vault Access Biometric Audit Trail -->
+          <section class="admin-section-block">
+            <div class="admin-table-container">
+              <div class="admin-table-header-bar">
+                <div class="table-title-wrap">
+                  <h4>Depository Biometric &amp; Vault Access Audit</h4>
+                  <p>Real-time physical vault access timestamps and dual-key authorization logs.</p>
+                    <div class="table-scroll-pill-ctrls">
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-left" aria-label="Scroll table left"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span class="table-mobile-scroll-hint"><i class="fa-solid fa-arrows-left-right"></i> Scroll Ledger</span>
+                    <button type="button" class="table-scroll-arrow-btn table-scroll-btn-right" aria-label="Scroll table right"><i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+                <a href="404.html" class="admin-outline-btn"><i class="fa-solid fa-shield"></i><span>Security Logs</span></a>
+              </div>
+
+              <div class="admin-table-responsive"><table class="admin-data-table">
+                <thead>
+                  <tr>
+                    <th>Entry Timestamp</th>
+                    <th>Personnel</th>
+                    <th>Depository Vault Bay</th>
+                    <th>Auth Protocol</th>
+                    <th>Reason / Activity</th>
+                    <th>Security Flag</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Today 10:14:02 CET</strong></td>
+                    <td>Director Julian Sterling</td>
+                    <td>Geneva Central Depository (Bay 1)</td>
+                    <td>Iris Scan &plus; Master Fob</td>
+                    <td>Gold &amp; Diamond Stock Intake (#58291)</td>
+                    <td><span class="status-chip status-secured">Authorized</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Today 09:22:15 CET</strong></td>
+                    <td>Dr. Beatrice Fontaine</td>
+                    <td>Geneva Gemology Lab Safe (Bay 3)</td>
+                    <td>Biometric &plus; Dual Key</td>
+                    <td>GIA Spectroscopic Scanning</td>
+                    <td><span class="status-chip status-secured">Authorized</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Yesterday 18:30:00 CET</strong></td>
+                    <td>Henri Laurent</td>
+                    <td>Place Vendôme Workshop Vault</td>
+                    <td>Keycard &plus; PIN</td>
+                    <td>Securing Archduchess Suite Overnight</td>
+                    <td><span class="status-chip status-secured">Authorized</span></td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>16 Nov 2026 14:10:00 CET</strong></td>
+                    <td>Malca-Amit Escort Guard #4</td>
+                    <td>Zurich Bonded Transit Vault</td>
+                    <td>Diplomatic Security Clearance</td>
+                    <td>Pouch Handoff for Paris Flight</td>
+                    <td><span class="status-chip status-secured">Authorized</span></td>
+                  </tr>
+                </tbody>
+              </table>
+                          </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      
+      // 1. SYNC DYNAMIC ADMIN IDENTITY FROM LOCALSTORAGE
+      function syncAdminIdentity() {
+        let adminEmail = 'director@stackly.com';
+        let adminName = 'Director Julian Sterling';
+
+        try {
+          const storedEmail = localStorage.getItem('admindashboard_email') || localStorage.getItem('userdashboard_email');
+          const storedName = localStorage.getItem('admindashboard_name') || localStorage.getItem('userdashboard_name');
+          if (storedEmail) adminEmail = storedEmail;
+          if (storedName && storedName !== 'Esteemed Patron') adminName = storedName;
+        } catch (err) {}
+
+        const nameEl = document.getElementById('adminDirectorName');
+        if (nameEl) nameEl.textContent = adminName;
+      }
+
+      syncAdminIdentity();
+
+      // 2. SIDEBAR TAB SWITCHING LOGIC (6 ADMIN TABS)
+      const navTabs = document.querySelectorAll('.admin-nav-item');
+      const tabPanels = document.querySelectorAll('.admin-tab-panel');
+
+      function switchAdminTab(targetTab, shouldScrollToTop) {
+        navTabs.forEach(function (tab) {
+          if (tab.getAttribute('data-tab') === targetTab) {
+            tab.classList.add('active');
+          } else {
+            tab.classList.remove('active');
+          }
+        });
+
+        tabPanels.forEach(function (panel) {
+          if (panel.id === 'tab-' + targetTab) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        });
+
+        // Close mobile drawer if open
+        const sidebar = document.getElementById('adminSidebar');
+        if (sidebar) sidebar.classList.remove('mobile-open');
+
+        try {
+          sessionStorage.setItem('admin_last_tab', targetTab);
+        } catch (err) {}
+
+        if (shouldScrollToTop !== false) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          try {
+            sessionStorage.setItem('admin_last_scroll_y', '0');
+          } catch (err) {}
+        }
+      }
+
+      navTabs.forEach(function (tab) {
+        tab.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = this.getAttribute('data-tab');
+          if (target) {
+            window.location.hash = target;
+            switchAdminTab(target, true);
+          }
+        });
+      });
+
+      // Restore active tab and exact scroll position when returning (e.g. from 404 page)
+      function restoreAdminPosition() {
+        let targetTab = 'overview';
+        let shouldRestoreScroll = false;
+        let savedScrollY = 0;
+
+        try {
+          const isReturning = sessionStorage.getItem('admin_returning_from_404');
+          const storedTab = sessionStorage.getItem('admin_last_tab');
+          const storedY = sessionStorage.getItem('admin_last_scroll_y');
+
+          if (isReturning === 'true' || storedY !== null) {
+            shouldRestoreScroll = true;
+            if (storedTab) targetTab = storedTab;
+            if (storedY) savedScrollY = parseInt(storedY, 10) || 0;
+            sessionStorage.removeItem('admin_returning_from_404');
+          } else if (window.location.hash) {
+            targetTab = window.location.hash.replace('#', '');
+          }
+        } catch (err) {
+          if (window.location.hash) {
+            targetTab = window.location.hash.replace('#', '');
+          }
+        }
+
+        if (targetTab) {
+          const exists = document.getElementById('tab-' + targetTab);
+          if (exists) {
+            switchAdminTab(targetTab, false);
+          }
+        }
+
+        if (shouldRestoreScroll && savedScrollY > 0) {
+          if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
+          window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+          setTimeout(function () {
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+          }, 30);
+          setTimeout(function () {
+            window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+          }, 120);
+        }
+      }
+
+      restoreAdminPosition();
+
+      window.addEventListener('pageshow', function (e) {
+        try {
+          const isReturning = sessionStorage.getItem('admin_returning_from_404');
+          if (isReturning === 'true' || e.persisted) {
+            restoreAdminPosition();
+          }
+        } catch (err) {}
+      });
+
+      // 3. COMPANY LOGO CLICK: RELOADS AND REDIRECTS TO OVERVIEW TAB
+      const logoLink = document.getElementById('adminLogoLink');
+      if (logoLink) {
+        logoLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          try {
+            sessionStorage.removeItem('admin_last_scroll_y');
+            sessionStorage.removeItem('admin_last_tab');
+            sessionStorage.removeItem('admin_returning_from_404');
+          } catch (err) {}
+          window.location.href = 'admindashboard.html';
+        });
+      }
+
+      // 4. SIGNOUT FUNCTIONALITY: CLEARS SESSION AND REDIRECTS TO LOGIN.HTML
+      const signOutBtn = document.getElementById('dashboardSignOutBtn');
+      if (signOutBtn) {
+        signOutBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          try {
+            localStorage.removeItem('admindashboard_active_session');
+            localStorage.removeItem('userdashboard_active_session');
+          } catch (err) {}
+          window.location.href = 'login.html';
+        });
+      }
+
+      // 5. MOBILE SIDEBAR TOGGLE
+      const sidebarToggleBtn = document.getElementById('adminSidebarToggleBtn');
+      const sidebar = document.getElementById('adminSidebar');
+      if (sidebarToggleBtn && sidebar) {
+        sidebarToggleBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          sidebar.classList.toggle('mobile-open');
+        });
+      }
+      const sidebarCloseBtn = document.getElementById('adminSidebarCloseBtn');
+      if (sidebarCloseBtn && sidebar) {
+        sidebarCloseBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          sidebar.classList.remove('mobile-open');
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (sidebar && sidebar.classList.contains('mobile-open') && !sidebar.contains(e.target) && e.target !== sidebarToggleBtn) {
+          sidebar.classList.remove('mobile-open');
+        }
+      });
+
+      // 6. EXECUTIVE OVERVIEW GRAPH PERIOD FILTER SWITCHER (1Y, 3Y, 5Y)
+      const periodBtns = document.querySelectorAll('.graph-period-btn');
+      const graphViews = {
+        '1y': {
+          view: document.getElementById('adminGraph1y'),
+          title: 'Consolidated Haute Joaillerie Revenue & Vault Index',
+          subtitle: 'Aggregated transaction volumes and certified Sotheby\'s / Christie\'s benchmark valuation.'
+        },
+        '3y': {
+          view: document.getElementById('adminGraph3y'),
+          title: '3-Year Multi-Salon Revenue Growth & Expansion Trajectory',
+          subtitle: 'Accelerated three-year revenue curve across Paris Place Vendôme, Geneva, and Asian ateliers (+100.3%).'
+        },
+        '5y': {
+          view: document.getElementById('adminGraph5y'),
+          title: '5-Year Heritage Treasury Valuation & Sotheby\'s Benchmark',
+          subtitle: 'Five-year continuous capital appreciation benchmark outperforming luxury equities (+219.6%).'
+        }
+      };
+
+      periodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const period = this.getAttribute('data-period');
+          if (!period || !graphViews[period]) return;
+
+          periodBtns.forEach(function (b) { b.classList.remove('active'); });
+          this.classList.add('active');
+
+          Object.keys(graphViews).forEach(function (key) {
+            const item = graphViews[key];
+            if (item.view) {
+              item.view.style.display = (key === period) ? 'block' : 'none';
+            }
+          });
+
+          const titleEl = document.getElementById('adminGraphTitle');
+          const subEl = document.getElementById('adminGraphSubtitle');
+          if (titleEl) titleEl.textContent = graphViews[period].title;
+          if (subEl) subEl.textContent = graphViews[period].subtitle;
+        });
+      });
+
+      // 7. ALL OTHER ICONS, BUTTONS, AND TEXT LINKS REDIRECT TO 404.HTML
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('#adminLogoLink')) return;
+        if (e.target.closest('.admin-nav-item')) return;
+        if (e.target.closest('#dashboardSignOutBtn')) return;
+        if (e.target.closest('#adminSidebarToggleBtn')) return;
+        if (e.target.closest('#adminSidebarCloseBtn')) return;
+        if (e.target.closest('.graph-period-btn')) return;
+
+        const actionElement = e.target.closest('a, button, .admin-outline-btn');
+        if (actionElement) {
+          e.preventDefault();
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const activeTab = document.querySelector('.admin-nav-item.active');
+          const activeTabId = activeTab ? activeTab.getAttribute('data-tab') : 'overview';
+
+          try {
+            sessionStorage.setItem('admin_last_scroll_y', currentY.toString());
+            sessionStorage.setItem('admin_last_tab', activeTabId);
+            sessionStorage.setItem('admin_returning_from_404', 'true');
+          } catch (err) {}
+
+          window.location.href = '404.html';
+        }
+      });
+
+    });
+        // 7. INTERACTIVE HORIZONTAL TABLE SCROLL BUTTONS FOR MOBILE/TABLET
+        document.querySelectorAll('.table-scroll-btn-left').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const container = this.closest('.admin-table-container');
+            if (container) {
+              const scrollBox = container.querySelector('.admin-table-responsive');
+              if (scrollBox) scrollBox.scrollBy({ left: -260, behavior: 'smooth' });
+            }
+          });
+        });
+
+        document.querySelectorAll('.table-scroll-btn-right').forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const container = this.closest('.admin-table-container');
+            if (container) {
+              const scrollBox = container.querySelector('.admin-table-responsive');
+              if (scrollBox) scrollBox.scrollBy({ left: 260, behavior: 'smooth' });
+            }
+          });
+        });
+  </script>
+</body>
+</html>

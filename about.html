@@ -1,0 +1,3833 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — Haute Joaillerie | Maison Stackly</title>
+  
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Material Symbols (Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+  <!-- Core Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ==========================================================================
+       MAISON STACKLY — ABOUT HERO & FEATURES
+       Exact Match to Master Reference Screenshots (Image 1, 2, 3)
+       ========================================================================== */
+    :root {
+      --color-gold-ref: #dfb775;
+      --color-gold-light: #f5dfb8;
+      --color-noir: #000000;
+      --color-card-bg: #07080a;
+      --font-serif-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-body-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: var(--font-body-sans);
+      overflow-x: hidden;
+    }
+
+    /* --------------------------------------------------------------------------
+       1. HERO SECTION: FULL-CANVAS IMMERSIVE NOIR WITH MODEL BACKGROUND
+       -------------------------------------------------------------------------- */
+    .about-hero-master {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 120px clamp(24px, 5vw, 80px) 70px;
+    }
+
+    /* Background Model with Earring (Exact Match to Image 1 & 2) */
+    .hero-model-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72%;
+      height: 100%;
+      background-image: url('images/about/retouch_ @lenajoy777 _photographer_ Petra Sartoris (1).webp');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      filter: contrast(1.06) brightness(0.92);
+      will-change: transform;
+    }
+
+    /* Gradient Masks: Blends Seamlessly into Pitch Black on Left & Bottom */
+    .hero-model-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(to right, #000000 0%, #000000 18%, rgba(0,0,0,0.82) 42%, rgba(0,0,0,0.18) 72%, transparent 100%),
+        linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, transparent 20%, transparent 75%, #000000 100%);
+    }
+
+    /* Content Wrapper */
+    .hero-master-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* --------------------------------------------------------------------------
+       2. MASSIVE SPLIT-TEXT HEADLINE: "Our story" (Exact Match to Image 1 & 2)
+          "O" is Gold, "ur" is White
+          "stor" is White, "y" is Gold
+       -------------------------------------------------------------------------- */
+    .hero-headline-block {
+      font-family: var(--font-serif-display);
+      font-size: clamp(105px, 16.5vw, 230px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      margin-bottom: clamp(36px, 5.5vw, 65px);
+      user-select: none;
+      position: relative;
+      z-index: 3;
+    }
+
+    .headline-row {
+      display: flex;
+      align-items: baseline;
+      overflow: visible;
+      position: relative;
+    }
+
+    .headline-row.row-story {
+      padding-bottom: 0.18em;
+      margin-bottom: -0.08em;
+    }
+
+    .char-glide {
+      display: inline-block;
+      overflow: visible;
+      will-change: transform, opacity, filter;
+      padding-right: 0.02em;
+    }
+
+    .color-gold {
+      color: var(--color-gold-ref);
+      filter: drop-shadow(0 2px 24px rgba(223, 183, 117, 0.35));
+    }
+
+    .color-white {
+      color: #ffffff;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    /* --------------------------------------------------------------------------
+       3. CIRCULAR VIDEO & NARRATIVE BLOCK (Exact Match to Image 2)
+       -------------------------------------------------------------------------- */
+    .hero-sub-block {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, 3.5vw, 46px);
+      max-width: 760px;
+      position: relative;
+      z-index: 3;
+      margin-top: 6px;
+    }
+
+    /* Video Circle with Orbital Arc Line */
+    .video-circle-wrapper {
+      position: relative;
+      width: clamp(130px, 12vw, 160px);
+      height: clamp(130px, 12vw, 160px);
+      flex-shrink: 0;
+    }
+
+    /* Outer Celestial Orbital Arc Line (Exact Match to Image 2) */
+    .video-orbital-arc {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      pointer-events: none;
+      animation: arcSpin 28s linear infinite;
+    }
+
+    @keyframes arcSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* The Circular Looping Video Frame */
+    .video-circle-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(223, 183, 117, 0.2);
+      background-color: #000000;
+    }
+
+    .video-circle-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Floating Pause/Play Button (Exact Match to Image 2) */
+    .video-pause-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(10, 10, 10, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .video-pause-btn:hover {
+      background: var(--color-gold-ref);
+      color: #000000;
+      border-color: var(--color-gold-ref);
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    /* Narrative Text & Visit Shop Button */
+    .hero-narrative-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-narrative-text {
+      font-family: var(--font-body-sans);
+      font-size: clamp(13.5px, 1.3vw, 15.5px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: #c8c5be;
+      max-width: 440px;
+      margin: 0;
+    }
+
+    /* Split-Box Button [ Arrow Icon | Visit shop ] (Exact Match to Image 2) */
+    .hero-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .split-btn-arrow {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .split-btn-arrow i {
+      transition: transform 0.3s ease;
+    }
+
+    .split-btn-text {
+      height: 46px;
+      padding: 0 24px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-left: none;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      font-family: var(--font-body-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .hero-split-btn:hover .split-btn-arrow {
+      background: var(--color-gold-ref);
+      color: #000000;
+    }
+
+    .hero-split-btn:hover .split-btn-arrow i {
+      transform: translateX(3px);
+    }
+
+    .hero-split-btn:hover .split-btn-text {
+      border-color: var(--color-gold-ref);
+      color: var(--color-gold-ref);
+      background: rgba(223, 183, 117, 0.08);
+    }
+
+    /* --------------------------------------------------------------------------
+       4. TICKER / MARQUEE BANNER (Exact Match to Image 2 & 3)
+       -------------------------------------------------------------------------- */
+    .about-marquee-bar {
+      position: relative;
+      z-index: 5;
+      background: #08090b;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      animation: marqueeGlide 34s linear infinite;
+    }
+
+    .about-marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #e5e2dc;
+    }
+
+    /* Gold Rosette Badge Emblem {%} */
+    .rosette-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      color: var(--color-gold-ref);
+      font-size: 15px;
+    }
+
+    @keyframes marqueeGlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --------------------------------------------------------------------------
+       5. 4 CORE BRAND PILLARS / FEATURES GRID (Exact Match to Image 3)
+          Free shipping | Authentic products | Lifetime warranty | Signature gift
+       -------------------------------------------------------------------------- */
+    .about-pillars-section {
+      position: relative;
+      background-color: #000000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 4;
+    }
+
+    .pillars-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pillar-col {
+      padding: clamp(40px, 5vw, 68px) clamp(20px, 2.5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.35s ease;
+    }
+
+    .pillar-col:last-child {
+      border-right: none;
+    }
+
+    .pillar-col:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Gold Outline SVG Icon */
+    .pillar-icon-box {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 28px;
+      color: var(--color-gold-ref);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .pillar-icon-box svg {
+      width: 44px;
+      height: 44px;
+      stroke: var(--color-gold-ref);
+      stroke-width: 1.8;
+      fill: none;
+    }
+
+    .pillar-col:hover .pillar-icon-box {
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .pillar-heading {
+      font-family: var(--font-serif-display);
+      font-size: clamp(20px, 1.8vw, 24px);
+      font-weight: 400;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .pillar-desc {
+      font-family: var(--font-body-sans);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #9c9891;
+      margin: 0;
+    }
+
+    /* --------------------------------------------------------------------------
+       6. "OUR VALUES" SECTION: 3-LAYER STEPPED EXPANDING IMAGE & PINNED SCRUB
+          (Exact Match to User Reference Images 1, 2, 3, 4, 5)
+       -------------------------------------------------------------------------- */
+    .about-values-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(60px, 6vh, 90px) clamp(24px, 4vw, 70px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .values-section-container {
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(40px, 5vw, 90px);
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* --------------------------------------------------------------------------
+       LEFT: 3 STEPPED IMAGE LAYERS THAT EXPAND & MERGE INTO ONE FULL IMAGE
+       -------------------------------------------------------------------------- */
+    .values-image-col {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .values-layers-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: clamp(560px, 76vh, 860px);
+      margin: 0 auto;
+    }
+
+    /* Base Styling for All 3 Image Layers */
+    .values-layer {
+      position: absolute;
+      overflow: hidden;
+      box-sizing: border-box;
+      will-change: top, left, right, width, height, transform;
+    }
+
+    /* Layer 1: Master Full-Size Base (Matching Image 3) */
+    .values-layer.layer-1 {
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    /* Layer 2: Middle Stepped Layer (Offset Down & Inward, Matching Image 4) */
+    .values-layer.layer-2 {
+      top: 15%;
+      left: 11%;
+      right: 11%;
+      bottom: 0;
+      z-index: 2;
+    }
+
+    /* Layer 3: Frontmost Stepped Layer (Offset Further Down & Inward, Matching Image 4) */
+    .values-layer.layer-3 {
+      top: 30%;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      z-index: 3;
+    }
+
+    .layer-img-box {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    .layer-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: grayscale(18%) contrast(110%) brightness(0.94);
+    }
+
+    /* Thin White Borders (Exact Match to Images 1, 2, 4) */
+    .layer-border {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      box-sizing: border-box;
+    }
+
+    .layer-border.outer-border {
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.95);
+    }
+
+    .layer-border.inner-border {
+      border-color: rgba(255, 255, 255, 0.45);
+      will-change: opacity;
+    }
+
+    /* --------------------------------------------------------------------------
+       RIGHT: REFINED TYPOGRAPHY & VALUE PILLARS (Exact Match to Images 2, 3, 4)
+       -------------------------------------------------------------------------- */
+    .values-content-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 600px;
+    }
+
+    /* Large Clean Serif Heading: "Our values" (Pure White, Image 4) */
+    .values-main-heading {
+      font-family: var(--font-serif-display);
+      font-size: clamp(48px, 5.8vw, 82px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: #ffffff;
+      margin: 0 0 clamp(24px, 3.2vw, 40px) 0;
+      letter-spacing: -0.015em;
+    }
+
+    /* Subheading / Tagline: "Where Craft Meets Soul" */
+    .values-tagline {
+      font-family: var(--font-serif-display);
+      font-size: clamp(21px, 2.2vw, 26px);
+      font-weight: 400;
+      color: #ffffff;
+      margin: 0 0 16px 0;
+      line-height: 1.25;
+      letter-spacing: 0.005em;
+    }
+
+    /* Body Description */
+    .values-body-description {
+      font-family: var(--font-body-sans);
+      font-size: clamp(14px, 1.1vw, 15.5px);
+      font-weight: 300;
+      line-height: 1.8;
+      color: #a8a39a;
+      margin: 0 0 clamp(32px, 4vw, 48px) 0;
+      max-width: 560px;
+    }
+
+    /* Value Pillars List with Glowing Gold Star Icons (Images 2 & 3) */
+    .values-bullets-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(16px, 2vw, 22px);
+      width: 100%;
+    }
+
+    .value-bullet-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(22px);
+      will-change: opacity, transform;
+    }
+
+    .value-star-icon {
+      color: var(--color-gold-ref);
+      font-size: 20px;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(223, 183, 117, 0.7));
+      flex-shrink: 0;
+    }
+
+    .value-bullet-text {
+      font-family: var(--font-serif-display);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+
+    /* --------------------------------------------------------------------------
+       RESPONSIVE REFINEMENTS
+       -------------------------------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .hero-model-bg {
+        width: 100%;
+        opacity: 0.45;
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillar-col:nth-child(2) {
+        border-right: none;
+      }
+      .pillar-col:nth-child(1),
+      .pillar-col:nth-child(2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .values-section-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .values-layers-wrapper {
+        max-width: 580px;
+        height: 620px;
+      }
+      .values-content-col {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .about-hero-master {
+        padding: 100px 20px 50px;
+      }
+      .hero-headline-block {
+        font-size: 68px;
+        margin-bottom: 24px;
+      }
+      .hero-sub-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+      .video-circle-wrapper {
+        width: 120px;
+        height: 120px;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-col {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .about-values-section {
+        padding: 60px 20px 60px;
+        min-height: auto;
+      }
+      .values-layers-wrapper {
+        max-width: 100%;
+        height: clamp(440px, 65vh, 540px);
+      }
+      .values-main-heading {
+        font-size: 44px;
+        margin-bottom: 18px;
+      }
+      .values-tagline {
+        font-size: 19px;
+      }
+    }
+
+    /* ==========================================================================
+       7. "STATS" CHECKERBOARD BENTO SECTION
+          (Exact Match to User Reference Images 1 & 2)
+       ========================================================================== */
+    .about-stats-bento-section {
+      position: relative;
+      width: 100%;
+      background-color: #000000;
+      padding: clamp(60px, 8vh, 110px) 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .stats-bento-grid {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.14); /* 1px hairline divider grid */
+      gap: 1px;
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Common Card Styling */
+    .stats-card {
+      position: relative;
+      background: #000000;
+      height: clamp(480px, 48vh, 600px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      transition: background-color 0.4s ease;
+    }
+
+    /* Media Cards (Images & Looping Video) */
+    .stats-card.card-media {
+      cursor: pointer;
+    }
+
+    .stats-card-media-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .stats-media-img,
+    .stats-media-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.0);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+      filter: contrast(106%) brightness(0.95);
+    }
+
+    .stats-card.card-media:hover .stats-media-img,
+    .stats-card.card-media:hover .stats-media-video {
+      transform: scale(1.05);
+      filter: contrast(110%) brightness(1.0);
+    }
+
+    .stats-media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.05) 40%, rgba(0, 0, 0, 0.45) 100%);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    /* "Stats" Editorial Title in Card 1 (Image 1) */
+    .stats-editorial-title {
+      position: absolute;
+      top: clamp(24px, 3.5vw, 42px);
+      left: clamp(24px, 3.5vw, 42px);
+      font-family: var(--font-serif-display);
+      font-size: clamp(44px, 4.5vw, 68px);
+      font-weight: 400;
+      line-height: 1;
+      color: #ffffff;
+      margin: 0;
+      z-index: 4;
+      letter-spacing: -0.015em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+
+    /* Stat & Counter Cards (Cards 2, 4, 6) */
+    .stats-card.card-stat {
+      padding: clamp(32px, 4vw, 50px) clamp(24px, 3vw, 42px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: #020304;
+      text-align: center;
+    }
+
+    .stats-card.card-stat:hover {
+      background: #06070a;
+    }
+
+    /* Top Brand Monogram in Card 2 (Image 1) */
+    .stat-card-top-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #e5c58a;
+      height: 40px;
+      width: 100%;
+    }
+
+    .brand-monogram-svg {
+      width: 22px;
+      height: 22px;
+      stroke: #e5c58a;
+      filter: drop-shadow(0 0 8px rgba(229, 197, 138, 0.45));
+    }
+
+    .brand-monogram-text {
+      font-family: var(--font-serif-display);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #e5c58a;
+      background: linear-gradient(135deg, #f7e7c4 0%, #e5c58a 50%, #b89355 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(229, 197, 138, 0.45));
+      display: inline-block;
+    }
+
+    /* Top Gold Star in Card 4 & 6 (Image 2) */
+    .stat-card-top-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      width: 100%;
+    }
+
+    .stat-gold-star {
+      color: #e5c58a;
+      font-size: 24px;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(229, 197, 138, 0.7));
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stats-card.card-stat:hover .stat-gold-star {
+      transform: rotate(90deg) scale(1.15);
+    }
+
+    /* Horizontal Hairline Divider Across Stat Card */
+    .stat-card-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 18px 0 0 0;
+    }
+
+    /* Center Metric & Description */
+    .stat-card-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .stat-metric-number {
+      font-family: var(--font-serif-display);
+      font-size: clamp(54px, 5.8vw, 84px);
+      font-weight: 400;
+      line-height: 1;
+      color: #e5c58a;
+      margin-bottom: 20px;
+      letter-spacing: -0.015em;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      filter: drop-shadow(0 4px 22px rgba(229, 197, 138, 0.35));
+    }
+
+    .stat-metric-symbol {
+      color: #e5c58a;
+      font-size: 0.85em;
+      margin-left: 6px;
+      font-weight: 300;
+    }
+
+    .stat-metric-description {
+      font-family: var(--font-serif-display);
+      font-size: clamp(15.5px, 1.25vw, 18px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: #ffffff;
+      margin: 0;
+      max-width: 270px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Responsive Refinements */
+    @media (max-width: 1024px) {
+      .stats-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-card {
+        height: 440px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stats-bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-card {
+        height: clamp(380px, 55vh, 440px);
+      }
+      .stats-editorial-title {
+        font-size: 38px;
+        top: 20px;
+        left: 20px;
+      }
+      .stat-metric-number {
+        font-size: 50px;
+        margin-bottom: 14px;
+      }
+    }
+
+    /* ======================================================== */
+    /* 5. "OUR TEAMS" EDITORIAL GRID SECTION STYLES             */
+    /* ======================================================== */
+    .about-teams-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      padding: clamp(30px, 4vh, 50px) clamp(20px, 2.5vw, 40px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .teams-grid-container {
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      height: clamp(600px, 86vh, 880px);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: #000000;
+      box-sizing: border-box;
+    }
+
+    .team-column {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(18px, 1.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      height: 100%;
+      position: relative;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    .team-image-card {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+      cursor: pointer;
+    }
+
+    .team-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: brightness(0.96) contrast(1.04);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-image-card:hover .team-img,
+    .team-image-card.active .team-img {
+      transform: scale(1.045);
+      filter: brightness(0.9) contrast(1.08);
+    }
+
+    .team-img-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.65) 100%);
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .team-image-card:hover .team-img-gradient,
+    .team-image-card.active .team-img-gradient {
+      opacity: 0.9;
+    }
+
+    /* Social Media Icons (Centered Near Bottom of Image) */
+    .team-social-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(16px, 2.2vw, 24px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .team-image-card:hover .team-social-overlay,
+    .team-image-card:focus .team-social-overlay,
+    .team-image-card.active .team-social-overlay {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .team-social-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-social-icon:hover {
+      background: #e5c58a;
+      border-color: #e5c58a;
+      color: #000000;
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 4px 16px rgba(229, 197, 138, 0.5);
+    }
+
+    /* Name & Role Bar */
+    .team-member-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 18px;
+      padding: 2px 2px 0 2px;
+      gap: 12px;
+    }
+
+    .team-name {
+      font-family: var(--font-serif-display);
+      font-size: clamp(20px, 1.45vw, 24px);
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: 0.015em;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    .team-role {
+      font-family: var(--font-serif-display);
+      font-size: clamp(13px, 0.9vw, 15px);
+      font-weight: 400;
+      color: #cfcfcf;
+      letter-spacing: 0.02em;
+      margin: 0;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Column 3 Split Layout */
+    .team-column-split {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100%;
+      box-sizing: border-box;
+      position: relative;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    .team-header-box {
+      padding: clamp(22px, 2.2vw, 32px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      box-sizing: border-box;
+    }
+
+    .team-section-title {
+      font-family: var(--font-serif-display);
+      font-size: clamp(38px, 3.2vw, 54px);
+      font-weight: 400;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      margin: 0 0 22px 0;
+    }
+
+    .team-view-all-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      width: fit-content;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .team-view-arrow-box {
+      width: 42px;
+      height: 42px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .team-view-arrow-box i {
+      transition: transform 0.3s ease;
+    }
+
+    .team-view-text-box {
+      height: 42px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-body-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: color 0.35s ease;
+    }
+
+    .team-view-all-btn:hover {
+      border-color: #e5c58a;
+      box-shadow: 0 4px 20px rgba(229, 197, 138, 0.25);
+    }
+
+    .team-view-all-btn:hover .team-view-arrow-box {
+      background: #e5c58a;
+      color: #000000;
+    }
+
+    .team-view-all-btn:hover .team-view-arrow-box i {
+      transform: translateX(3px);
+    }
+
+    .team-view-all-btn:hover .team-view-text-box {
+      color: #e5c58a;
+    }
+
+    .team-lower-card-box {
+      padding: clamp(18px, 1.8vw, 28px);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    /* Responsive Refinements */
+    @media (max-width: 1024px) {
+      .about-teams-section {
+        min-height: auto;
+        padding: 50px 20px;
+      }
+      .teams-grid-container {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+      .team-column {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        height: 520px;
+      }
+      .team-column-split {
+        grid-template-rows: auto auto;
+      }
+      .team-lower-card-box {
+        height: 520px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .team-column {
+        height: 440px;
+        padding: 20px;
+      }
+      .team-lower-card-box {
+        height: 440px;
+        padding: 20px;
+      }
+      .team-member-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .team-role {
+        text-align: left;
+      }
+    }
+    /* ======================================================== */
+    /* 6. "THE ATELIER" ARCHITECTURAL METIER SECTION STYLES     */
+    /* ======================================================== */
+    .about-atelier-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      padding: clamp(30px, 4vh, 50px) clamp(20px, 2.5vw, 40px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .atelier-bento-grid {
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      height: clamp(620px, 86vh, 880px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: #000000;
+      box-sizing: border-box;
+    }
+
+    .atelier-video-card {
+      position: relative;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .atelier-video-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .atelier-video-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85) contrast(1.08);
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .atelier-video-card:hover .atelier-video-media {
+      transform: scale(1.035);
+    }
+
+    .atelier-video-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.75) 100%);
+      pointer-events: none;
+    }
+
+    .atelier-editorial-title {
+      position: absolute;
+      top: clamp(24px, 3vw, 44px);
+      left: clamp(24px, 3vw, 44px);
+      font-family: var(--font-serif-display);
+      font-size: clamp(48px, 4.8vw, 76px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1;
+      margin: 0;
+      letter-spacing: -0.015em;
+      z-index: 3;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+
+    .atelier-video-bottom-bar {
+      position: absolute;
+      bottom: clamp(20px, 2.5vw, 36px);
+      left: clamp(20px, 2.5vw, 36px);
+      right: clamp(20px, 2.5vw, 36px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .atelier-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(229, 197, 138, 0.35);
+      color: #e5c58a;
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .atelier-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e5c58a;
+      box-shadow: 0 0 10px #e5c58a;
+      animation: pulseGold 2s infinite;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .atelier-video-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+
+    .atelier-video-toggle:hover {
+      background: #e5c58a;
+      border-color: #e5c58a;
+      color: #000000;
+      transform: scale(1.1);
+    }
+
+    .atelier-content-column {
+      display: grid;
+      grid-template-rows: 1.15fr 1fr;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .atelier-top-box {
+      padding: clamp(28px, 3vw, 44px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .atelier-kicker {
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e5c58a;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .atelier-statement {
+      font-family: var(--font-serif-display);
+      font-size: clamp(26px, 2.2vw, 36px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: #ffffff;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.01em;
+    }
+
+    .atelier-narrative {
+      font-family: var(--font-serif-display);
+      font-size: clamp(14.5px, 1.1vw, 16.5px);
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+      margin: 0 0 24px 0;
+    }
+
+    .atelier-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      width: fit-content;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .atelier-btn-arrow {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .atelier-btn-arrow i {
+      transition: transform 0.3s ease;
+    }
+
+    .atelier-btn-text {
+      height: 44px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-body-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: color 0.35s ease;
+    }
+
+    .atelier-split-btn:hover {
+      border-color: #e5c58a;
+      box-shadow: 0 4px 20px rgba(229, 197, 138, 0.25);
+    }
+
+    .atelier-split-btn:hover .atelier-btn-arrow {
+      background: #e5c58a;
+      color: #000000;
+    }
+
+    .atelier-split-btn:hover .atelier-btn-arrow i {
+      transform: translateX(3px);
+    }
+
+    .atelier-split-btn:hover .atelier-btn-text {
+      color: #e5c58a;
+    }
+
+    .atelier-bottom-box {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .atelier-pillar-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 clamp(24px, 2.5vw, 40px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.35s ease;
+    }
+
+    .atelier-pillar-row:last-child {
+      border-bottom: none;
+    }
+
+    .atelier-pillar-row:hover {
+      background: rgba(229, 197, 138, 0.04);
+    }
+
+    .pillar-roman {
+      font-family: var(--font-serif-display);
+      font-size: 20px;
+      color: #e5c58a;
+      font-weight: 400;
+      min-width: 28px;
+    }
+
+    .pillar-content {
+      flex: 1;
+    }
+
+    .pillar-heading {
+      font-family: var(--font-serif-display);
+      font-size: clamp(16px, 1.25vw, 19px);
+      font-weight: 500;
+      color: #ffffff;
+      margin: 0 0 3px 0;
+      letter-spacing: 0.01em;
+    }
+
+    .pillar-detail {
+      font-family: var(--font-serif-display);
+      font-size: clamp(13px, 0.95vw, 14.5px);
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* ======================================================== */
+    /* 7. "THE ARCHIVE" CURATED MARQUEE LOOKBOOK SECTION        */
+    /* ======================================================== */
+    .about-archive-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      padding: clamp(30px, 4vh, 50px) clamp(20px, 2.5vw, 40px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .archive-bento-grid {
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      height: clamp(620px, 86vh, 880px);
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: #000000;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    .archive-intro-card {
+      flex: 0 0 clamp(320px, 26vw, 420px);
+      width: clamp(320px, 26vw, 420px);
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(28px, 3vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background-color: #000000;
+      box-sizing: border-box;
+      z-index: 3;
+    }
+
+    .archive-kicker {
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e5c58a;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .archive-title {
+      font-family: var(--font-serif-display);
+      font-size: clamp(38px, 3.4vw, 56px);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.1;
+      margin: 0 0 18px 0;
+      letter-spacing: -0.015em;
+    }
+
+    .archive-desc {
+      font-family: var(--font-serif-display);
+      font-size: clamp(14.5px, 1.1vw, 16.5px);
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+      margin: 0 0 28px 0;
+    }
+
+    .archive-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      width: fit-content;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .archive-btn-arrow {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .archive-btn-arrow i {
+      transition: transform 0.3s ease;
+    }
+
+    .archive-btn-text {
+      height: 44px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-body-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: color 0.35s ease;
+    }
+
+    .archive-split-btn:hover {
+      border-color: #e5c58a;
+      box-shadow: 0 4px 20px rgba(229, 197, 138, 0.25);
+    }
+
+    .archive-split-btn:hover .archive-btn-arrow {
+      background: #e5c58a;
+      color: #000000;
+    }
+
+    .archive-split-btn:hover .archive-btn-arrow i {
+      transform: translateX(3px);
+    }
+
+    .archive-split-btn:hover .archive-btn-text {
+      color: #e5c58a;
+    }
+
+    /* Moving Marquee Viewport & Track (Exact Match to Index Page Our Clients) */
+    .archive-marquee-viewport {
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      background-color: #000000;
+    }
+
+    .archive-marquee-track {
+      display: flex;
+      height: 100%;
+      width: max-content;
+      animation: archiveInfiniteGlide 24s linear infinite;
+      -webkit-animation: archiveInfiniteGlide 24s linear infinite;
+      will-change: transform;
+    }
+
+    .archive-marquee-viewport:hover .archive-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @-webkit-keyframes archiveInfiniteGlide {
+      0% { -webkit-transform: translate3d(0, 0, 0); }
+      100% { -webkit-transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes archiveInfiniteGlide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .archive-item-card {
+      flex: 0 0 clamp(300px, 22vw, 360px);
+      width: clamp(300px, 22vw, 360px);
+      height: 100%;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(16px, 1.6vw, 24px);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    .archive-img-wrap {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: #0d0d0d;
+    }
+
+    .archive-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: brightness(0.94) contrast(1.05);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.85s ease;
+    }
+
+    .archive-item-card:hover .archive-img {
+      transform: scale(1.05);
+      filter: brightness(1) contrast(1.08);
+    }
+
+    .archive-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 65%, rgba(0, 0, 0, 0.6) 100%);
+      pointer-events: none;
+    }
+
+    .archive-card-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 16px;
+      padding: 2px 2px 0 2px;
+      gap: 10px;
+    }
+
+    .archive-item-name {
+      font-family: var(--font-serif-display);
+      font-size: clamp(17px, 1.25vw, 21px);
+      font-weight: 400;
+      color: #ffffff;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+
+    .archive-item-meta {
+      font-family: var(--font-serif-display);
+      font-size: clamp(13px, 0.9vw, 14.5px);
+      color: #e5c58a;
+      letter-spacing: 0.02em;
+      text-align: right;
+      white-space: nowrap;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    .archive-item-card:hover .archive-item-meta {
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(229, 197, 138, 0.6);
+    }
+
+    /* ======================================================== */
+    /* 8. "THE PRIVATE SALON" VIP BESPOKE SECTION STYLES        */
+    /* ======================================================== */
+    .about-salon-bento-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #000000;
+      padding: clamp(30px, 4vh, 50px) clamp(20px, 2.5vw, 40px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .salon-bento-grid {
+      width: 100%;
+      max-width: 1720px;
+      margin: 0 auto;
+      height: clamp(620px, 86vh, 880px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: #000000;
+      box-sizing: border-box;
+    }
+
+    .salon-content-cell {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: clamp(28px, 3.5vw, 54px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      background-color: #000000;
+    }
+
+    .salon-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #e5c58a;
+      height: 40px;
+    }
+
+    .salon-hairline-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 18px 0 26px 0;
+    }
+
+    .salon-body-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .salon-kicker {
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #e5c58a;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .salon-headline {
+      font-family: var(--font-serif-display);
+      font-size: clamp(36px, 3.6vw, 54px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #ffffff;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.015em;
+    }
+
+    .salon-gold-italic {
+      color: #e5c58a;
+      font-style: italic;
+      background: linear-gradient(135deg, #f7e7c4 0%, #e5c58a 50%, #b89355 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .salon-subtext {
+      font-family: var(--font-serif-display);
+      font-size: clamp(15px, 1.15vw, 17px);
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.6;
+      margin: 0 0 28px 0;
+      max-width: 580px;
+    }
+
+    .salon-buttons-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .salon-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .salon-btn-arrow {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .salon-btn-arrow i {
+      transition: transform 0.3s ease;
+    }
+
+    .salon-btn-text {
+      height: 44px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-family: var(--font-body-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      transition: color 0.35s ease;
+    }
+
+    .salon-split-btn:hover {
+      border-color: #e5c58a;
+      box-shadow: 0 4px 20px rgba(229, 197, 138, 0.25);
+    }
+
+    .salon-split-btn:hover .salon-btn-arrow {
+      background: #e5c58a;
+      color: #000000;
+    }
+
+    .salon-split-btn:hover .salon-btn-arrow i {
+      transform: translateX(3px);
+    }
+
+    .salon-split-btn:hover .salon-btn-text {
+      color: #e5c58a;
+    }
+
+    .salon-outline-btn {
+      height: 44px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(229, 197, 138, 0.4);
+      background: rgba(229, 197, 138, 0.06);
+      color: #e5c58a;
+      font-family: var(--font-body-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.35s ease;
+    }
+
+    .salon-outline-btn:hover {
+      background: #e5c58a;
+      color: #000000;
+      box-shadow: 0 4px 18px rgba(229, 197, 138, 0.35);
+    }
+
+    .salon-patron-quote {
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .quote-text {
+      font-family: var(--font-serif-display);
+      font-size: 15px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0 0 6px 0;
+      line-height: 1.5;
+    }
+
+    .quote-author {
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e5c58a;
+    }
+
+    .salon-media-cell {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .salon-media-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .salon-media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      filter: brightness(0.98) contrast(1.03);
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .salon-media-cell:hover .salon-media-img {
+      transform: scale(1.04);
+    }
+
+    .salon-media-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+      pointer-events: none;
+    }
+
+    .salon-floating-badge {
+      position: absolute;
+      top: clamp(20px, 2.5vw, 36px);
+      right: clamp(20px, 2.5vw, 36px);
+      padding: 8px 18px;
+      border-radius: 30px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(229, 197, 138, 0.35);
+      color: #e5c58a;
+      font-family: var(--font-body-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      z-index: 2;
+    }
+
+    .salon-floating-caption {
+      position: absolute;
+      bottom: clamp(20px, 2.5vw, 36px);
+      left: clamp(20px, 2.5vw, 36px);
+      right: clamp(20px, 2.5vw, 36px);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      z-index: 2;
+    }
+
+    .caption-title {
+      font-family: var(--font-serif-display);
+      font-size: clamp(17px, 1.3vw, 21px);
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .caption-vault {
+      font-family: var(--font-serif-display);
+      font-size: clamp(13px, 0.95vw, 15px);
+      color: #e5c58a;
+      margin: 0;
+      white-space: nowrap;
+    }
+
+    /* Responsive across all 3 sections */
+    @media (max-width: 1024px) {
+      .about-atelier-section,
+      .about-archive-section,
+      .about-salon-bento-section {
+        min-height: auto;
+        padding: 50px 20px;
+      }
+      .atelier-bento-grid,
+      .archive-bento-grid,
+      .salon-bento-grid {
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+      .atelier-video-card {
+        height: 480px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .archive-intro-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 30px 20px;
+      }
+      .archive-item-card {
+        height: 460px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .salon-content-cell {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .salon-media-cell {
+        height: 500px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .atelier-video-card {
+        height: 400px;
+      }
+      .atelier-editorial-title {
+        font-size: 38px;
+        top: 20px;
+        left: 20px;
+      }
+      .archive-item-card {
+        height: 400px;
+      }
+      .salon-media-cell {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 1. FIXED NAVIGATION BAR (Identical to index.html)         -->
+  <!-- ======================================================== -->
+  <header class="header" id="navbar">
+    <div class="nav-container">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" id="headerLogoLink" aria-label="Stackly Homepage">
+        <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="brand-logo-img">
+      </a>
+
+      <!-- Right Nav Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <!-- Mobile Drawer Header with Logo & 'X' Close Button -->
+        <div class="mobile-menu-top-bar">
+          <a href="index.html" class="mobile-menu-brand" id="mobileDrawerLogoLink" aria-label="Stackly Homepage">
+            <img src="images/logo.webp" alt="Maison Stackly" class="mobile-drawer-logo">
+          </a>
+          <button class="mobile-menu-close-btn" id="closeMobileMenuBtn" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item active">
+            <a href="about.html" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="collection.html" class="nav-link">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a href="shop.html" class="nav-link">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link nav-contact-btn" id="navContactLink">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a href="login.html" class="nav-link nav-login-btn" id="navLoginBtn" aria-label="Client Portal Login">
+              <i class="fa-regular fa-user"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-wishlist-btn" id="navWishlistBtn" aria-label="View Saved Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-action-label">Wishlist</span>
+              <span class="nav-badge" id="wishlistBadge">0</span>
+            </button>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-cart-btn" id="navCartBtn" aria-label="View Shopping Bag">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-action-label">Bag</span>
+              <span class="nav-badge" id="cartBadge">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <main>
+    <!-- ======================================================== -->
+    <!-- 2. HERO SECTION: EXACT DESIGN MATCH TO REFERENCE IMAGE 1 & 2 -->
+    <!-- ======================================================== -->
+    <section class="about-hero-master" id="aboutHero">
+      <!-- Background Model with Earring -->
+      <div class="hero-model-bg" id="heroModelBg"></div>
+
+      <div class="hero-master-content">
+        
+        <!-- MASSIVE SPLIT HEADLINE: "Our story" (Exact Match to Image 1 & 2) -->
+        <h1 class="hero-headline-block" id="heroHeadline" aria-label="Our story">
+          <!-- Line 1: "Our" : 'O' is Gold, 'ur' is White -->
+          <div class="headline-row row-our">
+            <span class="char-glide color-gold">O</span>
+            <span class="char-glide color-white">u</span>
+            <span class="char-glide color-white">r</span>
+          </div>
+          <!-- Line 2: "story" : 'stor' is White, 'y' is Gold -->
+          <div class="headline-row row-story">
+            <span class="char-glide color-white">s</span>
+            <span class="char-glide color-white">t</span>
+            <span class="char-glide color-white">o</span>
+            <span class="char-glide color-white">r</span>
+            <span class="char-glide color-gold">y</span>
+          </div>
+        </h1>
+
+        <!-- CIRCULAR VIDEO & NARRATIVE BLOCK (Exact Match to Image 2) -->
+        <div class="hero-sub-block" id="heroSubBlock">
+          
+          <!-- Circular Video with Crescent Orbital Arc -->
+          <div class="video-circle-wrapper" id="videoCircleWrapper">
+            <div class="video-orbital-arc" aria-hidden="true"></div>
+            <div class="video-circle-frame">
+              <video 
+                id="aboutHeroVideo" 
+                src="images/about/hero video.mp4" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                class="video-circle-media"
+                aria-label="Atelier Video Showcase">
+              </video>
+              <!-- Floating Pause/Play Button (Exact Match to Image 2) -->
+              <button type="button" class="video-pause-btn" id="videoPauseBtn" aria-label="Pause or Play Video">
+                <i class="fa-solid fa-pause" id="videoPauseIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Narrative Text & Split-Box Button [ Arrow Icon | Visit shop ] -->
+          <div class="hero-narrative-box">
+            <p class="hero-narrative-text">
+              Where timeless artistry meets modern sophistication — discover the story behind Caelora’s exquisite craftsmanship and enduring beauty.
+            </p>
+            <a href="404.html" class="hero-split-btn" id="visitShopBtn" aria-label="Visit Shop">
+              <span class="split-btn-arrow">
+                <i class="fa-solid fa-bag-shopping"></i>
+              </span>
+              <span class="split-btn-text">Visit shop</span>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 3. MARQUEE BANNER: EXACT MATCH TO REFERENCE IMAGE 2 & 3   -->
+    <!-- ======================================================== -->
+    <div class="about-marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- Sequence 1 -->
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Get 15% off your first jewelry purchase</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Enjoy 20% off all diamond rings</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Get 15% off your first jewelry purchase</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Enjoy 20% off all diamond rings</span>
+        <!-- Sequence 2 (Duplicate for Seamless Infinite Glide) -->
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Get 15% off your first jewelry purchase</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Enjoy 20% off all diamond rings</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Get 15% off your first jewelry purchase</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Enjoy 20% off all diamond rings</span>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 4. 4 PILLARS GRID: EXACT MATCH TO REFERENCE IMAGE 3      -->
+    <!-- ======================================================== -->
+    <section class="about-pillars-section" id="aboutPillars">
+      <div class="pillars-grid">
+        
+        <!-- Column 1: Free shipping -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <!-- Delivery Truck SVG (Matching Image 3) -->
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6 16h18v18H6z" />
+              <path d="M24 22h8l6 6v6h-14v-12z" />
+              <circle cx="14" cy="36" r="4" />
+              <circle cx="32" cy="36" r="4" />
+              <path d="M2 20h4M2 25h4M2 30h4" />
+            </svg>
+          </div>
+          <h3 class="pillar-heading">Free shipping</h3>
+          <p class="pillar-desc">
+            Experience effortless delivery — every order arrives with elegance, safely and swiftly worldwide.
+          </p>
+        </div>
+
+        <!-- Column 2: Authentic products -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <!-- Diamond Ring SVG (Matching Image 3) -->
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="30" r="13" />
+              <path d="M19 17l5-8 5 8" />
+              <path d="M17 17h14l-3-6h-8l-3 6z" />
+            </svg>
+          </div>
+          <h3 class="pillar-heading">Authentic products</h3>
+          <p class="pillar-desc">
+            Each jewel is 100% genuine, crafted with certified materials to ensure lasting brilliance and trust.
+          </p>
+        </div>
+
+        <!-- Column 3: Lifetime warranty -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <!-- Certificate Diploma Document SVG (Matching Image 3) -->
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M14 8h18a4 4 0 0 1 4 4v26a2 2 0 0 1-2 2H14a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" />
+              <path d="M18 16h12M18 22h12M18 28h8" />
+              <circle cx="14" cy="36" r="4" />
+              <path d="M12 40l-2 5 4-2 4 2-2-5" />
+            </svg>
+          </div>
+          <h3 class="pillar-heading">Lifetime warranty</h3>
+          <p class="pillar-desc">
+            Your treasures are protected for life — we offer expert repair and care whenever you need.
+          </p>
+        </div>
+
+        <!-- Column 4: Signature gift -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <!-- Gift Box with Ribbon Bow SVG (Matching Image 3) -->
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="8" y="20" width="32" height="22" rx="2" />
+              <rect x="6" y="14" width="36" height="6" rx="2" />
+              <path d="M24 14v28M8 26h32" />
+              <path d="M24 14c-4-8-12-6-10 0 1 3 10 0 10 0z" />
+              <path d="M24 14c4-8 12-6 10 0-1 3-10 0-10 0z" />
+            </svg>
+          </div>
+          <h3 class="pillar-heading">Signature gift</h3>
+          <p class="pillar-desc">
+            Every order is beautifully wrapped in our signature box, made to celebrate your precious moments.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 5. "OUR VALUES" SECTION: 3-LAYER STEPPED EXPANDING SCRUB -->
+    <!--    (Exact Match to User Reference Images 1, 2, 3, 4, 5)   -->
+    <!-- ======================================================== -->
+    <section class="about-values-section" id="ourValues">
+      <div class="values-section-container">
+        
+        <!-- LEFT: 3 Cascading Stepped Image Layers that Merge into One -->
+        <div class="values-image-col">
+          <div class="values-layers-wrapper" id="valuesLayersWrapper">
+            
+            <!-- Layer 1: Base Full-Size Frame (Persists at Section End, Image 3) -->
+            <div class="values-layer layer-1" id="valueLayer1">
+              <div class="layer-img-box">
+                <img 
+                  src="images/about/sec1.webp" 
+                  alt="Our Values - Maison Stackly" 
+                  class="layer-img layer-img-1"
+                  loading="lazy">
+              </div>
+              <div class="layer-border outer-border"></div>
+            </div>
+
+            <!-- Layer 2: Middle Stepped Frame (Offset Down & Inward, Image 4) -->
+            <div class="values-layer layer-2" id="valueLayer2">
+              <div class="layer-img-box">
+                <img 
+                  src="images/about/sec1.webp" 
+                  alt="Our Values - Authenticity" 
+                  class="layer-img layer-img-2"
+                  loading="lazy">
+              </div>
+              <div class="layer-border inner-border"></div>
+            </div>
+
+            <!-- Layer 3: Frontmost Stepped Frame (Offset Further Down & Inward, Image 4) -->
+            <div class="values-layer layer-3" id="valueLayer3">
+              <div class="layer-img-box">
+                <img 
+                  src="images/about/sec1.webp" 
+                  alt="Our Values - Elegance" 
+                  class="layer-img layer-img-3"
+                  loading="lazy">
+              </div>
+              <div class="layer-border inner-border"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: Headings, Philosophy & Staggered Value Pillars -->
+        <div class="values-content-col">
+          
+          <!-- Main Section Heading: "Our values" (Exact Match to Image 4) -->
+          <h2 class="values-main-heading">Our values</h2>
+
+          <!-- Subheading / Tagline -->
+          <p class="values-tagline">Where Craft Meets Soul</p>
+
+          <!-- Body Description -->
+          <p class="values-body-description">
+            True beauty begins with authenticity. Every Caelora piece reflects genuine intention and thoughtful design, created to honor individuality, confidence, and quiet strength.
+          </p>
+
+          <!-- 3 Value Pillars with Gold Star Icons (Exact Match to Image 2 & 3) -->
+          <div class="values-bullets-list">
+            
+            <!-- Pillar 1: Craftsmanship -->
+            <div class="value-bullet-item">
+              <span class="value-star-icon" aria-hidden="true">&#10022;</span>
+              <span class="value-bullet-text">Craftsmanship</span>
+            </div>
+
+            <!-- Pillar 2: Authenticity -->
+            <div class="value-bullet-item">
+              <span class="value-star-icon" aria-hidden="true">&#10022;</span>
+              <span class="value-bullet-text">Authenticity</span>
+            </div>
+
+            <!-- Pillar 3: Elegance -->
+            <div class="value-bullet-item">
+              <span class="value-star-icon" aria-hidden="true">&#10022;</span>
+              <span class="value-bullet-text">Elegance</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ======================================================== -->
+    <!-- 6. "STATS" CHECKERBOARD BENTO SECTION                   -->
+    <!--    (Exact Match to User Reference Images 1 & 2)           -->
+    <!-- ======================================================== -->
+    <section class="about-stats-bento-section" id="aboutStats">
+      <div class="stats-bento-grid">
+        
+        <!-- ================= ROW 1 ================= -->
+
+        <!-- Card 1: Media Image Card with "Stats" Heading (Row 1, Col 1) -->
+        <div class="stats-card card-media card-stats-hero" id="statsCard1">
+          <div class="stats-card-media-wrap">
+            <img 
+              src="images/about/sec2(1).webp" 
+              alt="Maison Stackly Haute Joaillerie Heritage" 
+              class="stats-media-img"
+              loading="lazy">
+            <div class="stats-media-overlay"></div>
+          </div>
+          <!-- "Stats" Large Editorial Serif Heading (Image 1) -->
+          <h2 class="stats-editorial-title">Stats</h2>
+        </div>
+
+        <!-- Card 2: 15,000 + Stat Card with Diamond Emblem (Row 1, Col 2) -->
+        <div class="stats-card card-stat card-counter-1" id="statsCard2">
+          <!-- Top Diamond Emblem & Brand Monogram (Image 1) -->
+          <div class="stat-card-top-brand">
+            <svg class="brand-monogram-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M2 9h20M12 21L7.5 9M12 21l4.5-12M6 3l1.5 6M18 3l-1.5 6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span class="brand-monogram-text">Stackly</span>
+          </div>
+          <div class="stat-card-divider"></div>
+
+          <!-- Counter Block: 15,000 + -->
+          <div class="stat-card-center">
+            <div class="stat-metric-number">
+              <span class="counter-val" data-target="15000">0</span> <span class="stat-metric-symbol">+</span>
+            </div>
+            <p class="stat-metric-description">Happy clients wearing caelora with pride.</p>
+          </div>
+        </div>
+
+        <!-- Card 3: Media Image Card Portrait (Row 1, Col 3) -->
+        <div class="stats-card card-media" id="statsCard3">
+          <div class="stats-card-media-wrap">
+            <img 
+              src="images/about/sec2(2).webp" 
+              alt="Caelora High Jewelry Model Showcase" 
+              class="stats-media-img"
+              loading="lazy">
+            <div class="stats-media-overlay"></div>
+          </div>
+        </div>
+
+        <!-- ================= ROW 2 ================= -->
+
+        <!-- Card 4: 10 + Years Stat Card (Row 2, Col 1) -->
+        <div class="stats-card card-stat card-counter-2" id="statsCard4">
+          <!-- Top Gold 4-Point Star (Image 2) -->
+          <div class="stat-card-top-icon">
+            <span class="stat-gold-star">&#10022;</span>
+          </div>
+          <div class="stat-card-divider"></div>
+
+          <!-- Counter Block: 10 + -->
+          <div class="stat-card-center">
+            <div class="stat-metric-number">
+              <span class="counter-val" data-target="10">0</span> <span class="stat-metric-symbol">+</span>
+            </div>
+            <p class="stat-metric-description">Years of crafting timeless fine jewelry.</p>
+          </div>
+        </div>
+
+        <!-- Card 5: Media Looping Video Card (Row 2, Col 2) -->
+        <div class="stats-card card-media card-video-card" id="statsCard5">
+          <div class="stats-card-media-wrap">
+            <video 
+              id="statsLoopVideo"
+              src="images/From Klickpin.com- Earthy sunrise moments for people who love beauty for daily inspiration for peaceful pin collections-pin-id-1151795673471071659.mp4" 
+              autoplay 
+              loop 
+              muted 
+              playsinline 
+              class="stats-media-video"
+              aria-label="Atelier Fine Jewelry Video Showcase">
+            </video>
+            <div class="stats-media-overlay"></div>
+          </div>
+        </div>
+
+        <!-- Card 6: 25 + Skilled Artisans Stat Card (Row 2, Col 3) -->
+        <div class="stats-card card-stat card-counter-3" id="statsCard6">
+          <!-- Top Gold 4-Point Star (Image 2) -->
+          <div class="stat-card-top-icon">
+            <span class="stat-gold-star">&#10022;</span>
+          </div>
+          <div class="stat-card-divider"></div>
+
+          <!-- Counter Block: 25 + -->
+          <div class="stat-card-center">
+            <div class="stat-metric-number">
+              <span class="counter-val" data-target="25">0</span> <span class="stat-metric-symbol">+</span>
+            </div>
+            <p class="stat-metric-description">Skilled artisans dedicated to perfection.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 5. "OUR TEAMS" EDITORIAL GRID SECTION                     -->
+    <!-- ======================================================== -->
+    <section class="about-teams-section" id="ourTeams" aria-label="Our Teams">
+      <div class="teams-grid-container">
+        
+        <!-- Column 1: Team Member 1 (Aria Vellin) -->
+        <div class="team-column" id="teamCard1">
+          <div class="team-image-card" tabindex="0" role="button" aria-label="View Aria Vellin social profiles">
+            <img 
+              src="images/about/team1.webp" 
+              alt="Aria Vellin — Founder &amp; Creative Director" 
+              class="team-img"
+              loading="lazy">
+            <div class="team-img-gradient"></div>
+            <!-- Social Media Icons (Reveals on Touch & Hover) -->
+            <div class="team-social-overlay">
+              <a href="404.html" class="team-social-icon" aria-label="Aria Vellin on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="team-social-icon" aria-label="Aria Vellin on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="team-social-icon" aria-label="Aria Vellin on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+          <div class="team-member-info">
+            <h3 class="team-name">Aria Vellin</h3>
+            <span class="team-role">Founder &amp; Creative Director</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Team Member 2 (Adrian Vale) -->
+        <div class="team-column" id="teamCard2">
+          <div class="team-image-card" tabindex="0" role="button" aria-label="View Adrian Vale social profiles">
+            <img 
+              src="images/about/team2.webp" 
+              alt="Adrian Vale — Head of Craftsmanship" 
+              class="team-img"
+              loading="lazy">
+            <div class="team-img-gradient"></div>
+            <!-- Social Media Icons (Reveals on Touch & Hover) -->
+            <div class="team-social-overlay">
+              <a href="404.html" class="team-social-icon" aria-label="Adrian Vale on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="team-social-icon" aria-label="Adrian Vale on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="team-social-icon" aria-label="Adrian Vale on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+          <div class="team-member-info">
+            <h3 class="team-name">Adrian Vale</h3>
+            <span class="team-role">Head of Craftsmanship</span>
+          </div>
+        </div>
+
+        <!-- Column 3: Split Box (Top: Heading & View All Button / Bottom: Team Member 3) -->
+        <div class="team-column-split" id="teamCard3Col">
+          
+          <!-- Top Row: Section Heading & "View all" Button -->
+          <div class="team-header-box">
+            <h2 class="team-section-title">Our teams</h2>
+            <a href="404.html" class="team-view-all-btn" id="teamViewAllBtn" aria-label="View all team members">
+              <span class="team-view-arrow-box">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="team-view-text-box">View all</span>
+            </a>
+          </div>
+
+          <!-- Bottom Row: Team Member 3 -->
+          <div class="team-lower-card-box">
+            <div class="team-image-card" tabindex="0" role="button" aria-label="View Team Member social profiles">
+              <img 
+                src="images/about/team3.webp" 
+                alt="Adrian Vale — Head of Craftsmanship" 
+                class="team-img"
+                loading="lazy">
+              <div class="team-img-gradient"></div>
+              <!-- Social Media Icons (Reveals on Touch & Hover) -->
+              <div class="team-social-overlay">
+                <a href="404.html" class="team-social-icon" aria-label="Facebook" title="Facebook">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="404.html" class="team-social-icon" aria-label="Instagram" title="Instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="404.html" class="team-social-icon" aria-label="LinkedIn" title="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+              </div>
+            </div>
+            <div class="team-member-info">
+              <h3 class="team-name">Adrian Vale</h3>
+              <span class="team-role">Head of Craftsmanship</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 6. "THE ATELIER" ARCHITECTURAL METIER SECTION            -->
+    <!-- ======================================================== -->
+    <section class="about-atelier-section" id="atelierSection" aria-label="The Atelier Metier">
+      <div class="atelier-bento-grid">
+        
+        <!-- Left: Full-Height Video Card with Giant "Atelier" Title -->
+        <div class="atelier-video-card" id="atelierVideoCard">
+          <div class="atelier-video-wrap">
+            <video 
+              id="atelierVideo"
+              src="images/703e1ec3b7f9a602929ac6547a22e5bc_720w.mp4" 
+              autoplay 
+              loop 
+              muted 
+              playsinline 
+              class="atelier-video-media"
+              aria-label="Atelier Goldsmith Workshop Live Feed">
+            </video>
+            <div class="atelier-video-overlay"></div>
+          </div>
+          <!-- Giant Editorial Title (matching "Stats" in previous section) -->
+          <h2 class="atelier-editorial-title">Atelier</h2>
+
+          <!-- Bottom Floating Live Badge & Play Toggle -->
+          <div class="atelier-video-bottom-bar">
+            <div class="atelier-live-pill">
+              <span class="atelier-live-dot"></span>
+              <span>Geneva Haute Joaillerie Metier</span>
+            </div>
+            <button class="atelier-video-toggle" id="atelierVideoToggle" aria-label="Toggle Atelier Video" title="Play/Pause Video">
+              <i class="fa-solid fa-pause" id="atelierVideoIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: 2 Stacked Architectural Boxes -->
+        <div class="atelier-content-column">
+          
+          <!-- Top Box: Philosophy & Statement -->
+          <div class="atelier-top-box">
+            <span class="atelier-kicker">✦ WHERE CRAFT TRANSCENDS TIME</span>
+            <h3 class="atelier-statement">Every cut is an act of sacred devotion.</h3>
+            <p class="atelier-narrative">
+              Deep within our Swiss workshops, master goldsmiths spend up to three hundred hours sculpting a single creation. Here, generational virtuosity breathes eternal fire into raw 18K champagne gold and rare conflict-free gems.
+            </p>
+            <div class="atelier-btn-wrap">
+              <a href="404.html" class="atelier-split-btn" id="atelierActionBtn" aria-label="Discover The Metier">
+                <span class="atelier-btn-arrow">
+                  <i class="fa-solid fa-gem"></i>
+                </span>
+                <span class="atelier-btn-text">Discover The Metier</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Box: 3 Architectural Pillars with Hairline Dividers -->
+          <div class="atelier-bottom-box">
+            
+            <div class="atelier-pillar-row">
+              <div class="pillar-roman">I</div>
+              <div class="pillar-content">
+                <h4 class="pillar-heading">0.01% Top Gem Selection</h4>
+                <p class="pillar-detail">Conflict-free D-Flawless diamonds inspected across twelve optical dimensions.</p>
+              </div>
+            </div>
+
+            <div class="atelier-pillar-row">
+              <div class="pillar-roman">II</div>
+              <div class="pillar-content">
+                <h4 class="pillar-heading">Micro-Pavé Setting</h4>
+                <p class="pillar-detail">Prongs sculpted by hand under 40x stereo magnification to 0.02mm tolerance.</p>
+              </div>
+            </div>
+
+            <div class="atelier-pillar-row">
+              <div class="pillar-roman">III</div>
+              <div class="pillar-content">
+                <h4 class="pillar-heading">Patrimony Hallmark</h4>
+                <p class="pillar-detail">Inscribed with dual GIA certifications and an indelible Swiss hallmark seal.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 7. "THE ARCHIVE" 4-COLUMN CURATED LOOKBOOK SECTION       -->
+    <!-- ======================================================== -->
+    <section class="about-archive-section" id="archiveSection" aria-label="The Archival Collections">
+      <div class="archive-bento-grid">
+        
+        <!-- Column 1: Editorial Title & Intro -->
+        <div class="archive-intro-card">
+          <span class="archive-kicker">✦ FINE JEWELRY ARCHIVE 1984 — 2026</span>
+          <h2 class="archive-title">The Archive</h2>
+          <p class="archive-desc">
+            A curated retrospective of four decades of high jewelry. Rare solitaires, royal bridal commissions, and avant-garde designs celebrated across Paris, Milan, and New York.
+          </p>
+          <div class="archive-btn-wrap">
+            <a href="404.html" class="archive-split-btn" id="archiveViewBtn" aria-label="View All Curations">
+              <span class="archive-btn-arrow">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="archive-btn-text">View All Curations</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Automatically Moving Marquee Track (Referencing index page Our clients section) -->
+        <div class="archive-marquee-viewport" id="archiveMarqueeViewport" aria-label="Curated Specimen Gallery Carousel">
+          <div class="archive-marquee-track" id="archiveMarqueeTrack">
+            
+            <!-- Set 1 -->
+            <!-- Card 1: sec5.jpg -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec5.jpg" 
+                  alt="Geneva Solitaire Heritage High Jewelry" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Geneva Solitaire</span>
+                <span class="archive-item-meta">Era 1984</span>
+              </div>
+            </div>
+
+            <!-- Card 2: sec1.webp -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec1.webp" 
+                  alt="High Joaillerie Heritage Diamond Choker" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Heritage Diamond Choker</span>
+                <span class="archive-item-meta">Era 2008</span>
+              </div>
+            </div>
+
+            <!-- Card 3: sec2(8).webp -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec2(8).webp" 
+                  alt="Vanguard High Jewelry Diamond Suite" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Vanguard Diamond Suite</span>
+                <span class="archive-item-meta">Present</span>
+              </div>
+            </div>
+
+            <!-- Set 2 (Seamless Infinite Loop) -->
+            <!-- Card 4: sec5.jpg -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec5.jpg" 
+                  alt="Geneva Solitaire Heritage High Jewelry" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Geneva Solitaire</span>
+                <span class="archive-item-meta">Era 1984</span>
+              </div>
+            </div>
+
+            <!-- Card 5: sec1.webp -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec1.webp" 
+                  alt="High Joaillerie Heritage Diamond Choker" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Heritage Diamond Choker</span>
+                <span class="archive-item-meta">Era 2008</span>
+              </div>
+            </div>
+
+            <!-- Card 6: sec2(8).webp -->
+            <div class="archive-item-card">
+              <div class="archive-img-wrap">
+                <img 
+                  src="images/sec2(8).webp" 
+                  alt="Vanguard High Jewelry Diamond Suite" 
+                  class="archive-img"
+                  loading="lazy">
+                <div class="archive-img-overlay"></div>
+              </div>
+              <div class="archive-card-caption">
+                <span class="archive-item-name">Vanguard Diamond Suite</span>
+                <span class="archive-item-meta">Present</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 8. "THE PRIVATE SALON" VIP BESPOKE SECTION               -->
+    <!-- ======================================================== -->
+    <section class="about-salon-bento-section" id="salonSection" aria-label="Private Salon and Bespoke Commissions">
+      <div class="salon-bento-grid">
+        
+        <!-- Left Column: Bespoke Invitation & Narrative -->
+        <div class="salon-content-cell">
+          
+          <!-- Top Diamond Monogram (matching Card 2 in Stats!) -->
+          <div class="salon-brand-header">
+            <svg class="brand-monogram-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M2 9h20M12 21L7.5 9M12 21l4.5-12M6 3l1.5 6M18 3l-1.5 6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span class="brand-monogram-text">Stackly</span>
+          </div>
+          <div class="salon-hairline-divider"></div>
+
+          <!-- Main Editorial Heading -->
+          <div class="salon-body-wrap">
+            <span class="salon-kicker">✦ BY PRIVATE APPOINTMENT ONLY</span>
+            <h2 class="salon-headline">Step into the private <span class="salon-gold-italic">salon.</span></h2>
+            <p class="salon-subtext">
+              By private invitation only. Experience custom heirloom commissions, rare gem previews, and private champagne tastings in our Geneva, Zurich, and New York suites.
+            </p>
+
+            <!-- Dual Luxury CTA Buttons -->
+            <div class="salon-buttons-group">
+              <a href="404.html" class="salon-split-btn" id="salonBookBtn" aria-label="Book Private Salon">
+                <span class="salon-btn-arrow">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span class="salon-btn-text">Book Private Salon</span>
+              </a>
+              <a href="404.html" class="salon-outline-btn" id="salonInquireBtn" aria-label="Inquire Bespoke Vault">
+                <span class="salon-outline-icon"><i class="fa-solid fa-phone"></i></span>
+                <span class="salon-outline-text">Inquire Concierge</span>
+              </a>
+            </div>
+
+            <!-- Client Patron Quote -->
+            <div class="salon-patron-quote">
+              <p class="quote-text">“An encounter with pure perfection. Stackly crafted an heirloom that will define our family’s story for generations to come.”</p>
+              <span class="quote-author">✦ Lady Eleanor Vance • Geneva Private Collector</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Grand High-Jewelry Editorial Visual (sec2(9).webp) -->
+        <div class="salon-media-cell">
+          <div class="salon-media-wrap">
+            <img 
+              src="images/sec2(9).webp" 
+              alt="Haute Joaillerie Bespoke Diamond Suite — Stackly Atelier" 
+              class="salon-media-img"
+              loading="lazy">
+            <div class="salon-media-gradient"></div>
+            <!-- Floating Top Badge -->
+            <div class="salon-floating-badge">
+              <span>✦ Bespoke Commission No. 892</span>
+            </div>
+            <!-- Bottom Caption -->
+            <div class="salon-floating-caption">
+              <span class="caption-title">Haute Joaillerie Diamond Suite</span>
+              <span class="caption-vault">Geneva Private Vault</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 6. LUXURY FOOTER (Identical to index.html)               -->
+  <!-- ======================================================== -->
+    <!-- ======================================================== -->
+  <!-- GRAND HAUTE JOAILLERIE LUXURY FOOTER                     -->
+  <!-- ======================================================== -->
+  <footer class="footer" id="footer" aria-label="Maison Stackly Grand Footer">
+    <!-- Ambient Corner Halos -->
+    <div class="footer-ambient-flare flare-left"></div>
+    <div class="footer-ambient-flare flare-right"></div>
+
+    <div class="footer-container">
+      
+      <!-- GRAND 4-COLUMN LUXURY FOOTER DIRECTORY -->
+      <div class="footer-columns-grid">
+
+        <!-- COLUMN 1: Flagship Brand & Contact Information -->
+        <div class="footer-col col-brand-info">
+          <div class="footer-brand-header">
+            <a href="index.html" class="footer-brand-logo" id="footerLogoLink" aria-label="Stackly Homepage">
+              <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="footer-logo-img">
+            </a>
+            <p class="footer-brand-desc">
+              Haute Joaillerie &amp; Master Goldsmiths. We unite rare certified gemstones, recycled 18-karat gold, and century-old lapidary artistry to create eternal heirlooms.
+            </p>
+          </div>
+
+          <!-- Official Atelier Location & Contact Card -->
+          <div class="footer-contact-card">
+            <div class="contact-card-header">
+              <span class="contact-header-star">✦</span>
+              <span class="contact-header-title">FLAGSHIP ATELIER &amp; BOUTIQUE</span>
+            </div>
+            
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Atelier Address</span>
+                  <span class="contact-val">Aiswarya Complex, Coimbatore, Tamil Nadu, India</span>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Private Concierge Line</span>
+                  <a href="404.html" class="contact-link">+91 98765 43210</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Electronic Correspondence</span>
+                  <a href="404.html" class="contact-link">stackly@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Salon Hours</span>
+                  <span class="contact-val">Mon – Sat: 10:00 AM – 8:00 PM (IST)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Media Follow Strip -->
+          <div class="footer-social-wrapper">
+            <span class="social-header-label">Follow The Maison</span>
+            <div class="footer-social-row">
+              <a href="404.html" class="social-btn btn-instagram" aria-label="Follow Stackly on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-whatsapp" aria-label="Direct WhatsApp Concierge" title="WhatsApp Concierge">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-facebook" aria-label="Follow Stackly on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-pinterest" aria-label="Follow Stackly on Pinterest" title="Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-youtube" aria-label="Watch Stackly on YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-linkedin" aria-label="Stackly Haute Joaillerie on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Quick Links -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Quick Links</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="index.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Home</span></a></li>
+            <li><a href="about.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>About</span></a></li>
+            <li><a href="collection.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Collections</span></a></li>
+            <li><a href="shop.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Shop</span></a></li>
+            <li><a href="contact.html" class="footer-nav-link" id="footerQuickContactBtn"><span class="footer-link-sparkle">✦</span><span>Contact</span></a></li>
+            <li><a href="login.html" class="footer-nav-link" id="footerQuickLoginBtn"><span class="footer-link-sparkle">✦</span><span>Login</span><span class="link-badge">Customer Portal</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: Maison & Heritage -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Maison &amp; Heritage</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Our Philosophy &amp; Artistry</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Haute Atelier Pavilion</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>100% Conflict-Free GIA Diamonds</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>18K Recycled Champagne Gold</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Customer Reviews &amp; Testimonials</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Trusted by Many, Adored by All</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Maison Vision &amp; Chromatics</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: Client Services & Concierge -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Client Care &amp; Concierge</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Private Atelier Appointment</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Custom Bespoke Commission</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Global Salons: Geneva, Paris &amp; NY</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Haute Joaillerie Care &amp; Cleaning</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Insured Worldwide Courier</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Lifetime Authenticity Warranty</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Direct WhatsApp Concierge</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 4. TRUST, CERTIFICATIONS & ASSURANCE BAR -->
+      <div class="footer-trust-pills-bar">
+        <div class="trust-pill">
+          <i class="fa-solid fa-gem trust-pill-icon"></i>
+          <span class="trust-pill-text">100% Certified GIA &amp; IGI Solitaires</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-shield-halved trust-pill-icon"></i>
+          <span class="trust-pill-text">Full Value Lloyd's Transit Insurance</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-award trust-pill-icon"></i>
+          <span class="trust-pill-text">Lifetime Authenticity Guarantee</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-ruler-combined trust-pill-icon"></i>
+          <span class="trust-pill-text">Bespoke Fitting &amp; Complimentary Sizing</span>
+        </div>
+      </div>
+
+      <!-- 5. FOOTER BOTTOM: LUXURY MAISON CREDITS & LEGAL -->
+      <div class="footer-bottom-section">
+        
+        <!-- Row 1: Centered Haute Legal & Policy Links -->
+        <div class="footer-legal-row">
+          <nav class="footer-legal-nav" aria-label="Legal &amp; Policy Links">
+            <a href="404.html" class="luxury-legal-link">Privacy Policy</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Terms of Service</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Ethical Provenance</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Cookie Preferences</a>
+          </nav>
+        </div>
+
+        <!-- Hairline Luxury Divider with Diamond Center -->
+        <div class="footer-bottom-divider">
+          <div class="divider-line"></div>
+          <span class="divider-emblem">❖</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- Row 2: Copyright, Provenance Hallmark & Back to Top -->
+        <div class="footer-meta-row">
+          <div class="footer-copyright-group">
+            <p class="footer-copyright-main">
+              &copy; 2026 Maison Stackly Haute Joaillerie. All rights reserved.
+            </p>
+            <span class="footer-provenance-badge">
+              <i class="fa-solid fa-gem provenance-gem"></i>
+              <span>Fine Jewelry &bull; Paris &bull; Geneva &bull; Coimbatore</span>
+            </span>
+          </div>
+
+          <div class="footer-back-to-top-wrap">
+            <a href="#navbar" class="footer-back-to-top" id="footerBackToTop" aria-label="Scroll back to top of page">
+              <span class="btn-top-text">Back to Top</span>
+              <span class="arrow-circle">
+                <i class="fa-solid fa-chevron-up"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 7. SLIDE-OUT CART & WISHLIST DRAWERS                     -->
+  <!-- ======================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Shopping Bag / Cart Drawer (Slides from Right) -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeCartBtn" aria-label="Close Shopping Bag">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Complimentary Insured Shipping Progress Bar -->
+    <div class="shipping-threshold-card">
+      <div class="threshold-label" id="thresholdLabel">
+        <span>Add $5,000.00 more for Complimentary Insured Courier Delivery</span>
+      </div>
+      <div class="threshold-track">
+        <div class="threshold-bar" id="thresholdBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Bag Items -->
+    <div class="drawer-items-list" id="cartItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="drawer-footer">
+      <div class="drawer-subtotal-row">
+        <span class="subtotal-label">Estimated Subtotal</span>
+        <span class="subtotal-amount" id="cartSubtotal">$ 0.00 USD</span>
+      </div>
+      <p class="drawer-policy-note">
+        <i class="fa-solid fa-shield-halved"></i> GIA Certified &amp; Fully Insured Delivery Included.
+      </p>
+      <div class="drawer-cta-group">
+        <a href="404.html" class="drawer-btn-checkout" id="checkoutBtn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Proceed to Checkout</span>
+        </a>
+        <a href="404.html" class="drawer-btn-continue" id="continueShoppingBtn">
+          <span>Continue Browsing</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Saved Wishlist Drawer (Slides from Right) -->
+  <aside class="side-drawer wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-heart" style="color: #ff4757;"></i>
+        <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeWishlistBtn" aria-label="Close Wishlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Wishlist Items -->
+    <div class="drawer-items-list" id="wishlistItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Wishlist Footer -->
+    <div class="drawer-footer">
+      <div class="drawer-cta-group">
+        <button class="drawer-btn-checkout" id="moveAllWishlistBtn">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Move All to Bag</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 8. GSAP 3.12.5 & SCROLLTRIGGER SCRIPTS                    -->
+  <!-- ======================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // ------------------------------------------------------------------------
+      // 1. MOBILE MENU DRAWER CONTROLS
+      // ------------------------------------------------------------------------
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+
+      function openMobileMenu() {
+        if (navMenu) navMenu.classList.add('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.add('active');
+        if (menuToggle) menuToggle.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        if (navMenu) navMenu.classList.remove('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.remove('active');
+        if (menuToggle) menuToggle.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+      if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+      if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileMenu);
+
+      // ------------------------------------------------------------------------
+      // 2. VIDEO PLAY / PAUSE TOGGLE (Matching Image 2)
+      // ------------------------------------------------------------------------
+      const video = document.getElementById('aboutHeroVideo');
+      const videoPauseBtn = document.getElementById('videoPauseBtn');
+      const videoPauseIcon = document.getElementById('videoPauseIcon');
+
+      if (video && videoPauseBtn && videoPauseIcon) {
+        videoPauseBtn.addEventListener('click', function () {
+          if (video.paused) {
+            video.play();
+            videoPauseIcon.className = 'fa-solid fa-pause';
+          } else {
+            video.pause();
+            videoPauseIcon.className = 'fa-solid fa-play';
+          }
+        });
+      }
+
+      // ------------------------------------------------------------------------
+      // 3. BACK TO TOP SMOOTH SCROLL
+      // ------------------------------------------------------------------------
+      const backToTop = document.getElementById('footerBackToTop');
+      if (backToTop) {
+        backToTop.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // ------------------------------------------------------------------------
+      // 4. BRAND LOGO RELOAD & REDIRECT TO index.html
+      // ------------------------------------------------------------------------
+      const brandLogos = document.querySelectorAll('#headerLogoLink, #footerLogoLink, #mobileDrawerLogoLink');
+      brandLogos.forEach(function (logo) {
+        logo.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.location.href = 'index.html';
+        });
+      });
+
+      // ------------------------------------------------------------------------
+      // 5. GSAP & SCROLLTRIGGER MOTION ANIMATIONS
+      // ------------------------------------------------------------------------
+      if (window.gsap) {
+        if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+        // --- A. Master Hero Entrance Timeline ---
+        const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+        // 1. Massive Headline characters glide upward smoothly with 3D depth & ethereal clarity
+        heroTl.from('.hero-headline-block .char-glide', {
+          y: 65,
+          opacity: 0,
+          filter: 'blur(6px)',
+          stagger: 0.04,
+          duration: 1.25,
+          ease: 'power3.out'
+        });
+
+        // 2. Video Circle Capsule scales in with smooth expansion
+        heroTl.from('#videoCircleWrapper', {
+          scale: 0.65,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'back.out(1.5)'
+        }, '-=0.7');
+
+        // 3. Narrative text & Visit shop split button slide in
+        heroTl.from('.hero-narrative-text', {
+          y: 25,
+          opacity: 0,
+          duration: 0.9
+        }, '-=0.8');
+
+        heroTl.from('#visitShopBtn', {
+          x: -25,
+          opacity: 0,
+          duration: 0.8
+        }, '-=0.6');
+
+        // --- B. Subtle Smooth Parallax on Background Model Image ---
+        if (window.ScrollTrigger) {
+          gsap.to('#heroModelBg', {
+            yPercent: 14,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#aboutHero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
+
+          // Headline subtle float on scroll
+          gsap.to('#heroHeadline', {
+            yPercent: -12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#aboutHero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
+
+          // --- C. 4 Pillars Entrance on Scroll (Matching Image 3) ---
+          gsap.from('.pillar-col', {
+            y: 50,
+            opacity: 0,
+            stagger: 0.14,
+            duration: 1.0,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '#aboutPillars',
+              start: 'top 82%',
+              toggleActions: 'play none none none'
+            }
+          });
+
+          // --- D. "Our Values" 3-Layer Stepped Expanding Scrub & Pin ---
+          // (Exact Match to User Reference Images 1, 2, 3, 4, 5)
+          const ourValuesSection = document.getElementById('ourValues');
+          if (ourValuesSection && window.ScrollTrigger) {
+            
+            const mm = gsap.matchMedia();
+
+            // Desktop & Tablet (min-width: 769px) - Pinned Section with Realtime Scrub
+            mm.add("(min-width: 769px)", () => {
+              const valuesScrubTl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: '#ourValues',
+                  start: 'top top',
+                  end: '+=130%',
+                  pin: true,
+                  scrub: 1.0,
+                  anticipatePin: 1
+                }
+              });
+
+              valuesScrubTl
+                // 1. Animate Layer 2 and Layer 3 outward to converge seamlessly into Layer 1
+                .to('#valueLayer2', {
+                  top: '0%',
+                  left: '0%',
+                  right: '0%',
+                  ease: 'none',
+                  duration: 1.0
+                }, 0)
+                .to('#valueLayer3', {
+                  top: '0%',
+                  left: '0%',
+                  right: '0%',
+                  ease: 'none',
+                  duration: 1.0
+                }, 0)
+                // 2. Fade out inner borders as layers reach the full perimeter
+                .to(['#valueLayer2 .inner-border', '#valueLayer3 .inner-border'], {
+                  opacity: 0,
+                  ease: 'power1.in',
+                  duration: 0.35
+                }, 0.65)
+                // 3. Stagger reveal the 3 bullet items (Craftsmanship, Authenticity, Elegance)
+                .to('.value-bullet-item', {
+                  opacity: 1,
+                  y: 0,
+                  stagger: 0.14,
+                  duration: 0.45,
+                  ease: 'power2.out'
+                }, 0.25);
+            });
+
+            // Mobile Devices (max-width: 768px) - Fluid In-View Scrub
+            mm.add("(max-width: 768px)", () => {
+              const valuesMobileTl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: '#ourValues',
+                  start: 'top 75%',
+                  end: 'bottom 60%',
+                  scrub: 1.0
+                }
+              });
+
+              valuesMobileTl
+                .to('#valueLayer2', {
+                  top: '0%',
+                  left: '0%',
+                  right: '0%',
+                  ease: 'none',
+                  duration: 1.0
+                }, 0)
+                .to('#valueLayer3', {
+                  top: '0%',
+                  left: '0%',
+                  right: '0%',
+                  ease: 'none',
+                  duration: 1.0
+                }, 0)
+                .to(['#valueLayer2 .inner-border', '#valueLayer3 .inner-border'], {
+                  opacity: 0,
+                  ease: 'power1.in',
+                  duration: 0.35
+                }, 0.65)
+                .to('.value-bullet-item', {
+                  opacity: 1,
+                  y: 0,
+                  stagger: 0.14,
+                  duration: 0.45,
+                  ease: 'power2.out'
+                }, 0.25);
+            });
+          }
+
+          // ------------------------------------------------------------------------
+          // 8. "STATS" BENTO CHECKERBOARD GSAP SCROLL & NUMBER COUNTER ANIMATIONS
+          //    (Exact Match to User Reference Images 1 & 2)
+          // ------------------------------------------------------------------------
+          const statsSection = document.getElementById('aboutStats');
+          if (statsSection && window.ScrollTrigger) {
+            
+            // A. Staggered Entrance Reveal for All 6 Bento Cards
+            gsap.from('.stats-card', {
+              y: 55,
+              opacity: 0,
+              stagger: 0.12,
+              duration: 1.05,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#aboutStats',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // B. "Stats" Editorial Title High-Fashion Entrance
+            gsap.from('.stats-editorial-title', {
+              y: 40,
+              opacity: 0,
+              duration: 1.2,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#aboutStats',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // C. Smooth Numeric Counter Animation (15,000 +, 10 +, 25 +)
+            const counters = document.querySelectorAll('#aboutStats .counter-val');
+            counters.forEach((counter) => {
+              const target = parseInt(counter.getAttribute('data-target'), 10);
+              const proxy = { val: 0 };
+              const duration = target >= 1000 ? 2.6 : 2.0;
+
+              ScrollTrigger.create({
+                trigger: counter.closest('.card-stat') || '#aboutStats',
+                start: 'top 82%',
+                once: true,
+                onEnter: () => {
+                  gsap.to(proxy, {
+                    val: target,
+                    duration: duration,
+                    ease: 'expo.out',
+                    onUpdate: function () {
+                      counter.textContent = Math.round(proxy.val).toLocaleString();
+                    },
+                    onComplete: function () {
+                      counter.textContent = target.toLocaleString();
+                    }
+                  });
+                }
+              });
+            });
+
+            // D. Subtle Parallax Scrub on Media Images in Bento
+            gsap.utils.toArray('#aboutStats .stats-media-img').forEach((img) => {
+              gsap.to(img, {
+                yPercent: 7,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: img.closest('.stats-card'),
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 1.2
+                }
+              });
+            });
+          }
+
+          // ======================================================
+          // 9. "OUR TEAMS" EDITORIAL GRID GSAP ANIMATIONS
+          // ======================================================
+          const teamsSection = document.getElementById('ourTeams');
+          if (teamsSection && window.ScrollTrigger) {
+            
+            // A. Columns Stagger Entrance Reveal
+            gsap.from('#ourTeams .team-column, #ourTeams .team-column-split', {
+              y: 55,
+              opacity: 0,
+              duration: 1.15,
+              stagger: 0.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#ourTeams',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // B. "Our teams" Editorial Title & "View all" Button Entrance
+            gsap.from('.team-section-title', {
+              y: 35,
+              opacity: 0,
+              duration: 1.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#ourTeams',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            gsap.from('#teamViewAllBtn', {
+              y: 25,
+              opacity: 0,
+              duration: 0.9,
+              delay: 0.18,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#ourTeams',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // C. Team Images Subtle Unmask / Scale Entrance
+            gsap.from('#ourTeams .team-img', {
+              scale: 1.12,
+              duration: 1.35,
+              stagger: 0.12,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '#ourTeams',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+          }
+
+          // D. Touch / Click Interaction for Social Media Overlays on Mobile & Touchscreens
+          const teamCards = document.querySelectorAll('.team-image-card');
+          teamCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+              if (e.target.closest('.team-social-icon')) return;
+              const isActive = this.classList.contains('active');
+              teamCards.forEach(c => c.classList.remove('active'));
+              if (!isActive) {
+                this.classList.add('active');
+              }
+            });
+          });
+
+          document.addEventListener('click', function(e) {
+            if (!e.target.closest('.team-image-card')) {
+              teamCards.forEach(c => c.classList.remove('active'));
+            }
+          });
+
+          // ======================================================
+          // 10. "THE ATELIER" GSAP ANIMATIONS
+          // ======================================================
+          const atelierSec = document.getElementById('atelierSection');
+          if (atelierSec && window.ScrollTrigger) {
+            
+            // Atelier editorial title reveal
+            gsap.from('.atelier-editorial-title', {
+              y: 40,
+              opacity: 0,
+              duration: 1.2,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#atelierSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // Right side content entrance
+            gsap.from('.atelier-top-box > *', {
+              y: 35,
+              opacity: 0,
+              stagger: 0.12,
+              duration: 1.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#atelierSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // Pillars stagger
+            gsap.from('.atelier-pillar-row', {
+              x: 35,
+              opacity: 0,
+              stagger: 0.15,
+              duration: 1.05,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '.atelier-bottom-box',
+                start: 'top 80%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            // Atelier video toggle
+            const atelVid = document.getElementById('atelierVideo');
+            const atelBtn = document.getElementById('atelierVideoToggle');
+            const atelIcon = document.getElementById('atelierVideoIcon');
+            if (atelVid && atelBtn && atelIcon) {
+              atelBtn.addEventListener('click', function() {
+                if (atelVid.paused) {
+                  atelVid.play();
+                  atelIcon.className = 'fa-solid fa-pause';
+                } else {
+                  atelVid.pause();
+                  atelIcon.className = 'fa-solid fa-play';
+                }
+              });
+            }
+          }
+
+          // ======================================================
+          // 11. "THE ARCHIVE" GSAP ANIMATIONS
+          // ======================================================
+          const archiveSec = document.getElementById('archiveSection');
+          if (archiveSec && window.ScrollTrigger) {
+            
+            gsap.from('.archive-intro-card > *', {
+              y: 40,
+              opacity: 0,
+              stagger: 0.12,
+              duration: 1.1,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#archiveSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            gsap.from('.archive-item-card', {
+              y: 55,
+              opacity: 0,
+              stagger: 0.15,
+              duration: 1.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#archiveSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+          }
+
+          // ======================================================
+          // 12. "THE PRIVATE SALON" GSAP ANIMATIONS
+          // ======================================================
+          const salonSec = document.getElementById('salonSection');
+          if (salonSec && window.ScrollTrigger) {
+            
+            gsap.from('.salon-content-cell', {
+              y: 50,
+              opacity: 0,
+              duration: 1.2,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#salonSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+
+            gsap.from('.salon-media-cell', {
+              y: 50,
+              opacity: 0,
+              duration: 1.2,
+              delay: 0.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: '#salonSection',
+                start: 'top 78%',
+                toggleActions: 'play none none none'
+              }
+            });
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+

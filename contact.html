@@ -1,0 +1,3149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Private Appointments &amp; Concierge — Maison Stackly | Haute Joaillerie</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ==========================================================================
+       MAISON STACKLY — CONTACT & PRIVATE CONCIERGE STYLES
+       Aesthetic: Obsidian, Champagne Gold, Faceted Jewel Geometry, Celestial Aura
+       Matching design language of about.html & shop.html
+       ========================================================================== */
+    :root {
+      --color-gold-ref: #dfb775;
+      --color-gold-light: #f5dfb8;
+      --color-gold-metallic: #e5c58a;
+      --color-noir: #000000;
+      --color-card-bg: #07080a;
+      --font-serif-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: var(--font-body-sans);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* --------------------------------------------------------------------------
+       1. HERO SECTION: ULTRA-LUXURY SPLIT HERO
+          Exact Design & Motion Match to about.html & shop.html
+       -------------------------------------------------------------------------- */
+    .contact-hero-master {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 130px clamp(24px, 5vw, 80px) 70px;
+    }
+
+    /* Background Model with Haute Joaillerie */
+    .contact-model-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 72%;
+      height: 100%;
+      background-image: url('images/sec2(9).webp');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      z-index: 1;
+      pointer-events: none;
+      filter: contrast(1.08) brightness(0.92);
+      will-change: transform;
+    }
+
+    /* Gradient Masks: Blends Seamlessly into Pitch Black on Left & Bottom */
+    .contact-model-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: 
+        linear-gradient(to right, #000000 0%, #000000 18%, rgba(0, 0, 0, 0.82) 42%, rgba(0, 0, 0, 0.2) 72%, transparent 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 20%, transparent 75%, #000000 100%);
+    }
+
+    /* Content Wrapper */
+    .hero-master-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    /* Eyebrow Pill */
+    .contact-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(223, 183, 117, 0.08);
+      border: 1px solid rgba(223, 183, 117, 0.35);
+      color: var(--color-gold-ref);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .contact-eyebrow-pill .pill-star {
+      font-size: 0.65rem;
+    }
+
+    /* Massive Split-Text Headline: "Contact us" */
+    .hero-headline-block {
+      font-family: var(--font-serif-display);
+      font-size: clamp(95px, 14.5vw, 210px);
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      margin-bottom: clamp(32px, 5vw, 60px);
+      user-select: none;
+      position: relative;
+      z-index: 3;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    .headline-row {
+      display: flex;
+      align-items: baseline;
+      overflow: visible;
+      position: relative;
+    }
+
+    .headline-row.row-us {
+      padding-bottom: 0.16em;
+      margin-bottom: -0.06em;
+    }
+
+    .char-glide {
+      display: inline-block;
+      overflow: visible;
+      will-change: transform, opacity, filter;
+      padding-right: 0.02em;
+    }
+
+    .color-gold {
+      color: var(--color-gold-ref);
+      filter: drop-shadow(0 2px 24px rgba(223, 183, 117, 0.35));
+    }
+
+    .color-white {
+      color: #ffffff;
+      text-shadow: 0 4px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Circular Video & Narrative Block */
+    .hero-sub-block {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, 3.5vw, 46px);
+      max-width: 820px;
+      position: relative;
+      z-index: 3;
+      margin-top: 6px;
+      opacity: 1 !important;
+      visibility: visible !important;
+    }
+
+    /* Video Circle with Orbital Arc Line */
+    .video-circle-wrapper {
+      position: relative;
+      width: clamp(130px, 12vw, 160px);
+      height: clamp(130px, 12vw, 160px);
+      flex-shrink: 0;
+    }
+
+    .video-orbital-arc {
+      position: absolute;
+      top: -12px;
+      left: -12px;
+      width: calc(100% + 24px);
+      height: calc(100% + 24px);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom-color: transparent;
+      border-left-color: transparent;
+      pointer-events: none;
+      animation: arcSpin 28s linear infinite;
+    }
+
+    @keyframes arcSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .video-circle-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(223, 183, 117, 0.2);
+      background-color: #000000;
+    }
+
+    .video-circle-media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-pause-btn {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(10, 10, 10, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: all 0.3s ease;
+      z-index: 5;
+    }
+
+    .video-pause-btn:hover {
+      background: var(--color-gold-ref);
+      color: #000000;
+      border-color: var(--color-gold-ref);
+      transform: translateX(-50%) scale(1.12);
+    }
+
+    /* Narrative Box & Action Buttons */
+    .hero-narrative-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+    }
+
+    .hero-narrative-text {
+      font-family: var(--font-body-sans);
+      font-size: clamp(13.5px, 1.3vw, 15.5px);
+      font-weight: 300;
+      line-height: 1.65;
+      color: #c8c5be;
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Split-Box Button [ Arrow Icon | Action Text ] */
+    .hero-split-btn {
+      display: inline-flex;
+      align-items: stretch;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .split-btn-arrow {
+      width: 46px;
+      height: 46px;
+      background: #ffffff;
+      color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .split-btn-arrow i {
+      transition: transform 0.3s ease;
+    }
+
+    .split-btn-text {
+      height: 46px;
+      padding: 0 24px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-left: none;
+      display: flex;
+      align-items: center;
+      color: #ffffff;
+      font-family: var(--font-body-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .hero-split-btn:hover .split-btn-arrow {
+      background: var(--color-gold-ref);
+      color: #000000;
+    }
+
+    .hero-split-btn:hover .split-btn-arrow i {
+      transform: translateX(3px);
+    }
+
+    .hero-split-btn:hover .split-btn-text {
+      border-color: var(--color-gold-ref);
+      color: var(--color-gold-ref);
+      background: rgba(223, 183, 117, 0.08);
+    }
+
+    /* Outline Button */
+    .hero-outline-btn {
+      height: 46px;
+      padding: 0 24px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(229, 197, 131, 0.4);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .hero-outline-btn .btn-star-icon {
+      color: var(--color-gold-ref);
+      font-size: 11px;
+    }
+
+    .hero-outline-btn:hover {
+      border-color: var(--color-gold-ref);
+      color: var(--color-gold-ref);
+      background: rgba(223, 183, 117, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* --------------------------------------------------------------------------
+       2. TICKER / MARQUEE BANNER
+          Exact Match to about.html & shop.html
+       -------------------------------------------------------------------------- */
+    .about-marquee-bar {
+      position: relative;
+      z-index: 5;
+      background: #08090b;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+      animation: marqueeGlide 34s linear infinite;
+    }
+
+    .about-marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-snippet {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #e5e2dc;
+    }
+
+    .rosette-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      color: var(--color-gold-ref);
+      font-size: 15px;
+    }
+
+    @keyframes marqueeGlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* --------------------------------------------------------------------------
+       3. 4 CORE BRAND PILLARS / BOUTIQUE PRIVILEGES
+          Exact Match to Reference Image 1
+       -------------------------------------------------------------------------- */
+    .about-pillars-section {
+      position: relative;
+      background-color: #000000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 4;
+      width: 100%;
+    }
+
+    .pillars-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pillar-col {
+      padding: clamp(40px, 5vw, 68px) clamp(20px, 2.5vw, 36px);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.35s ease;
+    }
+
+    .pillar-col:last-child {
+      border-right: none;
+    }
+
+    .pillar-col:hover {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    .pillar-icon-box {
+      width: 50px;
+      height: 50px;
+      margin-bottom: 24px;
+      color: var(--color-gold-ref);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-size: 1.85rem;
+      position: relative;
+      filter: drop-shadow(0 0 16px rgba(223, 183, 117, 0.7));
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .pillar-icon-box::before {
+      content: '';
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(223, 183, 117, 0.35) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .pillar-icon-box i {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pillar-col:hover .pillar-icon-box {
+      transform: translateY(-4px) scale(1.08);
+      filter: drop-shadow(0 0 25px rgba(223, 183, 117, 0.95));
+    }
+
+    .pillar-heading {
+      font-family: var(--font-serif-display);
+      font-size: clamp(20px, 1.8vw, 24px);
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .pillar-desc {
+      font-family: var(--font-body-sans);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #9e9b95;
+      margin: 0;
+    }
+
+    /* --------------------------------------------------------------------------
+       4. BESPOKE APPOINTMENT & COMMISSION SUITE
+          Refined 1400px Centered Luxury Architecture
+       -------------------------------------------------------------------------- */
+    .appointment-suite-section {
+      position: relative;
+      width: 100%;
+      background: #020305;
+      padding: clamp(90px, 10vw, 130px) clamp(24px, 5vw, 80px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .suite-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .suite-lore-column {
+      position: sticky;
+      top: 110px;
+    }
+
+    .suite-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold-ref);
+      margin-bottom: 14px;
+    }
+
+    .suite-headline {
+      font-family: var(--font-serif-display);
+      font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.15;
+      margin: 0 0 20px;
+    }
+
+    .suite-headline .gold-italic {
+      color: var(--color-gold-ref);
+      font-style: italic;
+    }
+
+    .suite-body {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0 0 28px;
+    }
+
+    .suite-portrait-frame {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(223, 183, 117, 0.3);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+      margin-bottom: 28px;
+    }
+
+    .suite-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.05);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .suite-portrait-frame:hover .suite-portrait-img {
+      transform: scale(1.05);
+    }
+
+    .suite-portrait-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: rgba(4, 6, 10, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(229, 197, 131, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-label-lead {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-gold-ref);
+      display: block;
+    }
+
+    .badge-label-sub {
+      font-family: var(--font-serif-display);
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .suite-privileges-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .checklist-item i {
+      color: var(--color-gold-ref);
+      font-size: 0.8rem;
+      margin-top: 3px;
+    }
+
+    /* Right Form Card */
+    .appointment-form-card {
+      background: linear-gradient(180deg, #0d1017 0%, #06080c 100%);
+      border: 1px solid rgba(223, 183, 117, 0.35);
+      border-radius: 16px;
+      padding: clamp(32px, 5vw, 55px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(223, 183, 117, 0.12);
+      position: relative;
+    }
+
+    .form-card-header {
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+    }
+
+    .form-card-title {
+      font-family: var(--font-serif-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .form-card-subtitle {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0;
+    }
+
+    .bespoke-booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(229, 197, 131, 0.9);
+      font-weight: 500;
+    }
+
+    .form-label .req-star {
+      color: #ff5252;
+      margin-left: 2px;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      background: #08090d;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      color: #ffffff;
+      font-family: var(--font-body-sans);
+      font-size: 0.88rem;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-textarea {
+      height: 110px;
+      padding: 14px 16px;
+      resize: vertical;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--color-gold-ref);
+      box-shadow: 0 0 18px rgba(223, 183, 117, 0.25);
+      background: #0c0e14;
+    }
+
+    .form-select option {
+      background: #08090d;
+      color: #ffffff;
+    }
+
+    .form-consent-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .form-consent-wrap input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--color-gold-ref);
+      cursor: pointer;
+    }
+
+    .consent-text {
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      height: 52px;
+      border-radius: 6px;
+      background: var(--color-gold-ref);
+      border: 1px solid var(--color-gold-ref);
+      color: #000000;
+      font-family: var(--font-body-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 30px rgba(223, 183, 117, 0.4);
+      margin-top: 10px;
+    }
+
+    .form-submit-btn:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 35px rgba(255, 255, 255, 0.5);
+    }
+
+    .form-status-alert {
+      display: none;
+      padding: 16px 20px;
+      border-radius: 8px;
+      background: rgba(223, 183, 117, 0.12);
+      border: 1px solid var(--color-gold-ref);
+      color: #ffffff;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    /* --------------------------------------------------------------------------
+       5. GLOBAL FLAGSHIP SALONS SHOWCASE
+          Exact 1400px Centered 4-Card Luxury Architecture
+       -------------------------------------------------------------------------- */
+    .flagship-salons-section {
+      width: 100%;
+      background: #000000;
+      padding: clamp(90px, 10vw, 130px) clamp(24px, 5vw, 80px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .salons-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .salons-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto clamp(40px, 5vw, 65px);
+    }
+
+    .salons-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold-ref);
+      margin-bottom: 12px;
+    }
+
+    .salons-main-title {
+      font-family: var(--font-serif-display);
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 400;
+      color: #ffffff;
+      line-height: 1.18;
+      margin: 0 0 16px;
+    }
+
+    .salons-main-title .gold-italic {
+      color: var(--color-gold-ref);
+      font-style: italic;
+    }
+
+    .salons-subtitle {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 0;
+    }
+
+    .salons-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .salon-card {
+      background: linear-gradient(180deg, #0e1118 0%, #06080b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+    }
+
+    .salon-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--color-gold-ref);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(223, 183, 117, 0.2);
+    }
+
+    .salon-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      background: #000000;
+    }
+
+    .salon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .salon-card:hover .salon-img {
+      transform: scale(1.08);
+    }
+
+    .salon-city-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(223, 183, 117, 0.4);
+      color: var(--color-gold-ref);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .salon-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .salon-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin: 0 0 10px;
+    }
+
+    .salon-address {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 0 0 16px;
+    }
+
+    .salon-meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .salon-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .salon-meta-item i {
+      color: var(--color-gold-ref);
+      font-size: 0.75rem;
+      width: 16px;
+    }
+
+    .salon-action-btn {
+      margin-top: auto;
+      width: 100%;
+      height: 42px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .salon-action-btn:hover {
+      background: var(--color-gold-ref);
+      border-color: var(--color-gold-ref);
+      color: #000000;
+      transform: translateY(-2px);
+    }
+
+    /* --------------------------------------------------------------------------
+       6. DIRECT CONCIERGE CHANNELS
+       -------------------------------------------------------------------------- */
+    .concierge-channels-section {
+      width: 100%;
+      background: #040609;
+      padding: clamp(80px, 8vw, 110px) clamp(24px, 5vw, 80px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .channels-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .channel-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+    }
+
+    .channel-box:hover {
+      background: rgba(223, 183, 117, 0.04);
+      border-color: rgba(223, 183, 117, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .channel-icon {
+      font-size: 1.6rem;
+      color: var(--color-gold-ref);
+      margin-bottom: 16px;
+      filter: drop-shadow(0 0 10px rgba(223, 183, 117, 0.5));
+    }
+
+    .channel-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin: 0 0 8px;
+    }
+
+    .channel-desc {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 0 0 16px;
+    }
+
+    .channel-link {
+      font-size: 0.8rem;
+      color: var(--color-gold-ref);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .channel-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* --------------------------------------------------------------------------
+       7. INTERACTIVE FAQ ACCORDION
+       -------------------------------------------------------------------------- */
+    .contact-faq-section {
+      width: 100%;
+      background: #020305;
+      padding: clamp(90px, 9vw, 120px) clamp(24px, 5vw, 80px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .faq-container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(10, 13, 18, 0.6);
+      overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+
+    .faq-item.active {
+      border-color: rgba(223, 183, 117, 0.5);
+      background: rgba(14, 18, 25, 0.8);
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      padding: 22px 26px;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-family: var(--font-serif-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .faq-question-btn:hover {
+      color: var(--color-gold-ref);
+    }
+
+    .faq-icon-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--color-gold-ref);
+      flex-shrink: 0;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .faq-item.active .faq-icon-toggle {
+      transform: rotate(45deg);
+      border-color: var(--color-gold-ref);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-answer-inner {
+      padding: 0 26px 24px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* --------------------------------------------------------------------------
+       8. GRAND 4-COLUMN LUXURY FOOTER DIRECTORY (Self-Contained Flawless CSS)
+          Matching about.html, shop.html, & index.html
+       -------------------------------------------------------------------------- */
+    .footer {
+      position: relative;
+      background-color: #06070a;
+      border-top: 1px solid rgba(229, 197, 131, 0.25);
+      padding: 90px clamp(24px, 5vw, 80px) 40px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-columns-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 55px;
+      padding-bottom: 75px;
+      border-bottom: 1px solid rgba(229, 197, 131, 0.16);
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-brand-header {
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-logo {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+
+    .footer-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-brand-desc {
+      font-family: var(--font-body-sans);
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.65);
+      margin: 0;
+    }
+
+    .footer-contact-card {
+      background: rgba(14, 18, 25, 0.7);
+      border: 1px solid rgba(229, 197, 131, 0.22);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .contact-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-gold-ref);
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(223, 183, 117, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: var(--color-gold-ref);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .contact-text-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .contact-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .contact-val,
+    .contact-link {
+      font-size: 0.8rem;
+      color: #ffffff;
+      text-decoration: none;
+      line-height: 1.4;
+    }
+
+    .contact-link:hover {
+      color: var(--color-gold-ref);
+    }
+
+    .footer-social-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-header-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-gold-ref);
+      font-weight: 600;
+    }
+
+    .footer-social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--color-gold-ref);
+      border-color: var(--color-gold-ref);
+      color: #000000;
+      transform: translateY(-3px);
+    }
+
+    .footer-col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col-title-wrap .title-spark {
+      color: var(--color-gold-ref);
+      font-size: 0.75rem;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-serif-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body-sans);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.65);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .footer-link-sparkle {
+      font-size: 0.6rem;
+      color: var(--color-gold-ref);
+      opacity: 0.7;
+      transition: transform 0.25s ease;
+    }
+
+    .footer-nav-link:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    .footer-nav-link:hover .footer-link-sparkle {
+      opacity: 1;
+      transform: rotate(45deg);
+    }
+
+    .link-badge {
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(223, 183, 117, 0.15);
+      border: 1px solid rgba(223, 183, 117, 0.4);
+      color: var(--color-gold-ref);
+      margin-left: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Trust Pills Bar */
+    .footer-trust-pills-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 35px 0;
+      border-bottom: 1px solid rgba(229, 197, 131, 0.16);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .trust-pill-icon {
+      color: var(--color-gold-ref);
+      font-size: 0.85rem;
+    }
+
+    .trust-pill-sep {
+      color: rgba(229, 197, 131, 0.4);
+      font-size: 0.7rem;
+    }
+
+    /* Footer Bottom Row */
+    .footer-bottom-section {
+      padding-top: 35px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footer-legal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-legal-nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .luxury-legal-link {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .luxury-legal-link:hover {
+      color: var(--color-gold-ref);
+    }
+
+    .legal-star-divider {
+      color: rgba(229, 197, 131, 0.3);
+      font-size: 0.6rem;
+    }
+
+    .footer-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-copyright-main {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.45);
+      margin: 0;
+    }
+
+    .footer-provenance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--color-gold-ref);
+    }
+
+    .footer-back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer-back-to-top .arrow-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--color-gold-ref);
+      transition: all 0.3s ease;
+    }
+
+    .footer-back-to-top:hover {
+      color: var(--color-gold-ref);
+    }
+
+    .footer-back-to-top:hover .arrow-circle {
+      background: var(--color-gold-ref);
+      color: #000000;
+      transform: translateY(-3px);
+    }
+
+    /* --------------------------------------------------------------------------
+       9. RESPONSIVE BREAKPOINTS
+       -------------------------------------------------------------------------- */
+    @media (max-width: 1200px) {
+      .salons-grid,
+      .channels-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillar-col:nth-child(2) {
+        border-right: none;
+      }
+      .pillar-col:nth-child(1),
+      .pillar-col:nth-child(2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .footer-columns-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .contact-hero-master {
+        padding: 120px 24px 60px;
+        min-height: auto;
+      }
+      .contact-model-bg {
+        width: 100%;
+        opacity: 0.22;
+        background-position: center right;
+      }
+      .contact-model-bg::before {
+        background: 
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.88) 50%, #000000 100%),
+          linear-gradient(to right, #000000 0%, rgba(0, 0, 0, 0.94) 65%, rgba(0, 0, 0, 0.8) 100%);
+      }
+      .contact-eyebrow-pill {
+        font-size: 0.65rem;
+        padding: 5px 14px;
+        margin-bottom: 16px;
+      }
+      .hero-headline-block {
+        font-size: clamp(48px, 13vw, 76px);
+        margin-bottom: 22px;
+        line-height: 0.95;
+      }
+      .hero-sub-block {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        width: 100%;
+        max-width: 100%;
+      }
+      .video-circle-wrapper {
+        width: 120px;
+        height: 120px;
+      }
+      .hero-narrative-box {
+        width: 100%;
+        max-width: 100%;
+        gap: 18px;
+        align-items: flex-start;
+      }
+      .hero-narrative-text {
+        max-width: 100%;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: #dcd8cf;
+      }
+      .hero-actions-row {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .suite-container {
+        grid-template-columns: 1fr;
+      }
+      .suite-lore-column {
+        position: static;
+      }
+      .form-row-duo {
+        grid-template-columns: 1fr;
+      }
+      .salons-grid,
+      .channels-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-col {
+        border-right: none !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .footer-columns-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-trust-pills-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .trust-pill-sep {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-hero-master {
+        padding: 110px 16px 50px;
+      }
+      .hero-headline-block {
+        font-size: clamp(42px, 12vw, 56px);
+        margin-bottom: 18px;
+      }
+      .video-circle-wrapper {
+        width: 105px;
+        height: 105px;
+      }
+      .hero-actions-row {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+      }
+      .hero-split-btn,
+      .hero-outline-btn {
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-split-btn {
+        display: flex;
+      }
+      .split-btn-text {
+        flex: 1;
+        justify-content: center;
+        padding: 0 16px;
+      }
+      .hero-outline-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 1. NAVIGATION HEADER (Standard Haute Architecture)       -->
+  <!-- ======================================================== -->
+  <header class="header" id="navbar">
+    <div class="nav-container">
+      
+      <!-- Left Logo: Maison Stackly -->
+      <a href="index.html" class="brand-logo" id="headerLogoLink" aria-label="Maison Stackly Homepage">
+        <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="brand-logo-img">
+      </a>
+
+      <!-- Right Nav Menu -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <!-- Mobile Drawer Header with Logo & 'X' Close Button -->
+        <div class="mobile-menu-top-bar">
+          <a href="index.html" class="mobile-menu-brand" id="mobileDrawerLogoLink" aria-label="Stackly Homepage">
+            <img src="images/logo.webp" alt="Maison Stackly" class="mobile-drawer-logo">
+          </a>
+          <button class="mobile-menu-close-btn" id="closeMobileMenuBtn" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="collection.html" class="nav-link">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a href="shop.html" class="nav-link">Shop</a>
+          </li>
+          <li class="nav-item active">
+            <a href="contact.html" class="nav-link nav-contact-btn" id="navContactLink">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a href="login.html" class="nav-link nav-login-btn" id="navLoginBtn" aria-label="Client Portal Login">
+              <i class="fa-regular fa-user"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-wishlist-btn" id="navWishlistBtn" aria-label="View Saved Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-action-label">Wishlist</span>
+              <span class="nav-badge" id="wishlistBadge">0</span>
+            </button>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-cart-btn" id="navCartBtn" aria-label="View Shopping Bag">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-action-label">Bag</span>
+              <span class="nav-badge" id="cartBadge">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <main>
+    <!-- ======================================================== -->
+    <!-- 2. ULTRA-LUXURY SPLIT HERO SECTION                        -->
+    <!-- Matching Exact Design Language of about.html & shop.html -->
+    <!-- ======================================================== -->
+    <section class="contact-hero-master" id="contactHero">
+      <!-- Background Model with Haute Jewelry -->
+      <div class="contact-model-bg" id="contactModelBg"></div>
+
+      <div class="hero-master-content">
+        
+        <!-- Eyebrow Pill -->
+        <div class="contact-eyebrow-pill" id="contactEyebrow">
+          <span class="pill-star">✦</span>
+          <span>PRIVATE ATELIER &amp; SALON • MAISON STACKLY</span>
+          <span class="pill-star">✦</span>
+        </div>
+
+        <!-- MASSIVE SPLIT HEADLINE: "Contact us" -->
+        <h1 class="hero-headline-block" id="heroHeadline" aria-label="Contact us">
+          <!-- Line 1: "Contact" - 'C' is Gold, 'ontact' is White -->
+          <div class="headline-row row-contact">
+            <span class="char-glide color-gold">C</span>
+            <span class="char-glide color-white">o</span>
+            <span class="char-glide color-white">n</span>
+            <span class="char-glide color-white">t</span>
+            <span class="char-glide color-white">a</span>
+            <span class="char-glide color-white">c</span>
+            <span class="char-glide color-white">t</span>
+          </div>
+          <!-- Line 2: "us" - 'u' is White, 's' is Gold -->
+          <div class="headline-row row-us">
+            <span class="char-glide color-white">u</span>
+            <span class="char-glide color-gold">s</span>
+          </div>
+        </h1>
+
+        <!-- CIRCULAR VIDEO & NARRATIVE BLOCK (Exact Match to About & Shop) -->
+        <div class="hero-sub-block" id="heroSubBlock">
+          
+          <!-- Circular Video with Crescent Orbital Arc -->
+          <div class="video-circle-wrapper" id="videoCircleWrapper">
+            <div class="video-orbital-arc" aria-hidden="true"></div>
+            <div class="video-circle-frame">
+              <video 
+                id="contactHeroVideo" 
+                src="images/about/hero video.mp4" 
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="metadata"
+                class="video-circle-media"
+                aria-label="Atelier craftsmanship video">
+              </video>
+              <button type="button" class="video-pause-btn" id="videoPauseBtn" aria-label="Toggle Video Playback">
+                <i class="fa-solid fa-pause" id="videoPauseIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Narrative Text & Actions Row -->
+          <div class="hero-narrative-box">
+            <p class="hero-narrative-text">
+              Where timeless lapidary art meets personal distinction — reserve a confidential consultation with our master gemologists and bespoke designers.
+            </p>
+            <div class="hero-actions-row">
+              <a href="404.html" class="hero-split-btn" id="reserveApptBtn" aria-label="Reserve Consultation">
+                <span class="split-btn-arrow">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span class="split-btn-text">Reserve consultation</span>
+              </a>
+              <a href="404.html" class="hero-outline-btn" id="viewSalonsBtn">
+                <span class="btn-star-icon">✦</span>
+                <span>Our Locations</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 3. MARQUEE BANNER: EXACT MATCH TO ABOUT & SHOP            -->
+    <!-- ======================================================== -->
+    <div class="about-marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <!-- Sequence 1 -->
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Confidential Private Appointments Worldwide</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Place Vendôme Paris • Rue du Rhône Genève</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Certified GIA Solitaires &amp; Rare Gemstones</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Insured Global Armored Transit Across 140 Countries</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Bespoke Bridal &amp; Heirloom Custom Commissions</span>
+        <!-- Sequence 2 (Duplicate for Seamless Infinite Glide) -->
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Confidential Private Appointments Worldwide</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Place Vendôme Paris • Rue du Rhône Genève</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Certified GIA Solitaires &amp; Rare Gemstones</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Insured Global Armored Transit Across 140 Countries</span>
+        <span class="marquee-snippet"><span class="rosette-badge"><i class="fa-solid fa-certificate"></i></span> Bespoke Bridal &amp; Heirloom Custom Commissions</span>
+      </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 4. 4 CORE BRAND PILLARS: EXACT MATCH TO REFERENCE IMAGE 1 -->
+    <!-- ======================================================== -->
+    <section class="about-pillars-section" id="boutiquePrivileges" aria-label="Boutique Privileges">
+      <div class="pillars-grid">
+        
+        <!-- Pillar 1: Insured Global Courier -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <h3 class="pillar-heading">Insured Global Courier</h3>
+          <p class="pillar-desc">
+            Armored priority transit to over 140 countries with full valuation coverage, direct signature verification, and real-time tracking.
+          </p>
+        </div>
+
+        <!-- Pillar 2: Certified GIA Diamonds -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <i class="fa-solid fa-gem"></i>
+          </div>
+          <h3 class="pillar-heading">Certified GIA Diamonds</h3>
+          <p class="pillar-desc">
+            Every solitaire and center stone over 0.50 carats is laser-inscribed and accompanied by an official GIA or IGI laboratory dossier.
+          </p>
+        </div>
+
+        <!-- Pillar 3: Lifetime Atelier Care -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="pillar-heading">Lifetime Atelier Care</h3>
+          <p class="pillar-desc">
+            Complimentary annual prong safety inspection, ultrasonic deep cleaning, and master polish across all our flagship salons worldwide.
+          </p>
+        </div>
+
+        <!-- Pillar 4: Obsidian Velvet Casket -->
+        <div class="pillar-col">
+          <div class="pillar-icon-box">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3 class="pillar-heading">Obsidian Velvet Casket</h3>
+          <p class="pillar-desc">
+            Every specimen arrives encased in hand-bound velvet presentation vaults, wax-sealed provenance certificates, and travel pouches.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 5. BESPOKE APPOINTMENT & COMMISSION BOOKING SUITE        -->
+    <!-- ======================================================== -->
+    <section class="appointment-suite-section" id="bookingSection" aria-label="Private Appointment Booking">
+      <div class="suite-container">
+        
+        <!-- Left Lore Column -->
+        <div class="suite-lore-column">
+          <span class="suite-eyebrow">✦ CONFIDENTIAL SALON APPOINTMENT ✦</span>
+          <h2 class="suite-headline">
+            An Intimate Encounter with <span class="gold-italic">Rare Artistry</span>
+          </h2>
+          <p class="suite-body">
+            Whether selecting an eternal engagement solitaire, designing a bespoke heirloom, or viewing rare archival pieces, our private salons offer an atmosphere of unhurried elegance and absolute discretion.
+          </p>
+
+          <div class="suite-portrait-frame">
+            <img 
+              src="images/about/retouch_ @lenajoy777 _photographer_ Petra Sartoris (1).webp" 
+              alt="Maison Stackly Master Gemologist &amp; Salon Ambience" 
+              class="suite-portrait-img"
+              loading="lazy">
+            <div class="suite-portrait-badge">
+              <div>
+                <span class="badge-label-lead">Private Directorate</span>
+                <span class="badge-label-sub">Master Goldsmiths &amp; Gemologists</span>
+              </div>
+              <i class="fa-solid fa-gem" style="color: var(--color-gold-ref); font-size: 1.2rem;"></i>
+            </div>
+          </div>
+
+          <ul class="suite-privileges-checklist">
+            <li class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>One-on-one session with a dedicated Senior Gemologist and Master Jeweler.</span>
+            </li>
+            <li class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Exclusive access to unmounted Type IIa diamonds, emeralds, and sapphires.</span>
+            </li>
+            <li class="checklist-item">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Complimentary private tasting, champagne reception, and secure armored courier courier options.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Interactive Form Card -->
+        <div class="appointment-form-card">
+          <div class="form-card-header">
+            <h3 class="form-card-title">Reserve Your Consultation</h3>
+            <p class="form-card-subtitle">
+              Kindly share your preferences below. Our salon director will confirm your appointment within 24 hours.
+            </p>
+          </div>
+
+          <form class="bespoke-booking-form" id="bespokeAppointmentForm" novalidate onsubmit="handleAppointmentSubmit(event)">
+            
+            <div class="form-row-duo">
+              <div class="form-group">
+                <label for="clientHonorific" class="form-label">Honorific</label>
+                <select id="clientHonorific" class="form-select">
+                  <option value="madame">Madame / Mrs.</option>
+                  <option value="monsieur">Monsieur / Mr.</option>
+                  <option value="mademoiselle">Mademoiselle / Ms.</option>
+                  <option value="doctor">Dr. / Honorable</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="clientFullName" class="form-label">Full Name <span class="req-star">*</span></label>
+                <input type="text" id="clientFullName" class="form-input" placeholder="Eleanor Vance" required>
+              </div>
+            </div>
+
+            <div class="form-row-duo">
+              <div class="form-group">
+                <label for="clientEmail" class="form-label">Electronic Mail <span class="req-star">*</span></label>
+                <input type="email" id="clientEmail" class="form-input" placeholder="patron@domain.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="clientPhone" class="form-label">Telephone / WhatsApp <span class="req-star">*</span></label>
+                <input type="tel" id="clientPhone" class="form-input" placeholder="+1 (555) 019-2834" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="clientNotes" class="form-label">Aesthetic Vision &amp; Special Requests <span class="req-star">*</span></label>
+              <textarea id="clientNotes" class="form-textarea" placeholder="Describe diamond shapes, metals (18K yellow, champagne, or platinum), or specific archival inspirations you wish to view..."></textarea>
+            </div>
+
+            <div class="form-consent-wrap">
+              <input type="checkbox" id="privacyConsent" required>
+              <label for="privacyConsent" class="consent-text">
+                I agree to the confidential handling of my data in accordance with Maison Stackly's Privacy Charter. All consultations are bound by nondisclosure upon request.
+              </label>
+            </div>
+
+            <button type="submit" class="form-submit-btn" id="submitAppointmentBtn">
+              <span>Transmit Reservation Request</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+            <div class="form-status-alert" id="formStatusAlert">
+              <i class="fa-solid fa-circle-check" style="color: var(--color-gold-ref); margin-right: 8px;"></i>
+              Your appointment dossier has been securely dispatched. A Salon Concierge will confirm your bespoke itinerary shortly.
+            </div>
+
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+        <!-- ======================================================== -->
+    <!-- 6. OUR ICONIC LOCATIONS SHOWCASE (SALEM • COIMBATORE • BENGALURU) -->
+    <!-- ======================================================== -->
+    <section class="our-locations-showcase-section" id="ourLocationsShowcase" aria-label="Our Iconic Locations">
+      <div class="locations-showcase-container">
+        
+        <!-- Section Header -->
+        <div class="our-locations-header">
+          <div class="locations-eyebrow-wrap">
+            <span class="eyebrow-sparkle">✦</span>
+            <span class="locations-eyebrow">OUR FLAGSHIP SANCTUARIES</span>
+            <span class="eyebrow-sparkle">✦</span>
+          </div>
+          <h2 class="locations-main-title">
+            Experience Our <span class="gold-gradient-text">Iconic Locations</span>
+          </h2>
+          <div class="title-gold-accent-line">
+            <span class="accent-line-left"></span>
+            <i class="fa-solid fa-gem accent-gem"></i>
+            <span class="accent-line-right"></span>
+          </div>
+          <p class="locations-subtitle">
+            Step inside the private architectural sanctums of Maison Stackly. Discover bespoke curations, private vault viewings, and one-on-one master consultations in our premier salons.
+          </p>
+        </div>
+
+        <!-- Main 2-Column Showcase Grid: Large Image Card (Left) + Medium Address Card (Right) -->
+        <div class="locations-showcase-grid">
+
+          <!-- LEFT CARD: LARGE BUILDING IMAGE CARD (Matching Demo Reference Image) -->
+          <div class="location-card location-card-large" id="locationImageCard">
+            <!-- Framed Image Stage -->
+            <div class="loc-image-stage">
+              <img src="images/build 1.webp" alt="Maison Stackly Flagship Building" class="loc-building-img" id="locBuildingImg" loading="lazy">
+              <div class="loc-image-overlay"></div>
+              
+              <!-- Top Badges on Image -->
+              <div class="loc-stage-badges">
+                <span class="loc-stage-pill"><i class="fa-solid fa-gem"></i> <span id="locStageType">Flagship Boutique</span></span>
+                <span class="loc-slide-counter" id="locSlideCounter">01 / 03</span>
+              </div>
+            </div>
+
+            <!-- Under-Image Card Body (Exact Reference Matching) -->
+            <div class="loc-card-footer-meta">
+              <!-- Meta Row: City Label & Date / Status Badge -->
+              <div class="loc-author-meta-row">
+                <div class="loc-author-box">
+                  <div class="loc-avatar-box">
+                    <i class="fa-solid fa-gem"></i>
+                  </div>
+                  <div class="loc-author-info">
+                    <span class="loc-author-label">Maison Stackly</span>
+                    <span class="loc-author-city" id="locAuthorCity">Salem Atelier</span>
+                  </div>
+                </div>
+
+                <div class="loc-date-box">
+                  <i class="fa-regular fa-calendar"></i>
+                  <span class="loc-date-text">April 19, 2026</span>
+                </div>
+              </div>
+
+              <!-- Large Serif Headline (Matching Reference Image) -->
+              <h3 class="loc-showcase-headline" id="locHeadline">
+                Our Founder&rsquo;s Vision: The Architectural Splendor of Salem
+              </h3>
+              <p class="loc-showcase-subdesc" id="locSubdesc">
+                An intimate sanctuary engineered for bespoke jewelry acquisitions, certified solitaires, and private patron consultations.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD: MEDIUM ADDRESS & CONTACT CARD (Matching Demo Reference Image) -->
+          <div class="location-card location-card-medium" id="locationAddressCard">
+            
+            <!-- Card Header: City State & Status -->
+            <div class="loc-details-header">
+              <div class="loc-city-tag">
+                <i class="fa-solid fa-location-dot"></i>
+                <span id="locStateLabel">Salem, Tamil Nadu</span>
+              </div>
+              <div class="loc-live-status">
+                <span class="status-pulse-dot"></span>
+                <span>Active Salon</span>
+              </div>
+            </div>
+
+            <!-- Salon Title & Description -->
+            <div class="loc-title-block">
+              <h3 class="loc-salon-title" id="locSalonName">Salem Flagship Boutique &amp; Salon</h3>
+              <p class="loc-salon-narrative" id="locSalonDesc">
+                A palatial multi-level sanctuary presenting private client vaults, bridal couture consultations, and rare GIA diamond sourcing.
+              </p>
+            </div>
+
+            <div class="loc-card-divider"></div>
+
+            <!-- Address, Phone, Email & Hours Info Rows -->
+            <div class="loc-info-rows-group">
+              
+              <!-- 1. Address -->
+              <div class="loc-info-item">
+                <div class="loc-info-icon">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="loc-info-content">
+                  <span class="loc-info-label">FLAGSHIP ADDRESS</span>
+                  <p class="loc-info-val" id="locAddressText">MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+                </div>
+              </div>
+
+              <!-- 2. Phone -->
+              <div class="loc-info-item">
+                <div class="loc-info-icon">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="loc-info-content">
+                  <span class="loc-info-label">CONCIERGE MOBILE</span>
+                  <a href="404.html" class="loc-info-link" id="locPhoneText">+91 98765 43210</a>
+                </div>
+              </div>
+
+              <!-- 3. Email -->
+              <div class="loc-info-item">
+                <div class="loc-info-icon">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="loc-info-content">
+                  <span class="loc-info-label">ELECTRONIC CORRESPONDENCE</span>
+                  <a href="404.html" class="loc-info-link" id="locEmailText">stackly.salem@gmail.com</a>
+                </div>
+              </div>
+
+              <!-- 4. Hours -->
+              <div class="loc-info-item">
+                <div class="loc-info-icon">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="loc-info-content">
+                  <span class="loc-info-label">SALON HOURS</span>
+                  <span class="loc-info-val" id="locHoursText">Mon &bull; Sat: 10:00 AM &bull; 8:00 PM (IST)</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Location Switcher Tabs & Auto-Timer Progress -->
+            <div class="loc-interactive-footer">
+              <div class="loc-timer-bar-wrap" title="Auto-advancing location">
+                <div class="loc-timer-progress" id="locTimerProgress"></div>
+              </div>
+
+              <div class="loc-tabs-control-row">
+                <div class="loc-tabs-group">
+                  <button class="loc-tab-btn active" data-index="0" aria-label="Switch to Salem Location">
+                    <span class="tab-num">01</span>
+                    <span class="tab-name">Salem</span>
+                  </button>
+                  <button class="loc-tab-btn" data-index="1" aria-label="Switch to Coimbatore Location">
+                    <span class="tab-num">02</span>
+                    <span class="tab-name">Coimbatore</span>
+                  </button>
+                  <button class="loc-tab-btn" data-index="2" aria-label="Switch to Bengaluru Location">
+                    <span class="tab-num">03</span>
+                    <span class="tab-name">Bengaluru</span>
+                  </button>
+                </div>
+
+                <div class="loc-arrow-nav-group">
+                  <button class="loc-arrow-btn" id="locPrevBtn" aria-label="Previous Location">
+                    <i class="fa-solid fa-chevron-left"></i>
+                  </button>
+                  <button class="loc-arrow-btn" id="locNextBtn" aria-label="Next Location">
+                    <i class="fa-solid fa-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 6. GLOBAL FLAGSHIP SALONS SHOWCASE                       -->
+    <!-- ======================================================== -->
+    <section class="flagship-salons-section" id="salonsSection" aria-label="Global Flagships">
+      <div class="salons-container">
+        
+        <div class="salons-header">
+          <span class="salons-eyebrow">✦ FOUR GLOBAL SANCTUARIES ✦</span>
+          <h2 class="salons-main-title">
+            Visit Our <span class="gold-italic">Flagship Salons</span>
+          </h2>
+          <p class="salons-subtitle">
+            Housed in historic architectural landmarks, each Maison Stackly boutique offers an intimate refuge dedicated to the highest expressions of lapidary mastery.
+          </p>
+        </div>
+
+        <div class="salons-grid">
+          
+          <!-- Salon 1: Geneva -->
+          <div class="salon-card">
+            <div class="salon-img-wrap">
+              <img src="images/sec1 1.webp" alt="Genève Flagship Atelier — Maison Stackly" class="salon-img" loading="lazy">
+              <span class="salon-city-pill">Switzerland</span>
+            </div>
+            <div class="salon-card-body">
+              <h3 class="salon-title">Genève Flagship</h3>
+              <p class="salon-address">14 Rue du Rhône, 1204 Genève, Switzerland</p>
+              <ul class="salon-meta-list">
+                <li class="salon-meta-item"><i class="fa-solid fa-clock"></i><span>Mon – Sat: 10:00 – 18:30</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-envelope"></i><span>geneve@stackly.com</span></li>
+              </ul>
+              <a href="404.html" class="salon-action-btn">
+                <span>Book Genève Visit</span>
+                <i class="fa-solid fa-calendar-check"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Salon 2: Paris -->
+          <div class="salon-card">
+            <div class="salon-img-wrap">
+              <img src="images/sec5.jpg" alt="Paris Place Vendôme Boutique — Maison Stackly" class="salon-img" loading="lazy">
+              <span class="salon-city-pill">France</span>
+            </div>
+            <div class="salon-card-body">
+              <h3 class="salon-title">Paris Vendôme</h3>
+              <p class="salon-address">18 Place Vendôme, 75001 Paris, France</p>
+              <ul class="salon-meta-list">
+                <li class="salon-meta-item"><i class="fa-solid fa-phone"></i><span>+33 1 42 68 00 12</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-clock"></i><span>Mon – Sat: 10:30 – 19:00</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-envelope"></i><span>paris@stackly.com</span></li>
+              </ul>
+              <a href="404.html" class="salon-action-btn">
+                <span>Book Paris Visit</span>
+                <i class="fa-solid fa-calendar-check"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Salon 3: New York -->
+          <div class="salon-card">
+            <div class="salon-img-wrap">
+              <img src="images/sec1.webp" alt="New York Fifth Avenue Penthouse — Maison Stackly" class="salon-img" loading="lazy">
+              <span class="salon-city-pill">United States</span>
+            </div>
+            <div class="salon-card-body">
+              <h3 class="salon-title">New York Salon</h3>
+              <p class="salon-address">740 Fifth Avenue, Floor 18, New York, NY 10019</p>
+              <ul class="salon-meta-list">
+                <li class="salon-meta-item"><i class="fa-solid fa-phone"></i><span>+1 (212) 555-8900</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-clock"></i><span>Mon – Sat: 10:00 – 18:00</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-envelope"></i><span>newyork@stackly.com</span></li>
+              </ul>
+              <a href="404.html" class="salon-action-btn">
+                <span>Book New York Visit</span>
+                <i class="fa-solid fa-calendar-check"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Salon 4: London -->
+          <div class="salon-card">
+            <div class="salon-img-wrap">
+              <img src="images/hero2.webp" alt="London New Bond Street Sanctuary — Maison Stackly" class="salon-img" loading="lazy">
+              <span class="salon-city-pill">United Kingdom</span>
+            </div>
+            <div class="salon-card-body">
+              <h3 class="salon-title">London Bond Street</h3>
+              <p class="salon-address">14 New Bond Street, Mayfair, London W1S 3SX</p>
+              <ul class="salon-meta-list">
+                <li class="salon-meta-item"><i class="fa-solid fa-phone"></i><span>+44 20 7946 0991</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-clock"></i><span>Mon – Sat: 10:00 – 18:30</span></li>
+                <li class="salon-meta-item"><i class="fa-solid fa-envelope"></i><span>london@stackly.com</span></li>
+              </ul>
+              <a href="404.html" class="salon-action-btn">
+                <span>Book London Visit</span>
+                <i class="fa-solid fa-calendar-check"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ======================================================== -->
+    <!-- 8. INTERACTIVE FAQ ACCORDION                             -->
+    <!-- ======================================================== -->
+    <section class="contact-faq-section" id="contactFaq" aria-label="Appointment FAQs">
+      <div class="faq-container">
+        
+        <div class="faq-header">
+          <span class="salons-eyebrow">✦ CONCIERGE PROTOCOLS ✦</span>
+          <h2 class="salons-main-title">
+            Frequently Asked <span class="gold-italic">Inquiries</span>
+          </h2>
+        </div>
+
+        <div class="faq-accordion">
+          
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaq(this)">
+              <span>Are walk-in consultations accommodated at your flagship salons?</span>
+              <span class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                While our boutique galleries welcome guests during public hours, access to our private viewing chambers and bespoke master benches is strictly reserved by prior appointment to safeguard client privacy and prepare specific specimen assortments.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaq(this)">
+              <span>What is the typical timeframe for a bespoke heirloom commission?</span>
+              <span class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                A bespoke commission typically takes between 4 to 8 weeks from initial gouache rendering and stone selection to final hallmarking. For urgent celebrations or expedited anniversaries, our expedited atelier bench can accommodate select schedules upon request.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaq(this)">
+              <span>How are international purchases delivered securely?</span>
+              <span class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Every Maison Stackly specimen travels via armored priority air courier (Brink's or Malca-Amit) with 100% full valuation insurance coverage. Direct physical signature verification and photographic identification are required upon personal delivery.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaq(this)">
+              <span>Can I view unmounted diamonds or custom stones before casting?</span>
+              <span class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. During your private consultation, our gemologist will present an unmounted assortment of GIA-graded solitaires under gemological microscopes and daylight illuminators, allowing you to choose the exact facet character and fire of your stone.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question-btn" onclick="toggleFaq(this)">
+              <span>Do you provide virtual consultations for international clients?</span>
+              <span class="faq-icon-toggle"><i class="fa-solid fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Our Virtual Salon offers high-definition 4K macro video consultations with our Geneva and Paris gemologists. We share 360-degree light-performance imagery, 3D wax renders, and dispatch physical metal ring sizers directly to your residence.
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 9. GRAND 4-COLUMN LUXURY FOOTER DIRECTORY                -->
+  <!-- Exact Match to about.html, shop.html, & index.html       -->
+  <!-- ======================================================== -->
+    <!-- ======================================================== -->
+  <!-- GRAND HAUTE JOAILLERIE LUXURY FOOTER                     -->
+  <!-- ======================================================== -->
+  <footer class="footer" id="footer" aria-label="Maison Stackly Grand Footer">
+    <!-- Ambient Corner Halos -->
+    <div class="footer-ambient-flare flare-left"></div>
+    <div class="footer-ambient-flare flare-right"></div>
+
+    <div class="footer-container">
+      
+      <!-- GRAND 4-COLUMN LUXURY FOOTER DIRECTORY -->
+      <div class="footer-columns-grid">
+
+        <!-- COLUMN 1: Flagship Brand & Contact Information -->
+        <div class="footer-col col-brand-info">
+          <div class="footer-brand-header">
+            <a href="index.html" class="footer-brand-logo" id="footerLogoLink" aria-label="Stackly Homepage">
+              <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="footer-logo-img">
+            </a>
+            <p class="footer-brand-desc">
+              Haute Joaillerie &amp; Master Goldsmiths. We unite rare certified gemstones, recycled 18-karat gold, and century-old lapidary artistry to create eternal heirlooms.
+            </p>
+          </div>
+
+          <!-- Official Atelier Location & Contact Card -->
+          <div class="footer-contact-card">
+            <div class="contact-card-header">
+              <span class="contact-header-star">✦</span>
+              <span class="contact-header-title">FLAGSHIP ATELIER &amp; BOUTIQUE</span>
+            </div>
+            
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Atelier Address</span>
+                  <span class="contact-val">Aiswarya Complex, Coimbatore, Tamil Nadu, India</span>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Private Concierge Line</span>
+                  <a href="404.html" class="contact-link">+91 98765 43210</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Electronic Correspondence</span>
+                  <a href="404.html" class="contact-link">stackly@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Salon Hours</span>
+                  <span class="contact-val">Mon – Sat: 10:00 AM – 8:00 PM (IST)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Media Follow Strip -->
+          <div class="footer-social-wrapper">
+            <span class="social-header-label">Follow The Maison</span>
+            <div class="footer-social-row">
+              <a href="404.html" class="social-btn btn-instagram" aria-label="Follow Stackly on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-whatsapp" aria-label="Direct WhatsApp Concierge" title="WhatsApp Concierge">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-facebook" aria-label="Follow Stackly on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-pinterest" aria-label="Follow Stackly on Pinterest" title="Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-youtube" aria-label="Watch Stackly on YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-linkedin" aria-label="Stackly Haute Joaillerie on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Quick Links -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Quick Links</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="index.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Home</span></a></li>
+            <li><a href="about.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>About</span></a></li>
+            <li><a href="collection.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Collections</span></a></li>
+            <li><a href="shop.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Shop</span></a></li>
+            <li><a href="contact.html" class="footer-nav-link" id="footerQuickContactBtn"><span class="footer-link-sparkle">✦</span><span>Contact</span></a></li>
+            <li><a href="login.html" class="footer-nav-link" id="footerQuickLoginBtn"><span class="footer-link-sparkle">✦</span><span>Login</span><span class="link-badge">Customer Portal</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: Maison & Heritage -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Maison &amp; Heritage</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Our Philosophy &amp; Artistry</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Haute Atelier Pavilion</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>100% Conflict-Free GIA Diamonds</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>18K Recycled Champagne Gold</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Customer Reviews &amp; Testimonials</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Trusted by Many, Adored by All</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Maison Vision &amp; Chromatics</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: Client Services & Concierge -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Client Care &amp; Concierge</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Private Atelier Appointment</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Custom Bespoke Commission</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Global Salons: Geneva, Paris &amp; NY</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Haute Joaillerie Care &amp; Cleaning</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Insured Worldwide Courier</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Lifetime Authenticity Warranty</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Direct WhatsApp Concierge</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 4. TRUST, CERTIFICATIONS & ASSURANCE BAR -->
+      <div class="footer-trust-pills-bar">
+        <div class="trust-pill">
+          <i class="fa-solid fa-gem trust-pill-icon"></i>
+          <span class="trust-pill-text">100% Certified GIA &amp; IGI Solitaires</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-shield-halved trust-pill-icon"></i>
+          <span class="trust-pill-text">Full Value Lloyd's Transit Insurance</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-award trust-pill-icon"></i>
+          <span class="trust-pill-text">Lifetime Authenticity Guarantee</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-ruler-combined trust-pill-icon"></i>
+          <span class="trust-pill-text">Bespoke Fitting &amp; Complimentary Sizing</span>
+        </div>
+      </div>
+
+      <!-- 5. FOOTER BOTTOM: LUXURY MAISON CREDITS & LEGAL -->
+      <div class="footer-bottom-section">
+        
+        <!-- Row 1: Centered Haute Legal & Policy Links -->
+        <div class="footer-legal-row">
+          <nav class="footer-legal-nav" aria-label="Legal &amp; Policy Links">
+            <a href="404.html" class="luxury-legal-link">Privacy Policy</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Terms of Service</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Ethical Provenance</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Cookie Preferences</a>
+          </nav>
+        </div>
+
+        <!-- Hairline Luxury Divider with Diamond Center -->
+        <div class="footer-bottom-divider">
+          <div class="divider-line"></div>
+          <span class="divider-emblem">❖</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- Row 2: Copyright, Provenance Hallmark & Back to Top -->
+        <div class="footer-meta-row">
+          <div class="footer-copyright-group">
+            <p class="footer-copyright-main">
+              &copy; 2026 Maison Stackly Haute Joaillerie. All rights reserved.
+            </p>
+            <span class="footer-provenance-badge">
+              <i class="fa-solid fa-gem provenance-gem"></i>
+              <span>Fine Jewelry &bull; Paris &bull; Geneva &bull; Coimbatore</span>
+            </span>
+          </div>
+
+          <div class="footer-back-to-top-wrap">
+            <a href="#navbar" class="footer-back-to-top" id="footerBackToTop" aria-label="Scroll back to top of page">
+              <span class="btn-top-text">Back to Top</span>
+              <span class="arrow-circle">
+                <i class="fa-solid fa-chevron-up"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 10. SLIDE-OUT CART & WISHLIST DRAWERS                    -->
+  <!-- ======================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Shopping Bag / Cart Drawer (Slides from Right) -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeCartBtn" aria-label="Close Shopping Bag">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Complimentary Insured Shipping Progress Bar -->
+    <div class="shipping-threshold-card">
+      <div class="threshold-label" id="thresholdLabel">
+        <span>Add $5,000.00 more for Complimentary Insured Courier Delivery</span>
+      </div>
+      <div class="threshold-track">
+        <div class="threshold-bar" id="thresholdBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Bag Items -->
+    <div class="drawer-items-list" id="cartItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="drawer-footer">
+      <div class="drawer-subtotal-row">
+        <span class="subtotal-label">Estimated Subtotal</span>
+        <span class="subtotal-amount" id="cartSubtotal">$ 0.00 USD</span>
+      </div>
+      <p class="drawer-policy-note">
+        <i class="fa-solid fa-shield-halved"></i> GIA Certified &amp; Fully Insured Delivery Included.
+      </p>
+      <div class="drawer-cta-group">
+        <a href="404.html" class="drawer-btn-checkout" id="checkoutBtn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Proceed to Checkout</span>
+        </a>
+        <a href="404.html" class="drawer-btn-continue" id="continueShoppingBtn">
+          <span>Continue Browsing</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Saved Wishlist Drawer (Slides from Right) -->
+  <aside class="side-drawer wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-heart" style="color: #ff4757;"></i>
+        <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeWishlistBtn" aria-label="Close Wishlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Wishlist Items -->
+    <div class="drawer-items-list" id="wishlistItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Wishlist Footer -->
+    <div class="drawer-footer">
+      <div class="drawer-cta-group">
+        <button class="drawer-btn-checkout" id="moveAllWishlistBtn">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Move All to Bag</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 11. GSAP 3.12.5 & SCROLLTRIGGER SCRIPTS                   -->
+  <!-- ======================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      
+      // 1. MOBILE MENU DRAWER CONTROLS
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+
+      function openMobileMenu() {
+        if (navMenu) navMenu.classList.add('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.add('active');
+        if (menuToggle) menuToggle.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        if (navMenu) navMenu.classList.remove('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.remove('active');
+        if (menuToggle) menuToggle.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+      if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+      if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileMenu);
+
+      // 2. VIDEO PLAY / PAUSE TOGGLE (Matching about.html & shop.html)
+      const video = document.getElementById('contactHeroVideo');
+      const videoPauseBtn = document.getElementById('videoPauseBtn');
+      const videoPauseIcon = document.getElementById('videoPauseIcon');
+
+      if (video && videoPauseBtn && videoPauseIcon) {
+        videoPauseBtn.addEventListener('click', function () {
+          if (video.paused) {
+            video.play();
+            videoPauseIcon.className = 'fa-solid fa-pause';
+          } else {
+            video.pause();
+            videoPauseIcon.className = 'fa-solid fa-play';
+          }
+        });
+      }
+
+      // 3. BACK TO TOP SMOOTH SCROLL
+      const backToTop = document.getElementById('footerBackToTop');
+      if (backToTop) {
+        backToTop.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // 4. GSAP ENTRANCE TIMELINE
+      if (window.gsap) {
+        if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+        const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+        // Eyebrow pill
+        heroTl.from('#contactEyebrow', {
+          y: -20,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power2.out'
+        });
+
+        // Headline characters glide upward smoothly
+        heroTl.from('.hero-headline-block .char-glide', {
+          y: 65,
+          opacity: 0,
+          filter: 'blur(6px)',
+          stagger: 0.04,
+          duration: 1.25,
+          ease: 'power3.out'
+        }, '-=0.5');
+
+        // Video Circle Capsule scales in
+        heroTl.from('#videoCircleWrapper', {
+          scale: 0.65,
+          opacity: 0,
+          duration: 1.1,
+          ease: 'back.out(1.5)'
+        }, '-=0.7');
+
+        // Narrative text & actions row
+        heroTl.from('.hero-narrative-box', {
+          y: 25,
+          opacity: 0,
+          duration: 0.9
+        }, '-=0.8');
+
+        // Subtle Parallax on Background Model
+        if (window.ScrollTrigger) {
+          gsap.to('#contactModelBg', {
+            yPercent: 12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#contactHero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          });
+        }
+      }
+
+
+      // 5. OUR FLAGSHIP LOCATIONS DYNAMIC AUTO-SLIDER (Salem • Coimbatore • Bengaluru)
+      function initLocationsSlider() {
+        const showcaseSection = document.getElementById('ourLocationsShowcase');
+        if (!showcaseSection) return;
+
+        const isSub = window.location.pathname.includes('/html/') || document.querySelector('script[src*="../js/"]');
+        const prefix = isSub ? '../' : '';
+
+        const locations = [
+          {
+            city: "Salem",
+            state: "Salem, Tamil Nadu",
+            name: "Salem Flagship Boutique & Salon",
+            desc: "A palatial multi-level sanctuary presenting private client vaults, bridal couture consultations, and rare GIA diamond sourcing.",
+            headline: "Our Founder\u2019s Vision: The Architectural Splendor of Salem",
+            subdesc: "An intimate sanctuary engineered for bespoke jewelry acquisitions, certified solitaires, and private patron consultations.",
+            address: "MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008",
+            phone: "+91 98765 43210",
+            email: "stackly.salem@gmail.com",
+            hours: "Mon \u2022 Sat: 10:00 AM \u2022 8:00 PM (IST)",
+            stageType: "Flagship Boutique",
+            counter: "01 / 03",
+            authorCity: "Salem Atelier",
+            img: prefix + "images/build 1.webp"
+          },
+          {
+            city: "Coimbatore",
+            state: "Coimbatore, Tamil Nadu",
+            name: "Coimbatore Heritage Atelier & Salon",
+            desc: "Rooted in our goldsmithing heartland, housing private diamond curation benches, master bridal fitting salons, and bespoke suites.",
+            headline: "The Coimbatore Atelier: Handcrafted Legacies & Rare Solitaires",
+            subdesc: "Celebrating generations of heirloom craftsmanship in South India's premier jewelry capital.",
+            address: "79 Aiswarya Complex, Nethaji Road, PN Palayam, Coimbatore, Tamil Nadu 641037, India",
+            phone: "+91 98765 43211",
+            email: "stackly.cbe@gmail.com",
+            hours: "Mon \u2022 Sat: 10:00 AM \u2022 8:00 PM (IST)",
+            stageType: "Heritage Atelier",
+            counter: "02 / 03",
+            authorCity: "Coimbatore Salon",
+            img: prefix + "images/build2.jpg"
+          },
+          {
+            city: "Bengaluru",
+            state: "Bengaluru, Karnataka",
+            name: "Bengaluru Haute Concierge & Salon",
+            desc: "A modern architectural penthouse salon dedicated to high jewelry commissions, certified solitaires, and private champagne viewings.",
+            headline: "The Bengaluru Salon: Modern Haute Joaillerie & High Jewelry",
+            subdesc: "An exclusive modern sanctuary for connoisseurs of rare colored gemstones and contemporary solitaires.",
+            address: "Evolve Studio, 4th Floor, Khata No 10, Begur - Koppa Rd, in front of SNN Raj Serenity, Suraksha Nagar, Yelenahalli, Begur, Bengaluru, Karnataka 560068",
+            phone: "+91 98765 43212",
+            email: "stackly.blr@gmail.com",
+            hours: "Mon \u2022 Sat: 10:00 AM \u2022 8:00 PM (IST)",
+            stageType: "Haute Concierge",
+            counter: "03 / 03",
+            authorCity: "Bengaluru Salon",
+            img: prefix + "images/build3.jpg"
+          }
+        ];
+
+        let currentIndex = 0;
+        let timer = null;
+        let progressInterval = null;
+        const slideDuration = 5000;
+        let progressMs = 0;
+
+        // DOM Elements
+        const imgEl = document.getElementById('locBuildingImg');
+        const stageTypeEl = document.getElementById('locStageType');
+        const counterEl = document.getElementById('locSlideCounter');
+        const authorCityEl = document.getElementById('locAuthorCity');
+        const headlineEl = document.getElementById('locHeadline');
+        const subdescEl = document.getElementById('locSubdesc');
+
+        const stateLabelEl = document.getElementById('locStateLabel');
+        const salonNameEl = document.getElementById('locSalonName');
+        const salonDescEl = document.getElementById('locSalonDesc');
+        const addressTextEl = document.getElementById('locAddressText');
+        const phoneTextEl = document.getElementById('locPhoneText');
+        const emailTextEl = document.getElementById('locEmailText');
+        const hoursTextEl = document.getElementById('locHoursText');
+
+        const tabBtns = showcaseSection.querySelectorAll('.loc-tab-btn');
+        const prevBtn = document.getElementById('locPrevBtn');
+        const nextBtn = document.getElementById('locNextBtn');
+        const progressBar = document.getElementById('locTimerProgress');
+
+        function renderSlide(index, animate) {
+          currentIndex = (index + locations.length) % locations.length;
+          const loc = locations[currentIndex];
+
+          tabBtns.forEach(function (btn, i) {
+            if (i === currentIndex) {
+              btn.classList.add('active');
+            } else {
+              btn.classList.remove('active');
+            }
+          });
+
+          if (animate) {
+            if (imgEl) {
+              imgEl.style.opacity = '0.2';
+              imgEl.style.transform = 'scale(0.98)';
+            }
+            const infoGroup = showcaseSection.querySelector('.loc-info-rows-group');
+            const titleBlock = showcaseSection.querySelector('.loc-title-block');
+            if (headlineEl) headlineEl.style.opacity = '0.2';
+            if (subdescEl) subdescEl.style.opacity = '0.2';
+            if (titleBlock) titleBlock.style.opacity = '0.2';
+            if (infoGroup) infoGroup.style.opacity = '0.2';
+            if (stateLabelEl) stateLabelEl.style.opacity = '0.2';
+
+            setTimeout(function () {
+              updateContent(loc);
+              if (imgEl) {
+                imgEl.src = loc.img;
+                imgEl.style.opacity = '1';
+                imgEl.style.transform = 'scale(1)';
+              }
+              if (headlineEl) headlineEl.style.opacity = '1';
+              if (subdescEl) subdescEl.style.opacity = '1';
+              if (titleBlock) titleBlock.style.opacity = '1';
+              if (infoGroup) infoGroup.style.opacity = '1';
+              if (stateLabelEl) stateLabelEl.style.opacity = '1';
+            }, 220);
+          } else {
+            updateContent(loc);
+            if (imgEl) imgEl.src = loc.img;
+          }
+
+          resetTimer();
+        }
+
+        function updateContent(loc) {
+          if (stageTypeEl) stageTypeEl.textContent = loc.stageType;
+          if (counterEl) counterEl.textContent = loc.counter;
+          if (authorCityEl) authorCityEl.textContent = loc.authorCity;
+          if (headlineEl) headlineEl.textContent = loc.headline;
+          if (subdescEl) subdescEl.textContent = loc.subdesc;
+
+          if (stateLabelEl) stateLabelEl.textContent = loc.state;
+          if (salonNameEl) salonNameEl.textContent = loc.name;
+          if (salonDescEl) salonDescEl.textContent = loc.desc;
+          if (addressTextEl) addressTextEl.textContent = loc.address;
+          if (phoneTextEl) phoneTextEl.textContent = loc.phone;
+          if (emailTextEl) emailTextEl.textContent = loc.email;
+          if (hoursTextEl) hoursTextEl.textContent = loc.hours;
+        }
+
+        function resetTimer() {
+          clearInterval(progressInterval);
+          clearTimeout(timer);
+          progressMs = 0;
+          if (progressBar) progressBar.style.width = '0%';
+
+          const step = 50;
+          progressInterval = setInterval(function () {
+            progressMs += step;
+            const pct = Math.min(100, (progressMs / slideDuration) * 100);
+            if (progressBar) progressBar.style.width = pct + '%';
+          }, step);
+
+          timer = setTimeout(function () {
+            renderSlide(currentIndex + 1, true);
+          }, slideDuration);
+        }
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = parseInt(this.getAttribute('data-index'), 10);
+            renderSlide(idx, true);
+          });
+        });
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            renderSlide(currentIndex - 1, true);
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            renderSlide(currentIndex + 1, true);
+          });
+        }
+
+        showcaseSection.addEventListener('mouseenter', function () {
+          clearInterval(progressInterval);
+          clearTimeout(timer);
+        });
+
+        showcaseSection.addEventListener('mouseleave', function () {
+          resetTimer();
+        });
+
+        resetTimer();
+      }
+
+      initLocationsSlider();
+    });
+
+    // 5. SALON SELECTION SHORTCUT
+    function selectSalon(salonKey) {
+      const selectElem = document.getElementById('salonLocation');
+      if (selectElem) {
+        selectElem.value = salonKey;
+      }
+    }
+
+    // 6. FAQ ACCORDION HANDLER
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const answer = item.querySelector('.faq-answer');
+      const isActive = item.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(function (otherItem) {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active');
+          const otherAnswer = otherItem.querySelector('.faq-answer');
+          if (otherAnswer) otherAnswer.style.maxHeight = null;
+        }
+      });
+
+      if (!isActive) {
+        item.classList.add('active');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      } else {
+        item.classList.remove('active');
+        answer.style.maxHeight = null;
+      }
+    }
+
+    // 7. FORM SUBMISSION FEEDBACK
+    function handleAppointmentSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const form = document.getElementById('bespokeAppointmentForm');
+      if (!form) return false;
+
+      // Clear any prior errors
+      form.querySelectorAll('.field-error-msg').forEach(function (el) { el.remove(); });
+      form.querySelectorAll('.input-has-error').forEach(function (el) { el.classList.remove('input-has-error'); });
+
+      let isValid = true;
+
+      function attachFieldError(inputEl, containerEl) {
+        isValid = false;
+        if (inputEl) {
+          inputEl.classList.add('input-has-error');
+        }
+        const errEl = document.createElement('div');
+        errEl.className = 'field-error-msg';
+        errEl.textContent = 'Please fill all fields';
+        (containerEl || (inputEl ? inputEl.parentElement : form)).appendChild(errEl);
+      }
+
+      const nameInput = document.getElementById('clientFullName');
+      const emailInput = document.getElementById('clientEmail');
+      const phoneInput = document.getElementById('clientPhone');
+      const notesInput = document.getElementById('clientNotes');
+      const consentInput = document.getElementById('privacyConsent');
+
+      if (!nameInput || !nameInput.value.trim()) {
+        attachFieldError(nameInput);
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput || !emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+        attachFieldError(emailInput);
+      }
+
+      if (!phoneInput || !phoneInput.value.trim()) {
+        attachFieldError(phoneInput);
+      }
+
+      if (!notesInput || !notesInput.value.trim()) {
+        attachFieldError(notesInput);
+      }
+
+      if (!consentInput || !consentInput.checked) {
+        attachFieldError(consentInput, consentInput.closest('.form-consent-wrap'));
+      }
+
+      if (!isValid) {
+        const firstError = form.querySelector('.input-has-error, .field-error-msg');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return false;
+      }
+
+      // Valid details filled: redirect directly to 404.html
+      window.location.href = '404.html';
+      return false;
+    }
+
+    // Real-time error dismissal when user interacts with fields
+    (function initFormLiveValidation() {
+      const form = document.getElementById('bespokeAppointmentForm');
+      if (!form) return;
+      form.querySelectorAll('input, select, textarea').forEach(function (input) {
+        input.addEventListener('input', function () {
+          this.classList.remove('input-has-error');
+          const err = this.parentElement.querySelector('.field-error-msg');
+          if (err) err.remove();
+        });
+        input.addEventListener('change', function () {
+          this.classList.remove('input-has-error');
+          const wrap = this.closest('.form-consent-wrap') || this.parentElement;
+          const err = wrap.querySelector('.field-error-msg');
+          if (err) err.remove();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

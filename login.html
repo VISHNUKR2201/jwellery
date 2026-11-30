@@ -1,0 +1,1168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Vault &amp; Atelier Access — Maison Stackly | Haute Joaillerie</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Core Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page-body">
+
+  <!-- ======================================================== -->
+  <!-- 1. NAVIGATION BAR (FIXED FROSTED HEADER)                 -->
+  <!-- ======================================================== -->
+  <header class="header" id="navbar">
+    <div class="nav-container">
+      
+      <!-- Left Logo: Diamond Outline Icon + STACKLY -->
+      <a href="index.html" class="brand-logo" id="headerLogoLink" aria-label="Stackly Homepage">
+        <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="brand-logo-img">
+      </a>
+
+      <!-- Right Nav Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <!-- Mobile Drawer Header with Logo & 'X' Close Button -->
+        <div class="mobile-menu-top-bar">
+          <a href="index.html" class="mobile-menu-brand" id="mobileDrawerLogoLink" aria-label="Stackly Homepage">
+            <img src="images/logo.webp" alt="Maison Stackly" class="mobile-drawer-logo">
+          </a>
+          <button class="mobile-menu-close-btn" id="closeMobileMenuBtn" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="collection.html" class="nav-link">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a href="shop.html" class="nav-link">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link nav-contact-btn" id="navContactLink">Contact</a>
+          </li>
+          <li class="nav-item nav-login-item active">
+            <a href="login.html" class="nav-link nav-login-btn" id="navLoginBtn" aria-label="Client Portal Login">
+              <i class="fa-regular fa-user"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-wishlist-btn" id="navWishlistBtn" aria-label="View Saved Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-action-label">Wishlist</span>
+              <span class="nav-badge" id="wishlistBadge">0</span>
+            </button>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-cart-btn" id="navCartBtn" aria-label="View Shopping Bag">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-action-label">Bag</span>
+              <span class="nav-badge" id="cartBadge">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <!-- ======================================================== -->
+  <!-- 2. LOGIN & SIGNUP SANCTUARY STAGE (VIDEO + IMAGE BACKDROP)-->
+  <!-- ======================================================== -->
+  <main class="login-auth-stage" id="loginAuthStage">
+    
+    <!-- Background Video with Poster & Ambient Overlays -->
+    <div class="login-video-backdrop">
+      <video class="login-bg-video" autoplay muted loop playsinline poster="images/hero background.webp">
+        <source src="images/703e1ec3b7f9a602929ac6547a22e5bc_720w.mp4" type="video/mp4">
+      </video>
+      <div class="login-video-overlay"></div>
+      <div class="login-ambient-glow glow-1"></div>
+      <div class="login-ambient-glow glow-2"></div>
+    </div>
+
+    <!-- Center Glassmorphism Authentication Card -->
+    <div class="login-auth-card">
+      
+      <!-- Brand Header -->
+      <div class="auth-brand-header">
+        <div class="auth-brand-emblem">
+          <i class="fa-solid fa-gem"></i>
+        </div>
+        <span class="auth-eyebrow">✦ AUTHENTIC GOLD, SILVER &amp; DIAMOND JEWELRY ✦</span>
+        <h1 class="auth-main-title">Maison Stackly</h1>
+        <p class="auth-subtitle">
+          Enter your confidential credentials to unlock your archival vault and bespoke consultations.
+        </p>
+      </div>
+
+      <!-- Segmented Tab Switcher (Sign In vs Create Account) -->
+      <div class="auth-tabs-nav" role="tablist" aria-label="Authentication Mode">
+        <button type="button" class="auth-tab-btn active" id="tabLoginBtn" role="tab" aria-selected="true" aria-controls="loginPanel" data-target="loginPanel">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Sign In</span>
+        </button>
+        <button type="button" class="auth-tab-btn" id="tabSignupBtn" role="tab" aria-selected="false" aria-controls="signupPanel" data-target="signupPanel">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Create Account</span>
+        </button>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB 1: LOGIN PANEL (EMAIL, PASSWORD & 2 ROLES)        -->
+      <!-- ==================================================== -->
+      <div class="auth-panel active" id="loginPanel" role="tabpanel" aria-labelledby="tabLoginBtn">
+        <form class="auth-form" id="loginAuthForm" novalidate onsubmit="handleLoginSubmit(event)">
+          
+          <!-- Dual Role Selector: Admin and User -->
+          <div class="role-selector-wrap">
+            <span class="role-selector-label">Select Access Authorization:</span>
+            <div class="role-pills-group" data-form="login">
+              <label class="role-pill active" id="loginRoleUserPill">
+                <input type="radio" name="loginRole" value="user" checked>
+                <span class="role-pill-content">
+                  <i class="fa-solid fa-gem"></i>
+                  <span class="role-pill-text">
+                    <strong class="role-title">Customer (User)</strong>
+                    <small class="role-sub">Orders &amp; Wishlist</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="role-pill" id="loginRoleAdminPill">
+                <input type="radio" name="loginRole" value="admin">
+                <span class="role-pill-content">
+                  <i class="fa-solid fa-crown"></i>
+                  <span class="role-pill-text">
+                    <strong class="role-title">Store Admin (Manager)</strong>
+                    <small class="role-sub">Store &amp; Inventory</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Dynamic Role Privilege Indicator -->
+            <div class="role-dynamic-badge" id="loginRoleBadge">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span id="loginRoleBadgeText">Customer Access • View Gold &amp; Diamond Jewelry, Orders &amp; Wishlist</span>
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="auth-field-group">
+            <label for="loginEmail" class="auth-field-label">Electronic Mail <span class="req-star">*</span></label>
+            <div class="auth-input-wrapper">
+              <i class="fa-regular fa-envelope input-leading-icon"></i>
+              <input type="email" id="loginEmail" class="auth-input" placeholder="customer@maisonstackly.com" autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Password Field with Show/Hide Toggle -->
+          <div class="auth-field-group">
+            <div class="auth-label-row">
+              <label for="loginPassword" class="auth-field-label">Password <span class="req-star">*</span></label>
+              <a href="404.html" class="auth-forgot-link">Forgot password?</a>
+            </div>
+            <div class="auth-input-wrapper">
+              <i class="fa-solid fa-lock input-leading-icon"></i>
+              <input type="password" id="loginPassword" class="auth-input" placeholder="Enter your password..." autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('loginPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Session Checkbox -->
+          <div class="auth-checkbox-row">
+            <input type="checkbox" id="loginRememberMe" checked>
+            <label for="loginRememberMe" class="auth-checkbox-label">
+              Maintain secure biometric authorization on this private terminal
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="auth-submit-gold-btn" id="loginSubmitBtn">
+            <span id="loginBtnText">Sign In to Account</span>
+            <i class="fa-solid fa-gem"></i>
+          </button>
+
+          <!-- Switch Prompt -->
+          <p class="auth-switch-prompt">
+            Seeking Maison Membership?
+            <button type="button" class="auth-switch-link" onclick="switchAuthTab('signupPanel')">Request Account Creation</button>
+          </p>
+
+        </form>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- TAB 2: SIGNUP PANEL (NAME, EMAIL, PASS, CONFIRM PASS)-->
+      <!-- ==================================================== -->
+      <div class="auth-panel" id="signupPanel" role="tabpanel" aria-labelledby="tabSignupBtn">
+        <form class="auth-form" id="signupAuthForm" novalidate onsubmit="handleSignupSubmit(event)">
+          
+          <!-- Dual Role Selector: Admin and User -->
+          <div class="role-selector-wrap">
+            <span class="role-selector-label">Register As:</span>
+            <div class="role-pills-group" data-form="signup">
+              <label class="role-pill active" id="signupRoleUserPill">
+                <input type="radio" name="signupRole" value="user" checked>
+                <span class="role-pill-content">
+                  <i class="fa-solid fa-gem"></i>
+                  <span class="role-pill-text">
+                    <strong class="role-title">Customer (User)</strong>
+                    <small class="role-sub">Customer Account</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="role-pill" id="signupRoleAdminPill">
+                <input type="radio" name="signupRole" value="admin">
+                <span class="role-pill-content">
+                  <i class="fa-solid fa-crown"></i>
+                  <span class="role-pill-text">
+                    <strong class="role-title">Staff / Director (Admin)</strong>
+                    <small class="role-sub">Atelier Credentials</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Dynamic Role Privilege Indicator -->
+            <div class="role-dynamic-badge" id="signupRoleBadge">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span id="signupRoleBadgeText">Customer Registration • Shop Gold &amp; Diamonds, Track Jewelry Orders</span>
+            </div>
+          </div>
+
+          <!-- Name Field -->
+          <div class="auth-field-group">
+            <label for="signupName" class="auth-field-label">Full Legal Name <span class="req-star">*</span></label>
+            <div class="auth-input-wrapper">
+              <i class="fa-regular fa-user input-leading-icon"></i>
+              <input type="text" id="signupName" class="auth-input" placeholder="e.g. Lady Vivienne Montgomery">
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="auth-field-group">
+            <label for="signupEmail" class="auth-field-label">Electronic Mail <span class="req-star">*</span></label>
+            <div class="auth-input-wrapper">
+              <i class="fa-regular fa-envelope input-leading-icon"></i>
+              <input type="email" id="signupEmail" class="auth-input" placeholder="customer@domain.com" autocomplete="email">
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="auth-field-group">
+            <label for="signupPassword" class="auth-field-label">Password <span class="req-star">*</span></label>
+            <div class="auth-input-wrapper">
+              <i class="fa-solid fa-lock input-leading-icon"></i>
+              <input type="password" id="signupPassword" class="auth-input" placeholder="At least 6 characters..." autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('signupPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="auth-field-group">
+            <label for="signupConfirmPassword" class="auth-field-label">Confirm Password <span class="req-star">*</span></label>
+            <div class="auth-input-wrapper">
+              <i class="fa-solid fa-lock-open input-leading-icon"></i>
+              <input type="password" id="signupConfirmPassword" class="auth-input" placeholder="Re-enter your password..." autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility" onclick="togglePasswordVisibility('signupConfirmPassword', this)">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Consent Checkbox -->
+          <div class="auth-checkbox-row">
+            <input type="checkbox" id="signupConsent" required>
+            <label for="signupConsent" class="auth-checkbox-label">
+              I agree to Maison Stackly's <a href="404.html">Privacy Charter</a> and <a href="404.html">Vault Custody Protocols</a>.
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="auth-submit-gold-btn" id="signupSubmitBtn">
+            <span id="signupBtnText">Create Account</span>
+            <i class="fa-solid fa-gem"></i>
+          </button>
+
+          <!-- Switch Prompt -->
+          <p class="auth-switch-prompt">
+            Already an esteemed member?
+            <button type="button" class="auth-switch-link" onclick="switchAuthTab('loginPanel')">Sign In to Account</button>
+          </p>
+
+        </form>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 3. GRAND LUXURY FOOTER                                   -->
+  <!-- ======================================================== -->
+  <footer class="footer" id="footer" aria-label="Maison Stackly Grand Footer">
+    <!-- Ambient Corner Halos -->
+    <div class="footer-ambient-flare flare-left"></div>
+    <div class="footer-ambient-flare flare-right"></div>
+
+    <div class="footer-container">
+      
+      <!-- 1. VIP PRIVATE SALON NEWSLETTER EXPERIENCE -->
+      <div class="footer-newsletter-banner" id="footerNewsletter">
+        <div class="newsletter-glow-ring"></div>
+        <div class="newsletter-content-wrap">
+          <div class="newsletter-header-col">
+            <span class="newsletter-eyebrow">
+              <span class="eyebrow-spark">✦</span>
+              <span>PRIVATE CLIENT MEMBERSHIP</span>
+              <span class="eyebrow-spark">✦</span>
+            </span>
+            <h3 class="newsletter-title">Enter the Private Salon of Haute Joaillerie</h3>
+            <p class="newsletter-desc">
+              Receive private invitations to seasonal high jewelry salons, confidential previews of rare gemstone acquisitions, and bespoke gemological journals.
+            </p>
+          </div>
+          <div class="newsletter-form-col">
+            <form class="footer-newsletter-form" id="footerNewsletterForm" novalidate>
+              <div class="newsletter-input-group">
+                <div class="newsletter-input-field-wrap">
+                  <i class="fa-regular fa-envelope newsletter-envelope-icon"></i>
+                  <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your private email..." autocomplete="email">
+                </div>
+                <button type="submit" class="newsletter-submit-btn" id="newsletterSubmitBtn" aria-label="Subscribe to Private Salon">
+                  <span>Join The Salon</span>
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </div>
+              <div class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></div>
+              <div class="newsletter-note">
+                <span class="note-spark">✦</span>
+                <span>Discretion Assured • Complimentary Insured Courier on First Acquisition</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MAISON VISUAL ATELIER & CURATIONS GALLERY -->
+      <div class="footer-gallery-block" id="footerGallery">
+        <div class="gallery-header-row">
+          <div class="gallery-title-box">
+            <span class="gallery-eyebrow">✦ MAISON STACKLY VISUAL ATELIER ✦</span>
+            <h4 class="gallery-heading">Glimpses of Craftsmanship &amp; Radiance</h4>
+          </div>
+          <a href="404.html" class="gallery-explore-link">
+            <span>Explore All Atelier Works</span>
+            <i class="fa-solid fa-gem"></i>
+          </a>
+        </div>
+
+        <div class="footer-gallery-grid">
+          
+          <a href="404.html" class="footer-gallery-card" title="Solitaire Diamond Harmony">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-gem"></i>
+              <span>GIA Certified</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/sec1 1.webp" alt="Stackly Solitaire Diamond Harmony" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Solitaire Harmony</span>
+                <span class="gallery-card-sub">18K Recycled Gold</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="18K Champagne Gold Earrings &amp; Rings">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-star"></i>
+              <span>Atelier Suite</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/hero2.webp" alt="Stackly 18K Champagne Gold Earrings" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Timeless Beauty</span>
+                <span class="gallery-card-sub">High Earring Suite</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Royal Emerald &amp; Diamond Choker">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-crown"></i>
+              <span>High Jewelry</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp" alt="Stackly Royal Emerald &amp; Diamond Choker" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Royal Choker</span>
+                <span class="gallery-card-sub">Colombian Emerald</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Haute Joaillerie Model Wear">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-eye"></i>
+              <span>Haute Vision</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/sec1.webp" alt="Stackly Haute Joaillerie Model Wear" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Haute Joaillerie</span>
+                <span class="gallery-card-sub">The Maison Vision</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Bespoke Pavé Eternity Band">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span>Bespoke Vault</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/6686239635dfc0650918ec51_product-thumb-19.webp" alt="Stackly Pavé Eternity Band" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Signature Vault</span>
+                <span class="gallery-card-sub">Oval Brilliant</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- 3. GRAND 4-COLUMN LUXURY FOOTER DIRECTORY -->
+      <div class="footer-columns-grid">
+
+        <!-- COLUMN 1: Flagship Brand & Contact Information -->
+        <div class="footer-col col-brand-info">
+          <div class="footer-brand-header">
+            <a href="index.html" class="footer-brand-logo" id="footerLogoLink" aria-label="Stackly Homepage">
+              <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="footer-logo-img">
+            </a>
+            <p class="footer-brand-desc">
+              Haute Joaillerie &amp; Master Goldsmiths. We unite rare certified gemstones, recycled 18-karat gold, and century-old lapidary artistry to create eternal heirlooms.
+            </p>
+          </div>
+
+          <!-- Official Atelier Location & Contact Card -->
+          <div class="footer-contact-card">
+            <div class="contact-card-header">
+              <span class="contact-header-star">✦</span>
+              <span class="contact-header-title">FLAGSHIP ATELIER &amp; BOUTIQUE</span>
+            </div>
+            
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Atelier Address</span>
+                  <span class="contact-val">Aiswarya Complex, Coimbatore, Tamil Nadu, India</span>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Private Concierge Line</span>
+                  <a href="404.html" class="contact-link">+91 98765 43210</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Electronic Correspondence</span>
+                  <a href="404.html" class="contact-link">stackly@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Salon Hours</span>
+                  <span class="contact-val">Mon – Sat: 10:00 AM – 8:00 PM (IST)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Media Follow Strip -->
+          <div class="footer-social-wrapper">
+            <span class="social-header-label">Follow The Maison</span>
+            <div class="footer-social-row">
+              <a href="404.html" class="social-btn btn-instagram" aria-label="Follow Stackly on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-whatsapp" aria-label="Direct WhatsApp Concierge" title="WhatsApp Concierge">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-facebook" aria-label="Follow Stackly on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-pinterest" aria-label="Follow Stackly on Pinterest" title="Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-youtube" aria-label="Watch Stackly on YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-linkedin" aria-label="Stackly Haute Joaillerie on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Quick Links -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Quick Links</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="index.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Home</span></a></li>
+            <li><a href="about.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>About</span></a></li>
+            <li><a href="collection.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Collections</span></a></li>
+            <li><a href="shop.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Shop</span></a></li>
+            <li><a href="contact.html" class="footer-nav-link" id="footerQuickContactBtn"><span class="footer-link-sparkle">✦</span><span>Contact</span></a></li>
+            <li><a href="login.html" class="footer-nav-link" id="footerQuickLoginBtn"><span class="footer-link-sparkle">✦</span><span>Login</span><span class="link-badge">Customer Portal</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: Maison & Heritage -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Maison &amp; Heritage</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Our Philosophy &amp; Artistry</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Haute Atelier Pavilion</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>100% Conflict-Free GIA Diamonds</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>18K Recycled Champagne Gold</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Customer Reviews &amp; Testimonials</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Trusted by Many, Adored by All</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Maison Vision &amp; Chromatics</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: Client Services & Concierge -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Client Care &amp; Concierge</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Private Atelier Appointment</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Custom Bespoke Commission</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Global Salons: Geneva, Paris &amp; NY</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Haute Joaillerie Care &amp; Cleaning</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Insured Worldwide Courier</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Lifetime Authenticity Warranty</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Direct WhatsApp Concierge</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 4. TRUST, CERTIFICATIONS & ASSURANCE BAR -->
+      <div class="footer-trust-pills-bar">
+        <div class="trust-pill">
+          <i class="fa-solid fa-gem trust-pill-icon"></i>
+          <span class="trust-pill-text">100% Certified GIA &amp; IGI Solitaires</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-shield-halved trust-pill-icon"></i>
+          <span class="trust-pill-text">Full Value Lloyd's Transit Insurance</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-award trust-pill-icon"></i>
+          <span class="trust-pill-text">Lifetime Authenticity Guarantee</span>
+        </div>
+        <span class="trust-pill-sep">✦</span>
+        <div class="trust-pill">
+          <i class="fa-solid fa-ruler-combined trust-pill-icon"></i>
+          <span class="trust-pill-text">Bespoke Fitting &amp; Complimentary Sizing</span>
+        </div>
+      </div>
+
+      <!-- 5. FOOTER BOTTOM: LUXURY MAISON CREDITS & LEGAL -->
+      <div class="footer-bottom-section">
+        
+        <!-- Row 1: Centered Haute Legal & Policy Links -->
+        <div class="footer-legal-row">
+          <nav class="footer-legal-nav" aria-label="Legal &amp; Policy Links">
+            <a href="404.html" class="luxury-legal-link">Privacy Policy</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Terms of Service</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Ethical Provenance</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Cookie Preferences</a>
+          </nav>
+        </div>
+
+        <!-- Hairline Luxury Divider with Diamond Center -->
+        <div class="footer-bottom-divider">
+          <div class="divider-line"></div>
+          <span class="divider-emblem">❖</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- Row 2: Copyright, Provenance Hallmark & Back to Top -->
+        <div class="footer-meta-row">
+          <div class="footer-copyright-group">
+            <p class="footer-copyright-main">
+              &copy; 2026 Maison Stackly Haute Joaillerie. All rights reserved.
+            </p>
+            <span class="footer-provenance-badge">
+              <i class="fa-solid fa-gem provenance-gem"></i>
+              <span>Fine Jewelry &bull; Paris &bull; Geneva &bull; Coimbatore</span>
+            </span>
+          </div>
+
+          <div class="footer-back-to-top-wrap">
+            <a href="#navbar" class="footer-back-to-top" id="footerBackToTop" aria-label="Scroll back to top of page">
+              <span class="btn-top-text">Back to Top</span>
+              <span class="arrow-circle">
+                <i class="fa-solid fa-chevron-up"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- SLIDE-OUT CART & WISHLIST DRAWERS                        -->
+  <!-- ======================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Shopping Bag / Cart Drawer (Slides from Right) -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeCartBtn" aria-label="Close Shopping Bag">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Complimentary Insured Shipping Progress Bar -->
+    <div class="shipping-threshold-card">
+      <div class="threshold-label" id="thresholdLabel">
+        <span>Add $5,000.00 more for Complimentary Insured Courier Delivery</span>
+      </div>
+      <div class="threshold-track">
+        <div class="threshold-bar" id="thresholdBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Bag Items -->
+    <div class="drawer-items-list" id="cartItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="drawer-footer">
+      <div class="drawer-subtotal-row">
+        <span class="subtotal-label">Estimated Subtotal</span>
+        <span class="subtotal-amount" id="cartSubtotal">$ 0.00 USD</span>
+      </div>
+      <p class="drawer-policy-note">
+        <i class="fa-solid fa-shield-halved"></i> GIA Certified &amp; Fully Insured Delivery Included.
+      </p>
+      <div class="drawer-cta-group">
+        <a href="404.html" class="drawer-btn-checkout" id="checkoutBtn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Proceed to Checkout</span>
+        </a>
+        <a href="404.html" class="drawer-btn-continue" id="continueShoppingBtn">
+          <span>Continue Browsing</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Saved Wishlist Drawer (Slides from Right) -->
+  <aside class="side-drawer wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-heart" style="color: #ff4757;"></i>
+        <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeWishlistBtn" aria-label="Close Wishlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Wishlist Items -->
+    <div class="drawer-items-list" id="wishlistItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Wishlist Footer -->
+    <div class="drawer-footer">
+      <div class="drawer-cta-group">
+        <button class="drawer-btn-checkout" id="moveAllWishlistBtn">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Move All to Bag</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification for Dynamic Auth State -->
+  <div class="auth-status-toast" id="authStatusToast">
+    <i class="fa-solid fa-circle-check" style="color: var(--color-gold); font-size: 1.1rem;"></i>
+    <span id="authToastMessage">Authentication Successful</span>
+  </div>
+
+  <!-- GSAP & Core Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+
+  <!-- Interactive Login & Signup Page Logic -->
+  <script>
+    // Tab Switching Functionality
+    function switchAuthTab(targetPanelId) {
+      const tabLoginBtn = document.getElementById('tabLoginBtn');
+      const tabSignupBtn = document.getElementById('tabSignupBtn');
+      const loginPanel = document.getElementById('loginPanel');
+      const signupPanel = document.getElementById('signupPanel');
+
+      // Clear any prior errors
+      document.querySelectorAll('.field-error-msg').forEach(function (el) { el.remove(); });
+      document.querySelectorAll('.input-has-error').forEach(function (el) { el.classList.remove('input-has-error'); });
+
+      if (targetPanelId === 'signupPanel') {
+        if (tabSignupBtn) {
+          tabSignupBtn.classList.add('active');
+          tabSignupBtn.setAttribute('aria-selected', 'true');
+        }
+        if (tabLoginBtn) {
+          tabLoginBtn.classList.remove('active');
+          tabLoginBtn.setAttribute('aria-selected', 'false');
+        }
+        if (signupPanel) signupPanel.classList.add('active');
+        if (loginPanel) loginPanel.classList.remove('active');
+      } else {
+        if (tabLoginBtn) {
+          tabLoginBtn.classList.add('active');
+          tabLoginBtn.setAttribute('aria-selected', 'true');
+        }
+        if (tabSignupBtn) {
+          tabSignupBtn.classList.remove('active');
+          tabSignupBtn.setAttribute('aria-selected', 'false');
+        }
+        if (loginPanel) loginPanel.classList.add('active');
+        if (signupPanel) signupPanel.classList.remove('active');
+      }
+    }
+
+    // Toggle Password Visibility
+    function togglePasswordVisibility(inputId, btnEl) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const icon = btnEl ? btnEl.querySelector('i') : null;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) {
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        }
+      } else {
+        input.type = 'password';
+        if (icon) {
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        }
+      }
+    }
+
+    // Show Toast Notification
+    function showAuthToast(msg, duration) {
+      const toast = document.getElementById('authStatusToast');
+      const toastMsg = document.getElementById('authToastMessage');
+      if (toast && toastMsg) {
+        toastMsg.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(function () {
+          toast.classList.remove('show');
+        }, duration || 2200);
+      }
+    }
+
+    // Attach Field Error
+    function attachAuthError(inputEl, msg) {
+      if (!inputEl) return;
+      inputEl.classList.add('input-has-error');
+      const parent = inputEl.closest('.auth-field-group') || inputEl.parentElement;
+      const err = document.createElement('div');
+      err.className = 'field-error-msg';
+      err.textContent = msg || 'Please fill all fields';
+      parent.appendChild(err);
+    }
+
+    // Login Form Submit Handler
+    function handleLoginSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const form = document.getElementById('loginAuthForm');
+      if (!form) return false;
+
+      form.querySelectorAll('.field-error-msg').forEach(function (el) { el.remove(); });
+      form.querySelectorAll('.input-has-error').forEach(function (el) { el.classList.remove('input-has-error'); });
+
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+      const selectedRole = form.querySelector('input[name="loginRole"]:checked');
+      const roleVal = selectedRole ? selectedRole.value : 'user';
+
+      let isValid = true;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput || !emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+        attachAuthError(emailInput, 'Please fill all fields');
+        isValid = false;
+      }
+
+      if (!passInput || !passInput.value.trim()) {
+        attachAuthError(passInput, 'Please fill all fields');
+        isValid = false;
+      }
+
+      if (!isValid) return false;
+
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Verifying Credentials...</span>';
+      }
+
+      const rawEmail = emailInput.value.trim();
+      let displayName = rawEmail.split('@')[0];
+      displayName = displayName
+        .replace(/[._-]+/g, ' ')
+        .split(' ')
+        .filter(Boolean)
+        .map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })
+        .join(' ');
+      if (!displayName) displayName = 'Valued Customer';
+
+      try {
+        localStorage.setItem('userdashboard_email', rawEmail);
+        localStorage.setItem('userdashboard_name', displayName);
+        localStorage.setItem('userdashboard_role', roleVal);
+        localStorage.setItem('userdashboard_active_session', 'true');
+        localStorage.setItem('admindashboard_email', rawEmail);
+        localStorage.setItem('admindashboard_name', displayName);
+        localStorage.setItem('admindashboard_role', roleVal);
+        localStorage.setItem('admindashboard_active_session', 'true');
+      } catch (err) {}
+
+      if (roleVal === 'user') {
+        showAuthToast('Access Authorized: Welcome, ' + displayName + ' • Opening Private Vault...', 2000);
+        setTimeout(function () {
+          window.location.href = 'userdashboard.html';
+        }, 1000);
+      } else {
+        showAuthToast('Access Authorized: Maison Director (Admin) • Directing to Console...', 2000);
+        setTimeout(function () {
+          window.location.href = 'admindashboard.html';
+        }, 1200);
+      }
+
+      return false;
+    }
+
+    // Signup Form Submit Handler
+    function handleSignupSubmit(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const form = document.getElementById('signupAuthForm');
+      if (!form) return false;
+
+      form.querySelectorAll('.field-error-msg').forEach(function (el) { el.remove(); });
+      form.querySelectorAll('.input-has-error').forEach(function (el) { el.classList.remove('input-has-error'); });
+
+      const nameInput = document.getElementById('signupName');
+      const emailInput = document.getElementById('signupEmail');
+      const passInput = document.getElementById('signupPassword');
+      const confirmPassInput = document.getElementById('signupConfirmPassword');
+      const consentInput = document.getElementById('signupConsent');
+      const selectedRole = form.querySelector('input[name="signupRole"]:checked');
+      const roleVal = selectedRole ? selectedRole.value : 'user';
+
+      let isValid = true;
+
+      if (!nameInput || !nameInput.value.trim()) {
+        attachAuthError(nameInput, 'Please fill all fields');
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailInput || !emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+        attachAuthError(emailInput, 'Please fill all fields');
+        isValid = false;
+      }
+
+      if (!passInput || !passInput.value.trim()) {
+        attachAuthError(passInput, 'Please fill all fields');
+        isValid = false;
+      } else if (passInput.value.trim().length < 6) {
+        attachAuthError(passInput, 'Password must be at least 6 characters');
+        isValid = false;
+      }
+
+      if (!confirmPassInput || !confirmPassInput.value.trim()) {
+        attachAuthError(confirmPassInput, 'Please fill all fields');
+        isValid = false;
+      } else if (passInput && passInput.value.trim() !== confirmPassInput.value.trim()) {
+        attachAuthError(confirmPassInput, 'Passwords do not match');
+        isValid = false;
+      }
+
+      if (!consentInput || !consentInput.checked) {
+        const wrap = consentInput.closest('.auth-checkbox-row');
+        if (wrap) {
+          const err = document.createElement('div');
+          err.className = 'field-error-msg';
+          err.textContent = 'Please fill all fields';
+          wrap.appendChild(err);
+        }
+        isValid = false;
+      }
+
+      if (!isValid) return false;
+
+      const submitBtn = document.getElementById('signupSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> <span>Creating Membership...</span>';
+      }
+
+      const rawName = nameInput ? nameInput.value.trim() : 'Valued Customer';
+      const rawEmail = emailInput ? emailInput.value.trim() : '';
+      try {
+        localStorage.setItem('userdashboard_email', rawEmail);
+        localStorage.setItem('userdashboard_name', rawName || 'Valued Customer');
+        localStorage.setItem('userdashboard_role', roleVal);
+        localStorage.setItem('userdashboard_active_session', 'true');
+        localStorage.setItem('admindashboard_email', rawEmail);
+        localStorage.setItem('admindashboard_name', rawName || 'Maison Director');
+        localStorage.setItem('admindashboard_role', roleVal);
+        localStorage.setItem('admindashboard_active_session', 'true');
+      } catch (err) {}
+
+      if (roleVal === 'user') {
+        showAuthToast('Maison Vault Created: Welcome, ' + rawName + ' • Initializing Vault...', 2000);
+        setTimeout(function () {
+          window.location.href = 'userdashboard.html';
+        }, 1100);
+      } else {
+        const roleLabel = 'Maison Director (Admin)';
+        showAuthToast('Account Generated for ' + roleLabel + ' • Forwarding...', 2000);
+        setTimeout(function () {
+          window.location.href = 'admindashboard.html';
+        }, 1200);
+      }
+
+      return false;
+    }
+
+    // DOM Ready Setup
+    document.addEventListener('DOMContentLoaded', function () {
+      
+      // 1. Mobile Menu Drawer Controls
+      const menuToggle = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+      const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+
+      function openMobileMenu() {
+        if (navMenu) navMenu.classList.add('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.add('active');
+        if (menuToggle) menuToggle.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMobileMenu() {
+        if (navMenu) navMenu.classList.remove('active');
+        if (mobileNavBackdrop) mobileNavBackdrop.classList.remove('active');
+        if (menuToggle) menuToggle.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      if (menuToggle) menuToggle.addEventListener('click', openMobileMenu);
+      if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+      if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileMenu);
+
+      // 2. Tab Switchers
+      const tabLoginBtn = document.getElementById('tabLoginBtn');
+      const tabSignupBtn = document.getElementById('tabSignupBtn');
+
+      if (tabLoginBtn) {
+        tabLoginBtn.addEventListener('click', function () {
+          switchAuthTab('loginPanel');
+        });
+      }
+
+      if (tabSignupBtn) {
+        tabSignupBtn.addEventListener('click', function () {
+          switchAuthTab('signupPanel');
+        });
+      }
+
+      // 3. Dynamic Role Change Handlers (Login & Signup)
+      function setupRoleSelectors(formId, badgeId, badgeTextId, btnTextId, isSignup) {
+        const group = document.querySelector('.role-pills-group[data-form="' + formId + '"]');
+        const badgeText = document.getElementById(badgeTextId);
+        const btnText = document.getElementById(btnTextId);
+        if (!group) return;
+
+        const pills = group.querySelectorAll('.role-pill');
+        pills.forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            pills.forEach(function (p) { p.classList.remove('active'); });
+            this.classList.add('active');
+            const radio = this.querySelector('input[type="radio"]');
+            if (radio) {
+              radio.checked = true;
+              const val = radio.value;
+              if (val === 'admin') {
+                if (badgeText) {
+                  badgeText.textContent = isSignup
+                    ? 'Administrative Registration • Requires Senior Atelier Verification'
+                    : 'Maison Director Access • Secure Administrative Console & Inventory';
+                }
+                if (btnText) {
+                  btnText.textContent = isSignup
+                    ? 'Request Director Credentials'
+                    : 'Sign In as Maison Director';
+                }
+              } else {
+                if (badgeText) {
+                  badgeText.textContent = isSignup
+                    ? 'Customer Registration • Shop Gold & Diamonds, Track Jewelry Orders'
+                    : 'Customer Access • View Gold & Diamond Jewelry, Orders & Wishlist';
+                }
+                if (btnText) {
+                  btnText.textContent = isSignup
+                    ? 'Create Account'
+                    : 'Sign In to Account';
+                }
+              }
+            }
+          });
+        });
+      }
+
+      setupRoleSelectors('login', 'loginRoleBadge', 'loginRoleBadgeText', 'loginBtnText', false);
+      setupRoleSelectors('signup', 'signupRoleBadge', 'signupRoleBadgeText', 'signupBtnText', true);
+
+      // 4. Real-time error dismissal on typing
+      document.querySelectorAll('.auth-form').forEach(function (form) {
+        form.querySelectorAll('input').forEach(function (input) {
+          input.addEventListener('input', function () {
+            this.classList.remove('input-has-error');
+            const parent = this.closest('.auth-field-group') || this.parentElement;
+            const err = parent.querySelector('.field-error-msg');
+            if (err) err.remove();
+          });
+          input.addEventListener('change', function () {
+            this.classList.remove('input-has-error');
+            const parent = this.closest('.auth-checkbox-row') || this.closest('.auth-field-group') || this.parentElement;
+            const err = parent.querySelector('.field-error-msg');
+            if (err) err.remove();
+          });
+        });
+      });
+
+      // 5. Back to Top Button
+      const bttBtn = document.getElementById('footerBackToTop') || document.getElementById('footerBackToTopBtn');
+      if (bttBtn) {
+        bttBtn.addEventListener('click', function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+    });
+  </script>
+</body>
+</html>

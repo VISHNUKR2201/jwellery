@@ -1,0 +1,2763 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STACKLY — Haute Joaillerie | Luxury Jewelry Atelier</title>
+  
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Google Material Symbols (Outlined) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======================================================== -->
+  <!-- 1. FIXED NAVIGATION BAR                                  -->
+  <!-- ======================================================== -->
+  <header class="header" id="navbar">
+    <div class="nav-container">
+      
+      <!-- Left Logo: Diamond Outline Icon + STACKLY -->
+      <a href="index.html" class="brand-logo" id="headerLogoLink" aria-label="Stackly Homepage">
+        <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="brand-logo-img">
+      </a>
+
+      <!-- Right Nav Links -->
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <!-- Mobile Drawer Header with Logo & 'X' Close Button -->
+        <div class="mobile-menu-top-bar">
+          <a href="index.html" class="mobile-menu-brand" id="mobileDrawerLogoLink" aria-label="Stackly Homepage">
+            <img src="images/logo.webp" alt="Maison Stackly" class="mobile-drawer-logo">
+          </a>
+          <button class="mobile-menu-close-btn" id="closeMobileMenuBtn" aria-label="Close Navigation Menu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <ul class="nav-list">
+          <li class="nav-item active">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="about.html" class="nav-link">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="collection.html" class="nav-link">Collections</a>
+          </li>
+          <li class="nav-item">
+            <a href="shop.html" class="nav-link">Shop</a>
+          </li>
+          <li class="nav-item">
+            <a href="contact.html" class="nav-link nav-contact-btn" id="navContactLink">Contact</a>
+          </li>
+          <li class="nav-item">
+            <a href="login.html" class="nav-link nav-login-btn" id="navLoginBtn" aria-label="Client Portal Login">
+              <i class="fa-regular fa-user"></i>
+              <span>Login</span>
+            </a>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-wishlist-btn" id="navWishlistBtn" aria-label="View Saved Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-action-label">Wishlist</span>
+              <span class="nav-badge" id="wishlistBadge">0</span>
+            </button>
+          </li>
+          <li class="nav-item nav-action-item">
+            <button class="nav-icon-link nav-cart-btn" id="navCartBtn" aria-label="View Shopping Bag">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-action-label">Bag</span>
+              <span class="nav-badge" id="cartBadge">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+  <!-- ======================================================== -->
+  <!-- 2. HERO SCROLL TRACK CONTAINER (PINNED SCRUB ANIMATION)   -->
+  <!-- ======================================================== -->
+  <section class="hero-scroll-track" id="heroScrollTrack">
+    
+    <!-- Sticky Viewport Stage: Pinned during scroll -->
+    <div class="hero-sticky-stage" id="heroStickyStage">
+      
+      <!-- Silk Satin Background Image -->
+      <div class="hero-silk-bg" id="heroSilkBg" style="background-image: url('images/hero background.webp');"></div>
+      <div class="hero-dark-overlay"></div>
+
+      <!-- TOP HEADLINE: "Pearl" (Positioned directly above Left Box) -->
+      <div class="headline-container headline-top" id="headlineTop">
+        <h1 class="hero-title title-pear" id="pearlHeading" aria-label="Pearl">
+          <span class="char-reveal" data-char="P">P</span><span class="char-reveal" data-char="e">e</span><span class="char-reveal" data-char="a">a</span><span class="char-reveal" data-char="r">r</span><span class="char-reveal" data-char="l">l</span>
+        </h1>
+      </div>
+
+      <!-- MIDDLE INTERACTIVE GALLERY BAND -->
+      <div class="middle-band-wrapper" id="middleBandWrapper">
+        
+        <!-- LEFT UNIT BOX: [ ✦ Timeless beauty | hero2.webp ] with Border Line Box -->
+        <div class="band-unit-box band-unit-left" id="bandUnitLeft">
+          <div class="vertical-strip vertical-strip-left">
+            <span class="strip-star">✦</span>
+            <span class="strip-text">Timeless beauty</span>
+          </div>
+          <div class="image-box image-box-left">
+            <img src="images/hero2.webp" alt="Stackly High Jewelry - Earrings &amp; Rings" class="band-img" id="imgLeft" loading="eager">
+          </div>
+        </div>
+
+        <!-- CENTER FLOATING / SCROLLING RING (hero ring.webp) -->
+        <div class="ring-container" id="ringContainer">
+          <div class="ring-glow-halo"></div>
+          <img src="images/hero ring.webp" alt="Stackly 3D Solitaire Diamond Ring" class="hero-ring-img" id="heroRingImg" loading="eager">
+        </div>
+
+        <!-- RIGHT UNIT BOX: [ hero 1.webp | ✦ Timeless beauty ] with Border Line Box -->
+        <div class="band-unit-box band-unit-right" id="bandUnitRight">
+          <div class="image-box image-box-right">
+            <img src="images/hero 1.webp" alt="Stackly High Jewelry - Pearl Necklace" class="band-img" id="imgRight" loading="eager">
+          </div>
+          <div class="vertical-strip vertical-strip-right">
+            <span class="strip-star">✦</span>
+            <span class="strip-text">Timeless beauty</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BOTTOM HEADLINE: "Poise" (Positioned directly below the Middle Row) -->
+      <div class="headline-container headline-bottom" id="headlineBottom">
+        <h2 class="hero-title title-poise" id="poiseHeading" aria-label="Poise">Poise</h2>
+      </div>
+
+      <!-- BOTTOM-LEFT CTA BUTTONS: ["Visit shop" & "Contact"] -->
+      <div class="bottom-cta-group bottom-cta-container" id="bottomCtaGroup">
+        <a href="404.html" class="split-btn btn-visit">
+          <span class="btn-arrow-box">
+            <i class="fa-solid fa-gem"></i>
+          </span>
+          <span class="btn-text-box">Visit shop</span>
+        </a>
+        <a href="404.html" class="split-btn btn-contact">
+          <span class="btn-arrow-box">
+            <i class="fa-solid fa-gem"></i>
+          </span>
+          <span class="btn-text-box">Contact</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 3. SCROLLING TICKER / MARQUEE BANNER                     -->
+  <!-- ======================================================== -->
+  <section class="marquee-section" id="marqueeSection">
+    <div class="marquee-track">
+      <div class="marquee-content">
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span> Enjoy 20% off all diamond rings</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-gem"></i></span> Exclusive Masterpiece Atelier Pieces</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-certificate"></i></span> Conflict-Free Certified GIA Diamonds</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-crown"></i></span> 18K Recycled Champagne Gold</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-shield-halved"></i></span> Complimentary Insured Worldwide Delivery</span>
+        <span class="m-sep">✦</span>
+      </div>
+      <div class="marquee-content" aria-hidden="true">
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span> Enjoy 20% off all diamond rings</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-gem"></i></span> Exclusive Masterpiece Atelier Pieces</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-certificate"></i></span> Conflict-Free Certified GIA Diamonds</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-crown"></i></span> 18K Recycled Champagne Gold</span>
+        <span class="m-sep">✦</span>
+        <span class="marquee-item"><span class="m-icon"><i class="fa-solid fa-shield-halved"></i></span> Complimentary Insured Worldwide Delivery</span>
+        <span class="m-sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 4. LUXURY BRAND STORY SECTION                            -->
+  <!-- ======================================================== -->
+  <section class="brand-story-section" id="about" aria-label="Our Philosophy &amp; Artistry">
+    <div class="story-container">
+      
+      <!-- LEFT COLUMN: Typography, Masked Reveal Multi-Line Headline & Solid Gold Action -->
+      <div class="story-content-col">
+        <div class="story-eyebrow" id="storyEyebrow">
+          <span class="eyebrow-accent">✦</span>
+          <span class="eyebrow-label">Our Philosophy &amp; Artistry</span>
+          <span class="eyebrow-accent">✦</span>
+        </div>
+
+        <h2 class="story-headline" id="storyHeadline">
+          <div class="headline-mask-line">
+            <span class="headline-revealer">We craft timeless jewelry</span>
+          </div>
+          <div class="headline-mask-line">
+            <span class="headline-revealer headline-accent-row">
+              that unites <span class="gradient-word">artistry,</span> <span class="gradient-word">luxury,</span> and <span class="highlight-word">elegance.</span>
+            </span>
+          </div>
+        </h2>
+
+        <p class="story-description" id="storyDescription">
+          Born from a devotion to rare beauty and precision lapidary craft, every Stackly creation reflects generations of haute joaillerie excellence. Each stone is individually hand-selected, ethically certified, and set in recycled 18-karat gold to whisper elegance across a lifetime.
+        </p>
+
+        <!-- Brand Pillars / Key Metrics -->
+        <div class="story-pillars" id="storyPillars">
+          <div class="pillar-item">
+            <span class="pillar-number">100%</span>
+            <span class="pillar-label">Conflict-Free GIA Diamonds</span>
+          </div>
+          <div class="pillar-divider"></div>
+          <div class="pillar-item">
+            <span class="pillar-number">18K</span>
+            <span class="pillar-label">Recycled Champagne Gold</span>
+          </div>
+          <div class="pillar-divider"></div>
+          <div class="pillar-item">
+            <span class="pillar-number">Bespoke</span>
+            <span class="pillar-label">Master Goldsmith Atelier</span>
+          </div>
+        </div>
+
+        <!-- Solid Metallic Gold Accent Badge / Button Block -->
+        <div class="story-action-wrapper" id="storyActionWrapper">
+          <a href="404.html" class="story-gold-btn" id="btnLearnMore">
+            <span class="btn-arrow-icon">
+              <i class="fa-solid fa-gem"></i>
+            </span>
+            <span class="btn-text">Discover Our Atelier</span>
+          </a>
+          <a href="404.html" class="story-accent-tag" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <span class="accent-tag-dot">✦</span>
+            <span>Geneva Haute Joaillerie</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Dual Luxury Framed Showcase (sec1.webp & sec1 1.webp) -->
+      <div class="story-image-col" id="storyImageCol">
+        <div class="dual-showcase-stage" id="dualShowcaseStage">
+          
+          <!-- Ambient Atmospheric Lighting Halos -->
+          <div class="showcase-ambient-glow glow-gold"></div>
+          <div class="showcase-ambient-glow glow-champagne"></div>
+
+          <!-- PRIMARY HERO IMAGE CARD (sec1.webp: High-Jewelry Model Wear) -->
+          <div class="showcase-card primary-showcase-card" id="primaryShowcaseCard">
+            <!-- Corner Star Badge -->
+            <div class="showcase-corner-badge">
+              <span class="corner-star">✦</span>
+            </div>
+            
+            <div class="showcase-img-wrap">
+              <img src="images/sec1.webp" alt="Stackly Haute Joaillerie Model Wear" class="showcase-card-img" loading="lazy">
+              <div class="showcase-card-vignette"></div>
+            </div>
+
+            <!-- Floating Atelier Badge -->
+            <div class="showcase-floating-badge primary-badge">
+              <span class="badge-dot">✦</span>
+              <span class="badge-text">Haute Joaillerie N° 01</span>
+              <span class="badge-sub">Geneva Atelier</span>
+            </div>
+          </div>
+
+          <!-- SECONDARY FEATURE IMAGE CARD (sec1 1.webp: Master Solitaire Craftsmanship) -->
+          <div class="showcase-card secondary-showcase-card" id="secondaryShowcaseCard">
+            <div class="showcase-img-wrap">
+              <img src="images/sec1 1.webp" alt="Solitaire Harmony Diamond Craftsmanship" class="showcase-card-img" loading="lazy">
+              <div class="showcase-card-vignette"></div>
+            </div>
+
+            <!-- Floating Solitaire Badge -->
+            <div class="showcase-floating-badge secondary-badge">
+              <span class="badge-dot">✦</span>
+              <span class="badge-text">Solitaire Harmony</span>
+              <span class="badge-sub">18K Recycled Gold</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 5. "COLLECTIONS" SHOWCASE SECTION                        -->
+  <!-- ======================================================== -->
+  <section class="collections-section" id="collections" aria-label="Collections Showcase">
+    
+    <!-- Ambient Atmospheric Glows -->
+    <div class="collections-ambient-glow"></div>
+    <div class="collections-radial-vignette"></div>
+
+    <div class="collections-container">
+      
+      <!-- Top Eyebrow -->
+      <div class="collections-eyebrow">
+        <span class="collections-star">✦</span>
+        <span class="collections-eyebrow-text">ATELIER ARCHIVES</span>
+        <span class="collections-star">✦</span>
+      </div>
+
+      <!-- Layer 1: Massive Background Serif Typography ("collections") -->
+      <div class="collections-bg-text-wrapper" id="collectionsBgText">
+        <h2 class="collections-bg-text" aria-label="collections">collections</h2>
+      </div>
+
+      <!-- Layer 2: Foreground Animated Floating Hand Showcase (sec1 main.webp) -->
+      <div class="collections-hand-stage" id="collectionsHandStage">
+        <div class="hand-glow-aura"></div>
+        <img src="images/sec1 main.webp" alt="Stackly High Jewelry Hand Craftsmanship & Beaded Bracelet" class="collections-hand-img" id="collectionsHandImg" loading="lazy">
+        
+        <!-- Interactive Sparkle Points / Hotspots on the hand jewelry -->
+        <div class="hand-sparkle-hotspot hotspot-1" title="18K Beaded Gold Bracelet">
+          <span class="hotspot-ripple"></span>
+          <span class="hotspot-dot">✦</span>
+          <div class="hotspot-tooltip">
+            <span class="tooltip-title">Aura Beaded Bracelet</span>
+            <span class="tooltip-detail">18K Champagne Gold • Hand-Strung</span>
+          </div>
+        </div>
+
+        <div class="hand-sparkle-hotspot hotspot-2" title="Artisan Hand Craftsmanship">
+          <span class="hotspot-ripple"></span>
+          <span class="hotspot-dot">✦</span>
+          <div class="hotspot-tooltip">
+            <span class="tooltip-title">Artisan Hand Polished</span>
+            <span class="tooltip-detail">Geneva Haute Atelier N° 01</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 3: Descriptive Subtitle / Narrative Block -->
+      <div class="collections-narrative-block" id="collectionsNarrative">
+        <p class="collections-quote">
+          Inspired by our <span class="quote-italic">multi-ethnic life</span>, we create fine jewelry to share our <span class="quote-gold">wonderful tales</span> with the world.
+        </p>
+        
+        <div class="collections-action-group">
+          <a href="404.html" class="split-btn btn-explore-collections">
+            <span class="btn-arrow-box">
+              <i class="fa-solid fa-gem"></i>
+            </span>
+            <span class="btn-text-box">Explore all collections</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. LUXURY PRODUCT CATALOG GRID SECTION                   -->
+  <!-- ======================================================== -->
+  <section class="catalog-section" id="shop">
+    
+    <!-- Section Header Block -->
+    <div class="catalog-header-container">
+      <div class="catalog-header-text">
+        <div class="catalog-eyebrow">
+          <span class="eyebrow-star">✦</span>
+          <span>FINE JEWELRY COLLECTION</span>
+          <span class="eyebrow-star">✦</span>
+        </div>
+        <h2 class="catalog-title">
+          <span class="catalog-title-text">The Haute Joaillerie Catalog</span>
+          <span class="title-sparkle-icon">✦</span>
+        </h2>
+        <p class="catalog-subtitle">
+          Exquisite solitaires, master-crafted earrings, and radiant bracelets sculptured in 18-karat champagne gold.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="catalog-filter-tabs" id="catalogFilterTabs" role="tablist" aria-label="Haute Joaillerie Filter">
+        <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All Jewelry Pieces</button>
+        <button class="filter-tab" data-filter="rings" role="tab" aria-selected="false">Rings</button>
+        <button class="filter-tab" data-filter="earrings" role="tab" aria-selected="false">Earrings</button>
+        <button class="filter-tab" data-filter="nacelace" role="tab" aria-selected="false">Nacelace</button>
+        <button class="filter-tab" data-filter="bracelets" role="tab" aria-selected="false">Bracelets</button>
+      </div>
+    </div>
+
+    <!-- Multi-Row Grid Container with Crisp White Borders -->
+    <div class="catalog-grid-wrapper">
+
+      <!-- ==================================================== -->
+      <!-- ROW 1: RINGS ROW (Banner Left + 2 Large Products)     -->
+      <!-- ==================================================== -->
+      <div class="catalog-row" data-category="rings" id="rings-category">
+        
+        <!-- Category Banner Card: sec1 1.webp -->
+        <div class="catalog-card banner-card" data-cat="rings">
+          <div class="banner-img-bg" style="background-image: url('images/sec1 1.webp');"></div>
+          <div class="banner-dark-overlay"></div>
+          <h3 class="banner-category-title">Ring</h3>
+          <div class="banner-bottom-action">
+            <a href="404.html" class="split-btn btn-view-all">
+              <span class="btn-arrow-box">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="btn-text-box">View all</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Card 1: Celeste Diamond Ring -->
+        <div class="catalog-card product-card" data-id="card-ring-1" data-name="Celeste Diamond Ring" data-price="5950" data-cat="rings" data-img="images/sec2(2).webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Ring</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Celeste Diamond Ring to Wishlist" data-id="card-ring-1" data-name="Celeste Diamond Ring" data-price="5950" data-cat="Ring" data-img="images/sec2(2).webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/sec2(2).webp" alt="Celeste Diamond Ring" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Celeste Diamond Ring</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 5,950.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K WHITE GOLD • 3.2CT PAVÉ DOME</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Celeste Diamond Ring to Cart" data-id="card-ring-1" data-name="Celeste Diamond Ring" data-price="5950" data-cat="Ring" data-img="images/sec2(2).webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Celeste Diamond Ring details" data-id="card-ring-1" data-name="Celeste Diamond Ring" data-price="5950" data-cat="Ring" data-img="images/sec2(2).webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+        <!-- Product Card 2: Eternal Bloom Ring -->
+        <div class="catalog-card product-card" data-id="card-ring-2" data-name="Eternal Bloom Ring" data-price="980" data-cat="rings" data-img="images/ring-rose-gold.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Ring</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Eternal Bloom Ring to Wishlist" data-id="card-ring-2" data-name="Eternal Bloom Ring" data-price="980" data-cat="Ring" data-img="images/ring-rose-gold.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/ring-rose-gold.webp" alt="Eternal Bloom Ring" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Eternal Bloom Ring</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 980.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K YELLOW GOLD • 1.1CT ROUND BRILLIANT</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Eternal Bloom Ring to Cart" data-id="card-ring-2" data-name="Eternal Bloom Ring" data-price="980" data-cat="Ring" data-img="images/ring-rose-gold.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Eternal Bloom Ring details" data-id="card-ring-2" data-name="Eternal Bloom Ring" data-price="980" data-cat="Ring" data-img="images/ring-rose-gold.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- ROW 2: EARRINGS ROW (2 Large Products + Banner Right) -->
+      <!-- ==================================================== -->
+      <div class="catalog-row" data-category="earrings" id="earrings-category">
+        
+        <!-- Product Card 1: Aurea Diamond Drops -->
+        <div class="catalog-card product-card" data-id="card-earring-1" data-name="Aurea Diamond Drops" data-price="1620" data-cat="earrings" data-img="images/sec2(8).webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Earrings</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Aurea Diamond Drops to Wishlist" data-id="card-earring-1" data-name="Aurea Diamond Drops" data-price="1620" data-cat="earrings" data-img="images/sec2(8).webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/sec2(8).webp" alt="Aurea Diamond Drops" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Aurea Diamond Drops</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 1,620.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K CHAMPAGNE GOLD • SOUTH SEA PEARLS</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Aurea Diamond Drops to Cart" data-id="card-earring-1" data-name="Aurea Diamond Drops" data-price="1620" data-cat="earrings" data-img="images/sec2(8).webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Aurea Diamond Drops details" data-id="card-earring-1" data-name="Aurea Diamond Drops" data-price="1620" data-cat="earrings" data-img="images/sec2(8).webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+        <!-- Product Card 2: Golden Drop Earrings -->
+        <div class="catalog-card product-card" data-id="card-earring-2" data-name="Golden Drop Earrings" data-price="540" data-cat="earrings" data-img="images/66853b546225e9a7f7c86d54_blog-thumb-07-p-800.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Earrings</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Golden Drop Earrings to Wishlist" data-id="card-earring-2" data-name="Golden Drop Earrings" data-price="540" data-cat="earrings" data-img="images/66853b546225e9a7f7c86d54_blog-thumb-07-p-800.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/66853b546225e9a7f7c86d54_blog-thumb-07-p-800.webp" alt="Golden Drop Earrings" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Golden Drop Earrings</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 540.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K YELLOW GOLD • SAPPHIRE ACCENTS</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Golden Drop Earrings to Cart" data-id="card-earring-2" data-name="Golden Drop Earrings" data-price="540" data-cat="earrings" data-img="images/66853b546225e9a7f7c86d54_blog-thumb-07-p-800.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Golden Drop Earrings details" data-id="card-earring-2" data-name="Golden Drop Earrings" data-price="540" data-cat="earrings" data-img="images/66853b546225e9a7f7c86d54_blog-thumb-07-p-800.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+        <!-- Category Banner Card (Right): sec1.webp -->
+        <div class="catalog-card banner-card" data-cat="earrings">
+          <div class="banner-img-bg" style="background-image: url('images/sec1.webp');"></div>
+          <div class="banner-dark-overlay"></div>
+          <h3 class="banner-category-title">Earings</h3>
+          <div class="banner-bottom-action">
+            <a href="404.html" class="split-btn btn-view-all">
+              <span class="btn-arrow-box">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="btn-text-box">View all</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- ==================================================== -->
+      <!-- ROW 3: NACELACE ROW (Banner Left + 2 Large Products)  -->
+      <!-- ==================================================== -->
+      <div class="catalog-row" data-category="nacelace" id="nacelace-category">
+        
+        <!-- Category Banner Card: Nacelace -->
+        <div class="catalog-card banner-card" data-cat="nacelace">
+          <div class="banner-img-bg" style="background-image: url('images/Dimond necklace sets (4).webp');"></div>
+          <div class="banner-dark-overlay"></div>
+          <h3 class="banner-category-title">Nacelace</h3>
+          <div class="banner-bottom-action">
+            <a href="404.html" class="split-btn btn-view-all">
+              <span class="btn-arrow-box">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="btn-text-box">View all</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Card 1: Helios Sunburst Pendant -->
+        <div class="catalog-card product-card" data-id="card-nacelace-1" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="nacelace" data-img="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Nacelace</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Helios Sunburst Pendant to Wishlist" data-id="card-nacelace-1" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="nacelace" data-img="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp" alt="Helios Sunburst Pendant" class="product-img" loading="lazy">
+          </div>
+          <div class="product-info-bar">
+            <div class="card-title-price-row">
+              <h4 class="product-name">
+                <span class="name-text">Helios Sunburst Pendant</span>
+              </h4>
+              <div class="card-price-block">
+                <span class="price-val">$ 4,200.00</span>
+                <span class="currency">USD</span>
+              </div>
+            </div>
+            <div class="product-spec-row">
+              <span class="product-detail">18K YELLOW GOLD • 2.4CT CANARY SOLITAIRE</span>
+            </div>
+            <div class="card-buttons-row">
+              <button class="card-add-cart-btn" aria-label="Add Helios Sunburst Pendant to Cart" data-id="card-nacelace-1" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="nacelace" data-img="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp">
+                <span class="btn-shimmer-sweep"></span>
+                <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                <span class="btn-label">ADD TO CART</span>
+              </button>
+              <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Helios Sunburst Pendant details" data-id="card-nacelace-1" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="nacelace" data-img="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 2: Elysian Emerald Solitaire -->
+        <div class="catalog-card product-card" data-id="card-nacelace-2" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="nacelace" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Nacelace</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Elysian Emerald Solitaire to Wishlist" data-id="card-nacelace-2" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="nacelace" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp" alt="Elysian Emerald Solitaire" class="product-img" loading="lazy">
+          </div>
+          <div class="product-info-bar">
+            <div class="card-title-price-row">
+              <h4 class="product-name">
+                <span class="name-text">Elysian Emerald Solitaire</span>
+              </h4>
+              <div class="card-price-block">
+                <span class="price-val">$ 8,750.00</span>
+                <span class="currency">USD</span>
+              </div>
+            </div>
+            <div class="product-spec-row">
+              <span class="product-detail">18K WHITE GOLD • 4.5CT COLOMBIAN EMERALD</span>
+            </div>
+            <div class="card-buttons-row">
+              <button class="card-add-cart-btn" aria-label="Add Elysian Emerald Solitaire to Cart" data-id="card-nacelace-2" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="nacelace" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+                <span class="btn-shimmer-sweep"></span>
+                <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                <span class="btn-label">ADD TO CART</span>
+              </button>
+              <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Elysian Emerald Solitaire details" data-id="card-nacelace-2" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="nacelace" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ROW 4: BRACELETS ROW (Banner Left + 2 Large Products) -->
+      <!-- ==================================================== -->
+      <div class="catalog-row" data-category="bracelets" id="bracelets-category">
+        
+        <!-- Category Banner Card: sec2(1).webp -->
+        <div class="catalog-card banner-card" data-cat="bracelets">
+          <div class="banner-img-bg" style="background-image: url('images/Gold bracelet.webp');"></div>
+          <div class="banner-dark-overlay"></div>
+          <h3 class="banner-category-title">Bracelet</h3>
+          <div class="banner-bottom-action">
+            <a href="404.html" class="split-btn btn-view-all">
+              <span class="btn-arrow-box">
+                <i class="fa-solid fa-gem"></i>
+              </span>
+              <span class="btn-text-box">View all</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Product Card 1: Stellar Link Bracelet -->
+        <div class="catalog-card product-card" data-id="card-bracelet-1" data-name="Stellar Link Bracelet" data-price="429" data-cat="bracelets" data-img="images/ELEGENT JEWLERY COLLECTION.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Bracelet</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Stellar Link Bracelet to Wishlist" data-id="card-bracelet-1" data-name="Stellar Link Bracelet" data-price="429" data-cat="bracelets" data-img="images/ELEGENT JEWLERY COLLECTION.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/ELEGENT JEWLERY COLLECTION.webp" alt="Stellar Link Bracelet" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Stellar Link Bracelet</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 429.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K SOLID GOLD • SCULPTED LINKS</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Stellar Link Bracelet to Cart" data-id="card-bracelet-1" data-name="Stellar Link Bracelet" data-price="429" data-cat="bracelets" data-img="images/ELEGENT JEWLERY COLLECTION.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Stellar Link Bracelet details" data-id="card-bracelet-1" data-name="Stellar Link Bracelet" data-price="429" data-cat="bracelets" data-img="images/ELEGENT JEWLERY COLLECTION.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+        <!-- Product Card 2: Golden Aura Band -->
+        <div class="catalog-card product-card" data-id="card-bracelet-2" data-name="Golden Aura Band" data-price="520" data-cat="bracelets" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+          <div class="card-top-bar">
+            <div class="card-category-tag">
+              <span class="tag-star">✦</span>
+              <span class="tag-name">Bracelet</span>
+            </div>
+            <button class="card-wishlist-btn" aria-label="Save Golden Aura Band to Wishlist" data-id="card-bracelet-2" data-name="Golden Aura Band" data-price="520" data-cat="bracelets" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+              <i class="fa-regular fa-heart"></i>
+            </button>
+          </div>
+          <div class="product-img-wrapper">
+            <img src="images/66862847d1c1b363176c5b1c_product-thumb-21.webp" alt="Golden Aura Band" class="product-img" loading="lazy">
+          </div>
+                      <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Golden Aura Band</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 520.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K YELLOW GOLD • QUILTED FACETS</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Golden Aura Band to Cart" data-id="card-bracelet-2" data-name="Golden Aura Band" data-price="520" data-cat="bracelets" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Golden Aura Band details" data-id="card-bracelet-2" data-name="Golden Aura Band" data-price="520" data-cat="bracelets" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- NEW SECTION: HAUTE MASTERPIECE EDITIONS (12 CARDS)      -->
+    <!-- Cards come Left-to-Right with smooth glide physics       -->
+    <!-- ======================================================== -->
+    <div class="curated-slider-block" id="masterpiece-editions">
+      
+      <!-- Header Controls & Narrative -->
+      <div class="slider-header-bar">
+        <div class="slider-title-meta">
+          <div class="slider-eyebrow">
+            <span class="eyebrow-star">✦</span>
+            <span>LIMITED ATELIER ACQUISITIONS</span>
+            <span class="eyebrow-star">✦</span>
+          </div>
+          <h3 class="slider-main-title">
+            <span class="slider-title-text">The Signature Vault</span>
+            <span class="vault-sparkle-star">✦</span>
+          </h3>
+          <p class="slider-subtitle">
+            12 individually numbered masterworks forged from rare ethically certified gems and 18-karat champagne gold.
+          </p>
+        </div>
+
+        <div class="slider-nav-controls">
+          <div class="slider-counter" id="sliderCounter">
+            <span class="counter-curr" id="sliderCurrent">01</span>
+            <span class="counter-divider">/</span>
+            <span class="counter-total">12</span>
+          </div>
+          <button class="slider-btn slider-prev-btn" id="sliderPrevBtn" aria-label="Previous Jewelry Piece">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="slider-btn slider-next-btn" id="sliderNextBtn" aria-label="Next Jewelry Piece">
+            <i class="fa-solid fa-gem"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slider Viewport & Cards Track (Left-to-Right Animated) -->
+      <div class="slider-viewport" id="sliderViewport">
+        <div class="slider-track" id="sliderTrack">
+
+          <!-- Card 1 -->
+          <div class="curated-card" data-index="1" data-id="card-vault-1" data-name="Seraphina Solitaire Ring" data-price="6400" data-cat="Rare Solitaire" data-img="images/6686239635dfc0650918ec51_product-thumb-19.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Rare Solitaire</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Seraphina Solitaire Ring to Wishlist" data-id="card-vault-1" data-name="Seraphina Solitaire Ring" data-price="6400" data-cat="Rare Solitaire" data-img="images/6686239635dfc0650918ec51_product-thumb-19.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/6686239635dfc0650918ec51_product-thumb-19.webp" alt="Seraphina Solitaire Ring" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Seraphina Solitaire</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 6,400.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K CHAMPAGNE GOLD • 2.4CT OVAL BRILLIANT</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Seraphina Solitaire to Cart" data-id="card-vault-1" data-name="Seraphina Solitaire Ring" data-price="6400" data-cat="Rare Solitaire" data-img="images/6686239635dfc0650918ec51_product-thumb-19.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Seraphina Solitaire details" data-id="card-vault-1" data-name="Seraphina Solitaire Ring" data-price="6400" data-cat="Rare Solitaire" data-img="images/6686239635dfc0650918ec51_product-thumb-19.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="curated-card" data-index="2" data-id="card-vault-2" data-name="Astraea Diamond Drops" data-price="2850" data-cat="Diamond Cascade" data-img="images/668623969c0e150c39492517_product-thumb-18.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Diamond Cascade</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Astraea Diamond Drops to Wishlist" data-id="card-vault-2" data-name="Astraea Diamond Drops" data-price="2850" data-cat="Diamond Cascade" data-img="images/668623969c0e150c39492517_product-thumb-18.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/668623969c0e150c39492517_product-thumb-18.webp" alt="Astraea Diamond Drops" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Astraea Diamond Drops</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 2,850.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">PEAR CASCADE • FLAWLESS PAVÉ HALO</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Astraea Diamond Drops to Cart" data-id="card-vault-2" data-name="Astraea Diamond Drops" data-price="2850" data-cat="Diamond Cascade" data-img="images/668623969c0e150c39492517_product-thumb-18.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Astraea Diamond Drops details" data-id="card-vault-2" data-name="Astraea Diamond Drops" data-price="2850" data-cat="Diamond Cascade" data-img="images/668623969c0e150c39492517_product-thumb-18.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="curated-card" data-index="3" data-id="card-vault-3" data-name="Lumière Pavé Band" data-price="3920" data-cat="Eternity Ring" data-img="images/66862396f9a1930f3004a408_product-thumb-16.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Eternity Ring</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Lumière Pavé Band to Wishlist" data-id="card-vault-3" data-name="Lumière Pavé Band" data-price="3920" data-cat="Eternity Ring" data-img="images/66862396f9a1930f3004a408_product-thumb-16.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/66862396f9a1930f3004a408_product-thumb-16.webp" alt="Lumière Pavé Band" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Lumière Pavé Band</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 3,920.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">CONTINUOUS MICRO-PAVÉ • GIA CERTIFIED</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Lumière Pavé Band to Cart" data-id="card-vault-3" data-name="Lumière Pavé Band" data-price="3920" data-cat="Eternity Ring" data-img="images/66862396f9a1930f3004a408_product-thumb-16.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Lumière Pavé Band details" data-id="card-vault-3" data-name="Lumière Pavé Band" data-price="3920" data-cat="Eternity Ring" data-img="images/66862396f9a1930f3004a408_product-thumb-16.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="curated-card" data-index="4" data-id="card-vault-4" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="Haute Joaillerie" data-img="images/6686273431bc1f2fbbf9f5a6_Product-Thumb-12.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Haute Joaillerie</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Elysian Emerald Solitaire to Wishlist" data-id="card-vault-4" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="Haute Joaillerie" data-img="images/6686273431bc1f2fbbf9f5a6_Product-Thumb-12.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/6686273431bc1f2fbbf9f5a6_Product-Thumb-12.webp" alt="Elysian Emerald Solitaire" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Elysian Emerald Solitaire</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 8,750.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">COLOMBIAN EMERALD • TRAPEZE CUT DIAMONDS</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Elysian Emerald Solitaire to Cart" data-id="card-vault-4" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="Haute Joaillerie" data-img="images/6686273431bc1f2fbbf9f5a6_Product-Thumb-12.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Elysian Emerald Solitaire details" data-id="card-vault-4" data-name="Elysian Emerald Solitaire" data-price="8750" data-cat="Haute Joaillerie" data-img="images/6686273431bc1f2fbbf9f5a6_Product-Thumb-12.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="curated-card" data-index="5" data-id="card-vault-5" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="Imperial Pendant" data-img="images/668627c2af3541217e87951d_product-thumb-14.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Imperial Pendant</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Helios Sunburst Pendant to Wishlist" data-id="card-vault-5" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="Imperial Pendant" data-img="images/668627c2af3541217e87951d_product-thumb-14.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/668627c2af3541217e87951d_product-thumb-14.webp" alt="Helios Sunburst Pendant" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Helios Sunburst Pendant</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 4,200.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">YELLOW DIAMOND CORE • RADIATING BAGUETTES</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Helios Sunburst Pendant to Cart" data-id="card-vault-5" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="Imperial Pendant" data-img="images/668627c2af3541217e87951d_product-thumb-14.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Helios Sunburst Pendant details" data-id="card-vault-5" data-name="Helios Sunburst Pendant" data-price="4200" data-cat="Imperial Pendant" data-img="images/668627c2af3541217e87951d_product-thumb-14.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="curated-card" data-index="6" data-id="card-vault-6" data-name="Nocturne Pearl Ring" data-price="5150" data-cat="Atelier Archive" data-img="images/668627f0add662916a351911_Product-Thumb-09.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Atelier Archive</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Nocturne Pearl Ring to Wishlist" data-id="card-vault-6" data-name="Nocturne Pearl Ring" data-price="5150" data-cat="Atelier Archive" data-img="images/668627f0add662916a351911_Product-Thumb-09.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/668627f0add662916a351911_Product-Thumb-09.webp" alt="Nocturne Pearl Ring" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Nocturne Pearl Ring</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 5,150.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">TAHITIAN PEARL • DIAMOND PETAL CASING</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Nocturne Pearl Ring to Cart" data-id="card-vault-6" data-name="Nocturne Pearl Ring" data-price="5150" data-cat="Atelier Archive" data-img="images/668627f0add662916a351911_Product-Thumb-09.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Nocturne Pearl Ring details" data-id="card-vault-6" data-name="Nocturne Pearl Ring" data-price="5150" data-cat="Atelier Archive" data-img="images/668627f0add662916a351911_Product-Thumb-09.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7 -->
+          <div class="curated-card" data-index="7" data-id="card-vault-7" data-name="Aura Marquise Choker" data-price="9300" data-cat="Haute Joaillerie" data-img="images/668627f0e2b6e1e49b2a26d6_product-thumb-20.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Haute Joaillerie</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Aura Marquise Choker to Wishlist" data-id="card-vault-7" data-name="Aura Marquise Choker" data-price="9300" data-cat="Haute Joaillerie" data-img="images/668627f0e2b6e1e49b2a26d6_product-thumb-20.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/668627f0e2b6e1e49b2a26d6_product-thumb-20.webp" alt="Aura Marquise Choker" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Aura Marquise Choker</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 9,300.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">ARTICULATED LINKS • HAND-POLISHED 18K</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Aura Marquise Choker to Cart" data-id="card-vault-7" data-name="Aura Marquise Choker" data-price="9300" data-cat="Haute Joaillerie" data-img="images/668627f0e2b6e1e49b2a26d6_product-thumb-20.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Aura Marquise Choker details" data-id="card-vault-7" data-name="Aura Marquise Choker" data-price="9300" data-cat="Haute Joaillerie" data-img="images/668627f0e2b6e1e49b2a26d6_product-thumb-20.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 8 -->
+          <div class="curated-card" data-index="8" data-id="card-vault-8" data-name="Valeria Sculpted Cuff" data-price="3450" data-cat="Haute Bracelet" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Haute Bracelet</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Valeria Sculpted Cuff to Wishlist" data-id="card-vault-8" data-name="Valeria Sculpted Cuff" data-price="3450" data-cat="Haute Bracelet" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/66862847d1c1b363176c5b1c_product-thumb-21.webp" alt="Valeria Sculpted Cuff" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Valeria Sculpted Cuff</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 3,450.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">ARCHITECTURAL FACETS • SATIN BRUSHED GOLD</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Valeria Sculpted Cuff to Cart" data-id="card-vault-8" data-name="Valeria Sculpted Cuff" data-price="3450" data-cat="Haute Bracelet" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Valeria Sculpted Cuff details" data-id="card-vault-8" data-name="Valeria Sculpted Cuff" data-price="3450" data-cat="Haute Bracelet" data-img="images/66862847d1c1b363176c5b1c_product-thumb-21.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 9 -->
+          <div class="curated-card" data-index="9" data-id="card-vault-9" data-name="Royale Platinum Solitaire" data-price="7800" data-cat="Rare Solitaire" data-img="images/ring-platinum.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Rare Solitaire</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Royale Platinum Solitaire to Wishlist" data-id="card-vault-9" data-name="Royale Platinum Solitaire" data-price="7800" data-cat="Rare Solitaire" data-img="images/ring-platinum.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/ring-platinum.webp" alt="Royale Platinum Solitaire" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Royale Platinum Solitaire</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 7,800.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">950 PURE PLATINUM • 3.0CT IDEAL BRILLIANT</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Royale Platinum Solitaire to Cart" data-id="card-vault-9" data-name="Royale Platinum Solitaire" data-price="7800" data-cat="Rare Solitaire" data-img="images/ring-platinum.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Royale Platinum Solitaire details" data-id="card-vault-9" data-name="Royale Platinum Solitaire" data-price="7800" data-cat="Rare Solitaire" data-img="images/ring-platinum.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 10 -->
+          <div class="curated-card" data-index="10" data-id="card-vault-10" data-name="Duchess Rose Gold Crown" data-price="5600" data-cat="Royal Atelier" data-img="images/ring-rose-gold.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Royal Atelier</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Duchess Rose Gold Crown to Wishlist" data-id="card-vault-10" data-name="Duchess Rose Gold Crown" data-price="5600" data-cat="Royal Atelier" data-img="images/ring-rose-gold.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/ring-rose-gold.webp" alt="Duchess Rose Gold Crown" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Duchess Rose Crown</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 5,600.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">18K ROSE GOLD • TIARA MICRO-PAVÉ</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Duchess Rose Crown to Cart" data-id="card-vault-10" data-name="Duchess Rose Gold Crown" data-price="5600" data-cat="Royal Atelier" data-img="images/ring-rose-gold.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Duchess Rose Crown details" data-id="card-vault-10" data-name="Duchess Rose Gold Crown" data-price="5600" data-cat="Royal Atelier" data-img="images/ring-rose-gold.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 11 -->
+          <div class="curated-card" data-index="11" data-id="card-vault-11" data-name="Sovereign Yellow Gold Band" data-price="4100" data-cat="Signature Band" data-img="images/ring-yellow-gold.webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Signature Band</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Sovereign Yellow Gold Band to Wishlist" data-id="card-vault-11" data-name="Sovereign Yellow Gold Band" data-price="4100" data-cat="Signature Band" data-img="images/ring-yellow-gold.webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/ring-yellow-gold.webp" alt="Sovereign Yellow Gold Band" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Sovereign Yellow Band</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 4,100.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">CHISELED CHEVRON • HEAVY 18K SOLID GOLD</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Sovereign Yellow Band to Cart" data-id="card-vault-11" data-name="Sovereign Yellow Gold Band" data-price="4100" data-cat="Signature Band" data-img="images/ring-yellow-gold.webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Sovereign Yellow Band details" data-id="card-vault-11" data-name="Sovereign Yellow Gold Band" data-price="4100" data-cat="Signature Band" data-img="images/ring-yellow-gold.webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 12 -->
+          <div class="curated-card" data-index="12" data-id="card-vault-12" data-name="Ophelia Diamond Drops" data-price="2190" data-cat="Diamond Cascade" data-img="images/sec2(3).webp">
+            <div class="card-top-bar">
+              <div class="card-category-tag">
+                <span class="tag-star">✦</span>
+                <span class="tag-name">Diamond Cascade</span>
+              </div>
+              <button class="card-wishlist-btn" aria-label="Save Ophelia Diamond Drops to Wishlist" data-id="card-vault-12" data-name="Ophelia Diamond Drops" data-price="2190" data-cat="Diamond Cascade" data-img="images/sec2(3).webp">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+            </div>
+            <div class="product-img-wrapper">
+              <img src="images/sec2(3).webp" alt="Ophelia Diamond Drops" class="product-img" loading="lazy">
+            </div>
+                        <div class="product-info-bar">
+              <!-- Tier 1: Title (Left) + Price (Right) matching Image 2 -->
+              <div class="card-title-price-row">
+                <h4 class="product-name">
+                  <span class="name-text">Ophelia Diamond Drops</span>
+                </h4>
+                <div class="card-price-block">
+                  <span class="price-val">$ 2,190.00</span>
+                  <span class="currency">USD</span>
+                </div>
+              </div>
+
+              <!-- Tier 2: Atelier Specification Line (All Caps) matching Image 2 -->
+              <div class="product-spec-row">
+                <span class="product-detail">TEARDROP SILHOUETTE • D COLOR VVS1</span>
+              </div>
+
+              <!-- Tier 3: Action Buttons Row [ ADD TO CART ] (flex: 1) + [ Icon ] (square) matching Image 2 -->
+              <div class="card-buttons-row">
+                <button class="card-add-cart-btn" aria-label="Add Ophelia Diamond Drops to Cart" data-id="card-vault-12" data-name="Ophelia Diamond Drops" data-price="2190" data-cat="Diamond Cascade" data-img="images/sec2(3).webp">
+                  <span class="btn-shimmer-sweep"></span>
+                  <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                  <span class="btn-label">ADD TO CART</span>
+                </button>
+                <button class="card-arrow-btn product-arrow-btn" aria-label="Explore Ophelia Diamond Drops details" data-id="card-vault-12" data-name="Ophelia Diamond Drops" data-price="2190" data-cat="Diamond Cascade" data-img="images/sec2(3).webp"><i class="fa-regular fa-eye"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Horizontal Glide Progress Indicator -->
+      <div class="slider-progress-wrap">
+        <div class="slider-progress-track">
+          <div class="slider-progress-bar" id="sliderProgressBar"></div>
+        </div>
+        <div class="slider-drag-hint">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Drag or scroll horizontally to explore</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+<!-- ======================================================== -->
+  <!-- 7. THE HAUTE ATELIER & CEREMONIAL HIGH PAVILION           -->
+  <!-- Dual Cinematic Editorial Showcases: Savoir-Faire & Bridal -->
+  <!-- ======================================================== -->
+  <section class="pavilion-section" id="atelier-pavilion" aria-label="Haute Atelier & Ceremonial Pavilion">
+    
+    <!-- Atmospheric Ambient Lighting -->
+    <div class="pavilion-glow glow-top"></div>
+    <div class="pavilion-glow glow-bottom"></div>
+
+    <div class="pavilion-container">
+      
+      <!-- Section Grand Header with GSAP Animated Typography -->
+      <div class="pavilion-header">
+        <div class="pavilion-eyebrow">
+          <span class="eyebrow-spark">✦</span>
+          <span>HAUTE JOAILLERIE CINÉMA & ARCHIVES</span>
+          <span class="eyebrow-spark">✦</span>
+        </div>
+        <h2 class="pavilion-main-title">
+          <span class="title-word">Motion,</span>
+          <span class="title-word title-gold">Mastery</span>
+          <span class="title-word">&</span>
+          <span class="title-word title-serif">Devotion</span>
+        </h2>
+        <div class="pavilion-title-line">
+          <span class="line-sparkle">✦</span>
+        </div>
+        <p class="pavilion-main-subtitle">
+          Step behind the velvet curtain into Maison Stackly's private film archives. Witness the sacred metamorphosis of raw diamonds into eternal bridal heirlooms.
+        </p>
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- SHOWCASE 1: L'ATELIER DU DIAMANT (CRAFTSMANSHIP & SOLITAIRE GENESIS) -->
+      <!-- ==================================================================== -->
+      <div class="pavilion-showcase-row row-craft" id="showcaseCraft">
+        
+        <!-- Video Theatre Portal (Left) -->
+        <div class="pavilion-video-wrapper">
+          <div class="pavilion-video-frame">
+            <video class="pavilion-video" id="pavilionVideoCraft" autoplay muted loop playsinline preload="auto">
+              <source src="images/From Klickpin.com- Earthy sunrise moments for people who love beauty for daily inspiration for peaceful pin collections-pin-id-1151795673471071659.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-cinematic-vignette"></div>
+
+            <!-- Floating Atelier Status Pill -->
+            <div class="video-pill pill-top">
+              <span class="pill-dot"></span>
+              <span class="pill-label">GENÈVE ATELIER N° 04 • 4K FILM</span>
+            </div>
+
+            <!-- Interactive HUD Controller Overlay -->
+            <div class="video-hud-bar">
+              <div class="hud-left">
+                <button class="hud-ctrl-btn pavilion-play-btn" id="craftPlayBtn" aria-label="Pause Video" data-video="pavilionVideoCraft">
+                  <i class="fa-solid fa-pause"></i>
+                </button>
+                <button class="hud-ctrl-btn pavilion-sound-btn" id="craftSoundBtn" aria-label="Unmute Audio" data-video="pavilionVideoCraft">
+                  <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <span class="hud-time">0:31 • SAVOIR-FAIRE</span>
+              </div>
+              <div class="hud-track">
+                <div class="hud-progress" id="craftProgress"></div>
+              </div>
+            </div>
+
+            <!-- Floating Video Sparkle Hotspot -->
+            <div class="video-sparkle-pin pin-craft" style="top: 40%; left: 48%;">
+              <span class="pin-ring"></span>
+              <span class="pin-core">✦</span>
+              <div class="pin-tooltip">
+                <span class="tooltip-badge">Artisan Mastery</span>
+                <h6 class="tooltip-name">Micro-Pavé Precision</h6>
+                <p class="tooltip-text">Every stone handset under 40x stereoscopic microscopes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editorial Lore & Curated Specimen Side (Right) -->
+        <div class="pavilion-editorial-content">
+          <div class="editorial-watermark">ATELIER</div>
+          
+          <div class="editorial-tag">
+            <span class="tag-gem">✦</span>
+            <span>GENESIS OF THE SOLITAIRE</span>
+          </div>
+
+          <h3 class="editorial-headline">
+            Forged in Obsidian Earth.bbr>
+            <span class="editorial-italic">Sculpted into Eternal Light.</span>
+          </h3>
+
+          <p class="editorial-narrative">
+            In the quiet sanctuaries of our Geneva atelier, master craftsmen surrender to the rhythm of perfection. From laser-guided proportioning to hand-burnished 18K champagne gold bezels, each solitaire is treated not as an object, but as a century-spanning legacy.
+          </p>
+
+          <!-- Duo Specimen Showcase Cards -->
+          <div class="editorial-specimens-duo">
+            
+            <!-- Specimen Card 1: Solitaire -->
+            <div class="pavilion-specimen-card" data-id="pav-specimen-1" data-name="Soleil Imperial Solitaire" data-price="8900" data-cat="Ring" data-img="images/66862918d29189a265b93f17_Product-Thumb-11.webp">
+              <div class="specimen-card-img-wrap">
+                <img src="images/66862918d29189a265b93f17_Product-Thumb-11.webp" alt="Soleil Imperial Solitaire" loading="lazy">
+              </div>
+              <div class="specimen-card-details">
+                <span class="specimen-series">18K Gold Solitaire N° 14</span>
+                <h4 class="specimen-title">Soleil Imperial Solitaire</h4>
+                <span class="specimen-specs">18K Champagne Gold • 2.6ct Oval</span>
+                <div class="specimen-bottom-row">
+                  <span class="specimen-price">$ 8,900.00 USD</span>
+                  <div class="specimen-actions">
+                    <button class="card-wishlist-btn pav-wishlist-btn" aria-label="Save Soleil Imperial to Wishlist" data-id="pav-specimen-1" data-name="Soleil Imperial Solitaire" data-price="8900" data-cat="Ring" data-img="images/66862918d29189a265b93f17_Product-Thumb-11.webp">
+                      <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="card-add-cart-btn pav-add-btn" aria-label="Add Soleil Imperial to Cart" data-id="pav-specimen-1" data-name="Soleil Imperial Solitaire" data-price="8900" data-cat="Ring" data-img="images/66862918d29189a265b93f17_Product-Thumb-11.webp">
+                      <span class="btn-shimmer-sweep"></span>
+                      <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                      <span class="btn-label">Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specimen Card 2: Editorial Portrait Frame -->
+            <div class="pavilion-editorial-portrait-card">
+              <div class="portrait-img-wrap">
+                <img src="images/sec5.jpg" alt="Maison Stackly Haute Joaillerie Editorial" loading="lazy">
+              </div>
+              <div class="portrait-meta-overlay">
+                <span class="portrait-tag">Editorial Archive</span>
+                <h5 class="portrait-caption">The Imperial Diamond Collar</h5>
+                <span class="portrait-coords">Geneva Salon • Haute Joaillerie N° 01</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- SHOWCASE 2: LA CÉRÉMONIE ÉTERNELLE (BRIDAL HEIRLOOMS & WEDDING AISLE)-->
+      <!-- ==================================================================== -->
+      <div class="pavilion-showcase-row row-ceremony" id="showcaseCeremony">
+        
+        <!-- Editorial Lore & Curated Specimen Side (Left) -->
+        <div class="pavilion-editorial-content">
+          <div class="editorial-watermark">BRIDAL</div>
+          
+          <div class="editorial-tag">
+            <span class="tag-gem">✦</span>
+            <span>THE CEREMONIAL AISLE SUITE</span>
+          </div>
+
+          <h3 class="editorial-headline">
+            Sacred Vows Immortalized.bbr>
+            <span class="editorial-italic">Aisle Couture & Radiant Devotion.</span>
+          </h3>
+
+          <p class="editorial-narrative">
+            Created to crown life’s most sacred ceremony. Our bespoke bridal creations harmonise triple-excellent brilliant cuts with whispering Chantilly lace, weaving the purity of eternal love into radiant platinum and warm champagne gold heirlooms.
+          </p>
+
+          <!-- Duo Specimen Showcase Cards -->
+          <div class="editorial-specimens-duo">
+            
+            <!-- Specimen Card 3: Celeste Bridal Solitaire -->
+            <div class="pavilion-specimen-card" data-id="pav-specimen-2" data-name="Celeste Bridal Solitaire" data-price="9600" data-cat="Bridal" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+              <div class="specimen-card-img-wrap">
+                <img src="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp" alt="Celeste Bridal Solitaire" loading="lazy">
+              </div>
+              <div class="specimen-card-details">
+                <span class="specimen-series">Ceremonial Suite N° 08</span>
+                <h4 class="specimen-title">Celeste Bridal Solitaire</h4>
+                <span class="specimen-specs">Platinum 950 • 3.4ct Cushion Cut</span>
+                <div class="specimen-bottom-row">
+                  <span class="specimen-price">$ 9,600.00 USD</span>
+                  <div class="specimen-actions">
+                    <button class="card-wishlist-btn pav-wishlist-btn" aria-label="Save Celeste Bridal Solitaire to Wishlist" data-id="pav-specimen-2" data-name="Celeste Bridal Solitaire" data-price="9600" data-cat="Bridal" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+                      <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="card-add-cart-btn pav-add-btn" aria-label="Add Celeste Bridal Solitaire to Cart" data-id="pav-specimen-2" data-name="Celeste Bridal Solitaire" data-price="9600" data-cat="Bridal" data-img="images/66877869cfa774b7fe8b2d22_banner-01-p-800.webp">
+                      <span class="btn-shimmer-sweep"></span>
+                      <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                      <span class="btn-label">Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specimen Card 4: Sculpted Aura Cuff -->
+            <div class="pavilion-specimen-card" data-id="pav-specimen-3" data-name="Aura Sculpted Cuff" data-price="4200" data-cat="Bracelet" data-img="images/sec2(2).webp">
+              <div class="specimen-card-img-wrap">
+                <img src="images/sec2(2).webp" alt="Aura Sculpted Cuff" loading="lazy">
+              </div>
+              <div class="specimen-card-details">
+                <span class="specimen-series">Bridal Suite Accoutrement</span>
+                <h4 class="specimen-title">Aura Sculpted Cuff</h4>
+                <span class="specimen-specs">18K Champagne Gold • Hand-Chiseled</span>
+                <div class="specimen-bottom-row">
+                  <span class="specimen-price">$ 4,200.00 USD</span>
+                  <div class="specimen-actions">
+                    <button class="card-wishlist-btn pav-wishlist-btn" aria-label="Save Aura Sculpted Cuff to Wishlist" data-id="pav-specimen-3" data-name="Aura Sculpted Cuff" data-price="4200" data-cat="Bracelet" data-img="images/sec2(2).webp">
+                      <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="card-add-cart-btn pav-add-btn" aria-label="Add Aura Sculpted Cuff to Cart" data-id="pav-specimen-3" data-name="Aura Sculpted Cuff" data-price="4200" data-cat="Bracelet" data-img="images/sec2(2).webp">
+                      <span class="btn-shimmer-sweep"></span>
+                      <span class="btn-icon-wrap"><i class="fa-solid fa-bag-shopping"></i></span>
+                      <span class="btn-label">Add to Bag</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Video Theatre Portal (Right) -->
+        <div class="pavilion-video-wrapper">
+          <div class="pavilion-video-frame">
+            <video class="pavilion-video" id="pavilionVideoCeremony" autoplay muted loop playsinline preload="auto">
+              <source src="images/From Klickpin.com- Must-Try Wedding Aisle Ideas for Right Now-pin-id-804174077259091592.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-cinematic-vignette"></div>
+
+            <!-- Floating Ceremony Status Pill -->
+            <div class="video-pill pill-top">
+              <span class="pill-dot dot-gold"></span>
+              <span class="pill-label">CEREMONIAL AISLE • BRIDAL HIGH SUITE</span>
+            </div>
+
+            <!-- Interactive HUD Controller Overlay -->
+            <div class="video-hud-bar">
+              <div class="hud-left">
+                <button class="hud-ctrl-btn pavilion-play-btn" id="ceremonyPlayBtn" aria-label="Pause Video" data-video="pavilionVideoCeremony">
+                  <i class="fa-solid fa-pause"></i>
+                </button>
+                <button class="hud-ctrl-btn pavilion-sound-btn" id="ceremonySoundBtn" aria-label="Unmute Audio" data-video="pavilionVideoCeremony">
+                  <i class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <span class="hud-time">0:30 • BRIDAL AISLE</span>
+              </div>
+              <div class="hud-track">
+                <div class="hud-progress" id="ceremonyProgress"></div>
+              </div>
+            </div>
+
+            <!-- Floating Video Sparkle Hotspot -->
+            <div class="video-sparkle-pin pin-ceremony" style="top: 44%; left: 52%;">
+              <span class="pin-ring"></span>
+              <span class="pin-core">✦</span>
+              <div class="pin-tooltip">
+                <span class="tooltip-badge">Bridal Couture</span>
+                <h6 class="tooltip-name">Eternal Halo Vows</h6>
+                <p class="tooltip-text">Hidden blush sapphire gallery embedded within the central crown.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ======================================================== -->
+  <!-- 7. FULL-SCREEN SCROLL IMAGE TRANSITION SECTION           -->
+  <!-- ======================================================== -->
+  <section class="fullscreen-transition-section" id="vision" aria-label="The Maison Vision">
+    
+    <!-- Immersive Full-Screen Media Stage (100vw x 100vh) -->
+    <div class="transition-media-stage" id="transitionMediaStage">
+      
+      <!-- High-Resolution Showcase Image (sec4.webp) -->
+      <img src="images/sec4.webp" alt="Stackly High Jewelry Masterpiece Atelier" class="transition-showcase-img" id="transitionImg" loading="lazy">
+      
+      <!-- Cinematic Vignettes & Gradient Overlays for Optimal Contrast -->
+      <div class="transition-vignette-top"></div>
+      <div class="transition-vignette-bottom"></div>
+      <div class="transition-vignette-radial"></div>
+
+      <!-- Minimal Luxury Overlay Content -->
+      <div class="transition-overlay-content" id="transitionContent">
+        
+        <!-- Eyebrow Badge -->
+        <div class="transition-eyebrow">
+          <span class="eyebrow-sparkle">✦</span>
+          <span class="eyebrow-text">HAUTE ATELIER VISION</span>
+          <span class="eyebrow-sparkle">✦</span>
+        </div>
+
+        <!-- Master Headline -->
+        <h2 class="transition-headline">
+          <span class="headline-line">Sculpted in Gold.</span>
+          <span class="headline-line italic-accent">Immortalized in Brilliance.</span>
+        </h2>
+
+        <!-- Subtitle Narrative -->
+        <p class="transition-description">
+          Every Stackly gemstone is born from raw obsidian earth and forged under master horologists and gemologists into eternal works of art.
+        </p>
+
+        <!-- Dynamic Live State Pill / Coordinates Indicator -->
+        <div class="transition-meta-bar">
+          <div class="meta-pill">
+            <span class="pulse-indicator" id="spectrumPulse"></span>
+            <span class="meta-label">SPECTRUM</span>
+            <span class="meta-value" id="filterStateValue">MONOCHROME 100%</span>
+          </div>
+          <div class="meta-divider"></div>
+          <span class="meta-coords">46°12'09"N • 6°09'01"E — GENÈVE</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 8. LUXURY FOOTER                                         -->
+  <!-- ======================================================== -->
+      <!-- ======================================================== -->
+  <!-- 8. OUR CLIENTS: EXACT MATCH TO DEMO (AUTO MOVING CARDS)  -->
+  <!-- ======================================================== -->
+  <section class="clients-section" id="clients" aria-label="Our Valued Customers">
+    <div class="clients-container">
+      
+      <!-- Section Header Bar -->
+      <div class="clients-header-bar">
+        <div class="clients-eyebrow">
+          <span class="eyebrow-star">✦</span>
+          <span>CUSTOMER REVIEWS &amp; TESTIMONIALS</span>
+          <span class="eyebrow-star">✦</span>
+        </div>
+        <h2 class="clients-title">
+          <span class="clients-title-text">Our clients</span>
+          <span class="clients-sparkle-star">✦</span>
+        </h2>
+        <p class="clients-subtitle">
+          Distinguished connoisseurs, collectors, and tastemakers share their bespoke journeys with Maison Stackly.
+        </p>
+      </div>
+
+      <!-- Split Showcase Row: Fixed Left Video Card + Automatic Right Moving Marquee -->
+      <div class="clients-showcase-row">
+        
+        <!-- LEFT: Video Showcase Card (Fixed In Place) -->
+        <div class="clients-video-card" id="clientsVideoCard">
+          <video class="clients-showcase-video" id="clientsShowcaseVideo" autoplay muted loop playsinline preload="auto">
+            <source src="images/703e1ec3b7f9a602929ac6547a22e5bc_720w.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <!-- Minimal Circular Play/Pause Button Matching Demo Screenshot -->
+          <button class="video-play-btn" id="videoPlayToggle" aria-label="Pause Video">
+            <i class="fa-solid fa-pause" id="videoPlayIcon"></i>
+          </button>
+        </div>
+
+        <!-- RIGHT: Automatically Moving Marquee Track -->
+        <div class="clients-marquee-viewport" id="clientsMarqueeViewport">
+          <div class="clients-marquee-track" id="clientsMarqueeTrack">
+            
+            <!-- Card 1: Layla Hughes -->
+            <div class="client-card client-patron-badge">
+              <div class="client-card-top">
+                <img src="images/client2.webp" alt="Layla Hughes" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Layla Hughes</h4>
+                  <span class="client-role">Photographer</span>
+                  <div class="client-stars" aria-label="4 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "So elegant. The necklace I bought was breathtaking — timeless and crafted with extraordinary care."
+              </p>
+            </div>
+
+            <!-- Card 2: Isabella Carter (Matches demo screenshot exactly) -->
+            <div class="client-card client-patron-badge">
+              <div class="client-card-top">
+                <img src="images/client1.webp" alt="Isabella Carter" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Isabella Carter</h4>
+                  <span class="client-role">Beauty Influencer</span>
+                  <div class="client-stars" aria-label="4 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "Absolutely stunning craftsmanship! My engagement ring looks even more beautiful in person. The team helped me customize every detail."
+              </p>
+            </div>
+
+            <!-- Card 3: Grace Kim -->
+            <div class="client-card client-patron-badge">
+              <div class="client-card-top">
+                <img src="images/client3.webp" alt="Grace Kim" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Grace Kim</h4>
+                  <span class="client-role">Fashion Stylist</span>
+                  <div class="client-stars" aria-label="4 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "Exceptional quality and unique design! Every piece feels personal and luxurious. Would highly recommend to anyone seeking fine jewelry."
+              </p>
+            </div>
+
+            <!-- Card 4: Camille Laurent -->
+            <div class="client-card client-patron-badge">
+              <div class="client-card-top">
+                <img src="images/66878515f5374460f86c8aec_testimonial-p-800.webp" alt="Camille Laurent" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Camille Laurent</h4>
+                  <span class="client-role">Art Curator</span>
+                  <div class="client-stars" aria-label="5 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "The bespoke diamond earrings are sheer perfection. The brilliance in daylight is captivating. Truly unmatched artistry and client service."
+              </p>
+            </div>
+
+            <!-- Card 5: Elena Rostova -->
+            <div class="client-card client-patron-badge">
+              <div class="client-card-top">
+                <img src="images/client1.webp" alt="Elena Rostova" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Elena Rostova</h4>
+                  <span class="client-role">Jewelry Connoisseur</span>
+                  <div class="client-stars" aria-label="5 out of 5 stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "An exquisite heirloom acquisition. The gold finish has a warm, regal luster that stands in a league of its own."
+              </p>
+            </div>
+
+            <!-- ============================================== -->
+            <!-- CLONED SET FOR SEAMLESS 100% INFINITE CONTINUOUS LOOP -->
+            <!-- ============================================== -->
+            <!-- Clone 1 -->
+            <div class="client-card client-patron-badge" aria-hidden="true">
+              <div class="client-card-top">
+                <img src="images/client2.webp" alt="Layla Hughes" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Layla Hughes</h4>
+                  <span class="client-role">Photographer</span>
+                  <div class="client-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "So elegant. The necklace I bought was breathtaking — timeless and crafted with extraordinary care."
+              </p>
+            </div>
+
+            <!-- Clone 2 -->
+            <div class="client-card client-patron-badge" aria-hidden="true">
+              <div class="client-card-top">
+                <img src="images/client1.webp" alt="Isabella Carter" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Isabella Carter</h4>
+                  <span class="client-role">Beauty Influencer</span>
+                  <div class="client-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "Absolutely stunning craftsmanship! My engagement ring looks even more beautiful in person. The team helped me customize every detail."
+              </p>
+            </div>
+
+            <!-- Clone 3 -->
+            <div class="client-card client-patron-badge" aria-hidden="true">
+              <div class="client-card-top">
+                <img src="images/client3.webp" alt="Grace Kim" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Grace Kim</h4>
+                  <span class="client-role">Fashion Stylist</span>
+                  <div class="client-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "Exceptional quality and unique design! Every piece feels personal and luxurious. Would highly recommend to anyone seeking fine jewelry."
+              </p>
+            </div>
+
+            <!-- Clone 4 -->
+            <div class="client-card client-patron-badge" aria-hidden="true">
+              <div class="client-card-top">
+                <img src="images/66878515f5374460f86c8aec_testimonial-p-800.webp" alt="Camille Laurent" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Camille Laurent</h4>
+                  <span class="client-role">Art Curator</span>
+                  <div class="client-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "The bespoke diamond earrings are sheer perfection. The brilliance in daylight is captivating. Truly unmatched artistry and client service."
+              </p>
+            </div>
+
+            <!-- Clone 5 -->
+            <div class="client-card client-patron-badge" aria-hidden="true">
+              <div class="client-card-top">
+                <img src="images/client1.webp" alt="Elena Rostova" class="client-avatar" loading="lazy">
+                <div class="client-meta-info">
+                  <h4 class="client-name">Elena Rostova</h4>
+                  <span class="client-role">Jewelry Connoisseur</span>
+                  <div class="client-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+              </div>
+              <p class="client-quote">
+                "An exquisite heirloom acquisition. The gold finish has a warm, regal luster that stands in a league of its own."
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 9. TRUSTED BY MANY, ADORED BY ALL (PARTNER LOGOS MARQUEE)-->
+  <!-- Automatic Left-to-Right Continuous Smooth Glide Physics  -->
+  <!-- ======================================================== -->
+  <section class="trust-legacy-section" id="trust-legacy" aria-label="Trusted by Many, Adored by All">
+    <div class="trust-ambient-glow glow-left"></div>
+    <div class="trust-ambient-glow glow-right"></div>
+
+    <div class="trust-container">
+      
+      <!-- Section Grand Header Block -->
+      <div class="trust-header-block">
+        <div class="trust-eyebrow">
+          <span class="eyebrow-star">✦</span>
+          <span>GLOBAL REPUTATION &amp; CUSTOMER TRUST</span>
+          <span class="eyebrow-star">✦</span>
+        </div>
+
+        <h2 class="trust-title" id="trustTitle">
+          <span class="title-row"><span class="title-word">Trusted</span> <span class="title-word">by</span> <span class="title-word gold-gradient">Many,</span></span>
+          <span class="title-row"><span class="title-word">Adored</span> <span class="title-word">by</span> <span class="title-word italic-word">All</span></span>
+        </h2>
+
+        <p class="trust-subtitle">
+          Our legacy at Stackly is built on unyielding trust, ethical diamond provenance, and century-old artisanal mastery celebrated across international fashion houses and distinguished collectors.
+        </p>
+
+        <!-- Trust Pillars Metric Badges -->
+        <div class="trust-pillars-row">
+          <div class="trust-pillar-item">
+            <span class="pillar-icon">✦</span>
+            <span class="pillar-label">40+ Years Heritage</span>
+          </div>
+          <div class="trust-pillar-divider"></div>
+          <div class="trust-pillar-item">
+            <span class="pillar-icon">✦</span>
+            <span class="pillar-label">100% Conflict-Free Kimberley Certified</span>
+          </div>
+          <div class="trust-pillar-divider"></div>
+          <div class="trust-pillar-item">
+            <span class="pillar-icon">✦</span>
+            <span class="pillar-label">Geneva & Paris Atelier Excellence</span>
+          </div>
+          <div class="trust-pillar-divider"></div>
+          <div class="trust-pillar-item">
+            <span class="pillar-icon">✦</span>
+            <span class="pillar-label">25,000+ Bespoke Heirlooms Crafted</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automatic Left-to-Right Moving Logos Marquee Viewport -->
+      <div class="trust-marquee-viewport" id="trustMarqueeViewport">
+        <!-- Vignette Edge Masks -->
+        <div class="trust-fade-edge fade-left"></div>
+        <div class="trust-fade-edge fade-right"></div>
+
+        <!-- Continuous Ticker Track (Glides Left to Right) -->
+        <div class="trust-marquee-track" id="trustMarqueeTrack">
+          
+          <!-- SET 1 (Original) -->
+          <div class="partner-logo-card">
+            <img src="images/comp5.webp" alt="Prestigious Partner Maison 5" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp1.webp" alt="Prestigious Partner Maison 1" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp2.webp" alt="Prestigious Partner Maison 2" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp3.webp" alt="Prestigious Partner Maison 3" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp4.webp" alt="Prestigious Partner Maison 4" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp5.webp" alt="Prestigious Partner Maison 5" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp1.webp" alt="Prestigious Partner Maison 1" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp2.webp" alt="Prestigious Partner Maison 2" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp3.webp" alt="Prestigious Partner Maison 3" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card">
+            <img src="images/comp4.webp" alt="Prestigious Partner Maison 4" class="partner-logo-img" loading="lazy">
+          </div>
+
+          <!-- SET 2 (Cloned for 100% Seamless Infinite Left-to-Right Loop) -->
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp5.webp" alt="Prestigious Partner Maison 5" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp1.webp" alt="Prestigious Partner Maison 1" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp2.webp" alt="Prestigious Partner Maison 2" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp3.webp" alt="Prestigious Partner Maison 3" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp4.webp" alt="Prestigious Partner Maison 4" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp5.webp" alt="Prestigious Partner Maison 5" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp1.webp" alt="Prestigious Partner Maison 1" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp2.webp" alt="Prestigious Partner Maison 2" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp3.webp" alt="Prestigious Partner Maison 3" class="partner-logo-img" loading="lazy">
+          </div>
+          <div class="partner-logo-card" aria-hidden="true">
+            <img src="images/comp4.webp" alt="Prestigious Partner Maison 4" class="partner-logo-img" loading="lazy">
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 10. LUXURY MAISON FOOTER & ATELIER SHOWCASE              -->
+  <!-- ======================================================== -->
+  <footer class="footer" id="footer" aria-label="Maison Stackly Grand Footer">
+    <!-- Ambient Corner Halos -->
+    <div class="footer-ambient-flare flare-left"></div>
+    <div class="footer-ambient-flare flare-right"></div>
+
+    <div class="footer-container">
+      
+      <!-- ==================================================== -->
+      <!-- 1. VIP PRIVATE SALON NEWSLETTER EXPERIENCE           -->
+      <!-- ==================================================== -->
+      <div class="footer-newsletter-banner" id="footerNewsletter">
+        <div class="newsletter-glow-ring"></div>
+        <div class="newsletter-content-wrap">
+          <div class="newsletter-header-col">
+            <span class="newsletter-eyebrow">
+              <span class="eyebrow-spark">✦</span>
+              <span>PRIVATE CLIENT MEMBERSHIP</span>
+              <span class="eyebrow-spark">✦</span>
+            </span>
+            <h3 class="newsletter-title">Enter the Private Salon of Haute Joaillerie</h3>
+            <p class="newsletter-desc">
+              Receive private invitations to seasonal high jewelry salons, confidential previews of rare gemstone acquisitions, and bespoke gemological journals.
+            </p>
+          </div>
+          <div class="newsletter-form-col">
+            <form class="footer-newsletter-form" id="footerNewsletterForm" novalidate>
+              <div class="newsletter-input-group">
+                <div class="newsletter-input-field-wrap">
+                  <i class="fa-regular fa-envelope newsletter-envelope-icon"></i>
+                  <input type="email" id="newsletterEmail" class="newsletter-input" placeholder="Enter your private email..." autocomplete="email">
+                </div>
+                <button type="submit" class="newsletter-submit-btn" id="newsletterSubmitBtn" aria-label="Subscribe to Private Salon">
+                  <span>Join The Salon</span>
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </div>
+              <div class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></div>
+              <div class="newsletter-note">
+                <span class="note-spark">✦</span>
+                <span>Discretion Assured • Complimentary Insured Courier on First Acquisition</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 2. MAISON VISUAL ATELIER & CURATIONS GALLERY         -->
+      <!-- ==================================================== -->
+      <div class="footer-gallery-block" id="footerGallery">
+        <div class="gallery-header-row">
+          <div class="gallery-title-box">
+            <span class="gallery-eyebrow">✦ MAISON STACKLY VISUAL ATELIER ✦</span>
+            <h4 class="gallery-heading">Glimpses of Craftsmanship &amp; Radiance</h4>
+          </div>
+          <a href="404.html" class="gallery-explore-link">
+            <span>Explore All Atelier Works</span>
+            <i class="fa-solid fa-gem"></i>
+          </a>
+        </div>
+
+        <div class="footer-gallery-grid">
+          
+          <a href="404.html" class="footer-gallery-card" title="Solitaire Diamond Harmony">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-gem"></i>
+              <span>GIA Certified</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/sec1 1.webp" alt="Stackly Solitaire Diamond Harmony" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Solitaire Harmony</span>
+                <span class="gallery-card-sub">18K Recycled Gold</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="18K Champagne Gold Earrings & Rings">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-star"></i>
+              <span>Atelier Suite</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/hero2.webp" alt="Stackly 18K Champagne Gold Earrings" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Timeless Beauty</span>
+                <span class="gallery-card-sub">High Earring Suite</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Master Lapidary Faceting Arts">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Lapidary Craft</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/sec5.jpg" alt="Stackly Master Lapidary Faceting" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Artisanal Faceting</span>
+                <span class="gallery-card-sub">Geneva Atelier</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Royal Emerald & Diamond Choker">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-crown"></i>
+              <span>High Jewelry</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/66877869df77ac3cc37c6a4e_banner-02-p-800.webp" alt="Stackly Royal Emerald & Diamond Choker" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Royal Choker</span>
+                <span class="gallery-card-sub">Colombian Emerald</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Haute Joaillerie Model Wear">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-eye"></i>
+              <span>Haute Vision</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/sec1.webp" alt="Stackly Haute Joaillerie Model Wear" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Haute Joaillerie</span>
+                <span class="gallery-card-sub">The Maison Vision</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="404.html" class="footer-gallery-card" title="Bespoke Pavé Eternity Band">
+            <div class="gallery-card-top-badge">
+              <i class="fa-solid fa-fingerprint"></i>
+              <span>Bespoke Vault</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img src="images/6686239635dfc0650918ec51_product-thumb-19.webp" alt="Stackly Pavé Eternity Band" class="gallery-thumb-img">
+              <div class="gallery-card-overlay">
+                <span class="gallery-card-spark">✦</span>
+                <span class="gallery-card-tag">Signature Vault</span>
+                <span class="gallery-card-sub">Oval Brilliant</span>
+                <div class="gallery-card-action">
+                  <span>Explore Atelier</span>
+                  <i class="fa-solid fa-gem"></i>
+                </div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 3. GRAND 4-COLUMN LUXURY FOOTER DIRECTORY           -->
+      <!-- ==================================================== -->
+      <div class="footer-columns-grid">
+
+        <!-- COLUMN 1: Flagship Brand & Contact Information -->
+        <div class="footer-col col-brand-info">
+          <div class="footer-brand-header">
+            <a href="index.html" class="footer-brand-logo" id="footerLogoLink" aria-label="Stackly Homepage">
+              <img src="images/logo.webp" alt="Stackly Haute Joaillerie" class="footer-logo-img">
+            </a>
+            <p class="footer-brand-desc">
+              Haute Joaillerie &amp; Master Goldsmiths. We unite rare certified gemstones, recycled 18-karat gold, and century-old lapidary artistry to create eternal heirlooms.
+            </p>
+          </div>
+
+          <!-- Official Atelier Location & Contact Card -->
+          <div class="footer-contact-card">
+            <div class="contact-card-header">
+              <span class="contact-header-star">✦</span>
+              <span class="contact-header-title">FLAGSHIP ATELIER &amp; BOUTIQUE</span>
+            </div>
+            
+            <ul class="contact-list">
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Atelier Address</span>
+                  <span class="contact-val">Aiswarya Complex, Coimbatore, Tamil Nadu, India</span>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Private Concierge Line</span>
+                  <a href="404.html" class="contact-link">+91 98765 43210</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Electronic Correspondence</span>
+                  <a href="404.html" class="contact-link">stackly@gmail.com</a>
+                </div>
+              </li>
+
+              <li class="contact-item">
+                <div class="contact-icon-box">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div class="contact-text-box">
+                  <span class="contact-label">Salon Hours</span>
+                  <span class="contact-val">Mon – Sat: 10:00 AM – 8:00 PM (IST)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Social Media Follow Strip -->
+          <div class="footer-social-wrapper">
+            <span class="social-header-label">Follow The Maison</span>
+            <div class="footer-social-row">
+              <a href="404.html" class="social-btn btn-instagram" aria-label="Follow Stackly on Instagram" title="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-whatsapp" aria-label="Direct WhatsApp Concierge" title="WhatsApp Concierge">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-facebook" aria-label="Follow Stackly on Facebook" title="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-pinterest" aria-label="Follow Stackly on Pinterest" title="Pinterest">
+                <i class="fa-brands fa-pinterest-p"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-youtube" aria-label="Watch Stackly on YouTube" title="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="404.html" class="social-btn btn-linkedin" aria-label="Stackly Haute Joaillerie on LinkedIn" title="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: Quick Links -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Quick Links</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="index.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Home</span></a></li>
+            <li><a href="about.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>About</span></a></li>
+            <li><a href="collection.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Collections</span></a></li>
+            <li><a href="shop.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Shop</span></a></li>
+            <li><a href="contact.html" class="footer-nav-link" id="footerQuickContactBtn"><span class="footer-link-sparkle">✦</span><span>Contact</span></a></li>
+            <li><a href="login.html" class="footer-nav-link" id="footerQuickLoginBtn"><span class="footer-link-sparkle">✦</span><span>Login</span><span class="link-badge">Customer Portal</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: Maison & Heritage (Quick Links) -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Maison &amp; Heritage</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Our Philosophy &amp; Artistry</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Haute Atelier Pavilion</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>100% Conflict-Free GIA Diamonds</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>18K Recycled Champagne Gold</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Customer Reviews &amp; Testimonials</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Trusted by Many, Adored by All</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>The Maison Vision &amp; Chromatics</span></a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: Client Services & Concierge -->
+        <div class="footer-col col-quick-links">
+          <div class="footer-col-title-wrap">
+            <span class="title-spark">✦</span>
+            <h4 class="footer-col-title">Client Concierge</h4>
+          </div>
+          <ul class="footer-links-list">
+            <li><a href="404.html" class="footer-nav-link" id="footerContactLink"><span class="footer-link-sparkle">✦</span><span>Book Private Atelier Appointment</span></a></li>
+            <li><a href="login.html" class="footer-nav-link" id="footerLoginLink"><span class="footer-link-sparkle">✦</span><span>Client Vault Membership Login</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Complimentary Ring Sizing Guide</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Insured Armored Transit Worldwide</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Lifetime Care, Polish &amp; Warranty</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>GIA &amp; IGI Certificate Verification</span></a></li>
+            <li><a href="404.html" class="footer-nav-link"><span class="footer-link-sparkle">✦</span><span>Bespoke Heirloom Customization</span></a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 4. TRUST, CERTIFICATIONS & ASSURANCE BAR             -->
+      <!-- ==================================================== -->
+      <div class="footer-trust-pills-bar">
+        <div class="trust-pill">
+          <i class="fa-solid fa-gem trust-pill-icon"></i>
+          <span class="trust-pill-text">100% Conflict-Free GIA Diamonds</span>
+        </div>
+        <div class="trust-pill-sep">✦</div>
+        <div class="trust-pill">
+          <i class="fa-solid fa-shield-halved trust-pill-icon"></i>
+          <span class="trust-pill-text">18K &amp; 22K BIS Hallmarked Gold</span>
+        </div>
+        <div class="trust-pill-sep">✦</div>
+        <div class="trust-pill">
+          <i class="fa-solid fa-truck-fast trust-pill-icon"></i>
+          <span class="trust-pill-text">Complimentary Insured Courier</span>
+        </div>
+        <div class="trust-pill-sep">✦</div>
+        <div class="trust-pill">
+          <i class="fa-solid fa-certificate trust-pill-icon"></i>
+          <span class="trust-pill-text">Lifetime Atelier Authenticity</span>
+        </div>
+      </div>
+
+      <!-- ==================================================== -->
+      <!-- 5. FOOTER BOTTOM: COPYRIGHT, LEGAL & BACK TO TOP     -->
+      <!-- ==================================================== -->
+      <div class="footer-bottom-section">
+
+        <!-- Top Row: Centered Haute Legal & Policy Links -->
+        <div class="footer-legal-row">
+          <nav class="footer-legal-nav" aria-label="Maison Legal & Policies">
+            <a href="404.html" class="luxury-legal-link">Privacy Policy</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Terms of Service</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Ethical Provenance</a>
+            <span class="legal-star-divider">✦</span>
+            <a href="404.html" class="luxury-legal-link">Cookie Preferences</a>
+          </nav>
+        </div>
+
+        <!-- Hairline Luxury Divider with Diamond Center Emblem -->
+        <div class="footer-bottom-divider">
+          <div class="divider-line"></div>
+          <span class="divider-emblem">❖</span>
+          <div class="divider-line"></div>
+        </div>
+
+        <!-- Bottom Row: Copyright, Provenance Hallmark & Back to Top -->
+        <div class="footer-meta-row">
+          <div class="footer-copyright-group">
+            <p class="footer-copyright-main">
+              &copy; 2026 Maison Stackly. All rights reserved.
+            </p>
+            <span class="footer-provenance-badge">
+              <i class="fa-solid fa-gem provenance-gem"></i>
+              <span>Handcrafted with reverence in Coimbatore &amp; Geneva</span>
+            </span>
+          </div>
+
+          <div class="footer-back-to-top-wrap">
+            <a href="#navbar" class="footer-back-to-top" id="footerBackToTop" aria-label="Scroll back to top of page">
+              <span class="btn-top-text">Back to Top</span>
+              <span class="arrow-circle">
+                <i class="fa-solid fa-chevron-up"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- 9. RIGHT-SIDE SLIDE-OUT CART & WISHLIST DRAWERS          -->
+  <!-- ======================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <!-- Shopping Bag / Cart Drawer (Slides from Right) -->
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Shopping Bag (<span id="cartDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeCartBtn" aria-label="Close Shopping Bag">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Complimentary Insured Shipping Progress Bar -->
+    <div class="shipping-threshold-card">
+      <div class="threshold-label" id="thresholdLabel">
+        <span>Add $5,000.00 more for Complimentary Insured Courier Delivery</span>
+      </div>
+      <div class="threshold-track">
+        <div class="threshold-bar" id="thresholdBar" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Bag Items -->
+    <div class="drawer-items-list" id="cartItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="drawer-footer">
+      <div class="drawer-subtotal-row">
+        <span class="subtotal-label">Estimated Subtotal</span>
+        <span class="subtotal-amount" id="cartSubtotal">$ 0.00 USD</span>
+      </div>
+      <p class="drawer-policy-note">
+        <i class="fa-solid fa-shield-halved"></i> GIA Certified &amp; Fully Insured Delivery Included.
+      </p>
+      <div class="drawer-cta-group">
+        <a href="404.html" class="drawer-btn-checkout" id="checkoutBtn">
+          <i class="fa-solid fa-lock"></i>
+          <span>Proceed to Checkout</span>
+        </a>
+        <a href="404.html" class="drawer-btn-continue" id="continueShoppingBtn">
+          <span>Continue Browsing</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Saved Wishlist Drawer (Slides from Right) -->
+  <aside class="side-drawer wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist">
+    <div class="drawer-header">
+      <div class="drawer-header-title">
+        <i class="fa-solid fa-heart" style="color: #ff4757;"></i>
+        <h3>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h3>
+      </div>
+      <button class="drawer-close-btn" id="closeWishlistBtn" aria-label="Close Wishlist">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Scrollable Wishlist Items -->
+    <div class="drawer-items-list" id="wishlistItemsList">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Wishlist Footer -->
+    <div class="drawer-footer">
+      <div class="drawer-cta-group">
+        <button class="drawer-btn-checkout" id="moveAllWishlistBtn">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>Move All to Bag</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================== -->
+  <!-- 10. LUXURY CLIENT LOGIN & CONCIERGE APPOINTMENT MODALS   -->
+  <!-- ======================================================== -->
+  <!-- Client Portal Login Modal -->
+  <div class="luxury-modal-overlay" id="loginModalOverlay" aria-hidden="true">
+    <div class="luxury-modal-dialog" id="loginModalDialog" role="dialog" aria-labelledby="loginModalTitle">
+      <button class="modal-close-btn" id="closeLoginBtn" aria-label="Close Login Portal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="modal-brand-header">
+        <svg class="modal-diamond-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M6 3h12l4 7-10 11L2 10l4-7z"/>
+          <path d="M2 10h20"/>
+          <path d="M10 3l-3 7 5 11 5-11-3-7"/>
+        </svg>
+        <span class="modal-eyebrow">✦ MAISON STACKLY ✦</span>
+        <h3 class="modal-title" id="loginModalTitle">Client Vault Login</h3>
+        <p class="modal-subtitle">Access your bespoke acquisitions, private consultations, and saved jewelry selections.</p>
+      </div>
+
+      <form class="modal-form" id="loginForm" onsubmit="event.preventDefault();">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input type="email" id="loginEmail" class="modal-input" placeholder="client@domain.com" required autocomplete="email">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="loginPassword" class="form-label">Password</label>
+            <a href="404.html" class="form-link-subtle" id="forgotPassLink">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="loginPassword" class="modal-input" placeholder="••••••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="form-checkbox-row">
+          <label class="custom-checkbox-label">
+            <input type="checkbox" id="rememberClient" checked>
+            <span class="checkbox-box"></span>
+            <span class="checkbox-text">Keep me signed in to private vault</span>
+          </label>
+        </div>
+
+        <button type="submit" class="modal-gold-btn" id="loginSubmitBtn">
+          <span>Enter Private Vault</span>
+          <i class="fa-solid fa-gem"></i>
+        </button>
+
+        <div class="modal-footer-note">
+          <span>New to Maison Stackly?</span>
+          <a href="404.html" class="modal-register-link" id="registerModalLink">Request Private Client Membership</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Private Concierge & Atelier Appointment Modal -->
+  <div class="luxury-modal-overlay" id="contactModalOverlay" aria-hidden="true">
+    <div class="luxury-modal-dialog" id="contactModalDialog" role="dialog" aria-labelledby="contactModalTitle">
+      <button class="modal-close-btn" id="closeContactBtn" aria-label="Close Concierge Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-brand-header">
+        <span class="modal-eyebrow">✦ PRIVATE CONCIERGE &amp; ATELIER ✦</span>
+        <h3 class="modal-title" id="contactModalTitle">Atelier Appointment</h3>
+        <p class="modal-subtitle">Reserve a private consultation with our master goldsmiths in Geneva, Paris, or via private virtual salon.</p>
+      </div>
+
+      <div class="concierge-direct-strip">
+        <div class="concierge-pill">
+          <i class="fa-solid fa-phone"></i>
+          <span>+41 22 819 00 00 (Geneva)</span>
+        </div>
+        <div class="concierge-pill">
+          <i class="fa-regular fa-envelope"></i>
+          <span>concierge@stackly.com</span>
+        </div>
+      </div>
+
+      <form class="modal-form" id="contactForm" onsubmit="event.preventDefault();">
+        <div class="form-row-2col">
+          <div class="form-group">
+            <label for="contactName" class="form-label">Full Name</label>
+            <input type="text" id="contactName" class="modal-input" placeholder="e.g. Lady Eleanor Vance" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail" class="form-label">Email Address</label>
+            <input type="email" id="contactEmail" class="modal-input" placeholder="client@domain.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactService" class="form-label">Consultation Interest</label>
+          <select id="contactService" class="modal-select">
+            <option value="bespoke">Bespoke Heirloom Commission</option>
+            <option value="solitaire">Rare Solitaire Diamond Sourcing</option>
+            <option value="bridal">Haute Bridal &amp; High Jewelry Suite</option>
+            <option value="private-viewing">Private Salon Viewing (Geneva / Paris / NY)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage" class="form-label">Specific Inquiries or Ring Size / Preference</label>
+          <textarea id="contactMessage" class="modal-textarea" rows="3" placeholder="Share your vision or specific heirloom requirements..."></textarea>
+        </div>
+
+        <button type="submit" class="modal-gold-btn" id="contactSubmitBtn">
+          <span>Request Atelier Appointment</span>
+          <i class="fa-solid fa-gem"></i>
+        </button>
+
+        <p class="concierge-guarantee">
+          <i class="fa-solid fa-shield-halved"></i> All client consultations are strictly confidential and protected by Maison protocol.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- 11. GSAP ANIMATION LIBRARIES & CUSTOM LOGIC              -->
+  <!-- ======================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
+
+
+
